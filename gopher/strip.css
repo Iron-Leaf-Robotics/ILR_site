@@ -1,0 +1,53 @@
+/* R83 G2 strip (Ryan's pick A): frame -> mark -> report. Draft gopher page; its layout is picked later. */
+.strip-sec { padding-top: 0; }
+.strip-h { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 clamp(2rem, 4vw, 3rem); max-width: 22ch; }
+.strip { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); gap: 1.1rem; align-items: start; }
+.strip figure { margin: 0; min-width: 0; }
+.strip .arrow { color: var(--mint); font-size: 1.8rem; align-self: start; margin-top: 4.5rem; }
+.strip-frame { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); aspect-ratio: 1280 / 800; background: #000; }
+.strip-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.strip-box { position: absolute; border: 2px solid var(--amber); border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
+.strip-box i { position: absolute; left: -2px; bottom: 100%; margin-bottom: 3px; font: 500 .7rem/1 var(--mono); font-style: normal; color: var(--bg-deep); background: var(--amber); padding: .2rem .35rem; border-radius: 3px; white-space: nowrap; }
+.strip-box.side i { left: auto; right: 100%; bottom: -2px; margin: 0 4px 0 0; }
+.strip-map { background: radial-gradient(circle at 50% 45%, #1a3025 0, #0d1b14 72%); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; display: block; }
+.strip-map svg { display: block; width: 100%; height: auto; }
+.strip-map .row { stroke: #A9B8AE; stroke-width: 3; stroke-linecap: round; opacity: .75; }
+.strip-map .cart { fill: none; stroke: #A9B8AE; stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .5; }
+.strip-map .pin { fill: var(--mint); opacity: .35; }
+.strip-map .pin7 { fill: var(--mint); }
+.strip-map .halo { fill: var(--mint-soft); stroke: var(--mint); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.strip-map .dist { stroke: var(--mint); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.strip-map .distlab { font: 11px var(--mono); fill: var(--mint); text-anchor: end; }
+.strip-map .pinlab { font: 600 12px var(--mono); fill: var(--bg-deep); text-anchor: middle; }
+.strip-map .rowlab { font: 10px var(--mono); fill: var(--dim); text-anchor: middle; }
+.strip-card { display: flex; gap: .9rem; align-items: center; background: var(--card); border: 1px solid var(--mint); border-radius: var(--radius-md); padding: .8rem; text-decoration: none; color: var(--text); }
+.strip-card img { width: 5.5rem; height: auto; aspect-ratio: 1280 / 800; object-fit: cover; border-radius: var(--radius-sm); }
+.strip-card strong { display: block; font-size: 1.1rem; }
+.strip-card .meta { display: block; font: .8rem var(--mono); color: var(--muted); margin: .25rem 0 .45rem; }
+.strip-card .badge { font: .72rem var(--mono); color: var(--mint); border: 1px solid var(--mint); border-radius: 999px; padding: .15rem .5rem; }
+.strip-k { font: 500 .78rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mint); margin: 1rem 0 .35rem; }
+.strip-k span { color: var(--dim); margin-right: .6rem; }
+.strip-t { color: var(--muted); margin: 0; line-height: 1.5; }
+.strip .btn { margin-top: 1.1rem; }
+@media (max-width: 52rem) {
+  .strip { grid-template-columns: minmax(0,1fr); }
+  .strip .arrow { transform: rotate(90deg); justify-self: center; margin-top: 0; }
+}
+/* C only: the strip plays in order once it is in view (strip.js adds .play) */
+.js .strip[data-play] .strip-box { opacity: 0; transform: scale(1.35); transition: opacity .6s var(--ease-out), transform .7s var(--ease-out); }
+.js .strip[data-play] .strip-box + .strip-box { transition-delay: .25s; }
+.js .strip[data-play] .arrow, .js .strip[data-play] .strip-map, .js .strip[data-play] .strip-card { opacity: .25; transition: opacity .6s var(--ease-out); }
+.js .strip[data-play] .arrow.a1 { transition-delay: .9s; }
+.js .strip[data-play] .strip-map { transition-delay: 1.1s; }
+.js .strip[data-play] .arrow.a2 { transition-delay: 1.9s; }
+.js .strip[data-play] .strip-card { transition-delay: 2.1s; }
+.js .strip[data-play].play .strip-box { opacity: 1; transform: none; }
+.js .strip[data-play].play .arrow, .js .strip[data-play].play .strip-map, .js .strip[data-play].play .strip-card { opacity: 1; }
+.js .strip[data-play].play .halo { animation: strip-pulse 1.2s var(--ease-out) 1.4s 2; }
+.js .strip[data-play].play .strip-card { box-shadow: 0 0 0 4px var(--mint-soft); }
+@keyframes strip-pulse { 0% { transform: scale(1); } 50% { transform: scale(1.6); opacity: .4; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .strip[data-play] .strip-box { opacity: 1; transform: none; transition: none; }
+  .js .strip[data-play] .arrow, .js .strip[data-play] .strip-map, .js .strip[data-play] .strip-card { opacity: 1; transition: none; }
+  .js .strip[data-play].play .halo { animation: none; }
+}
