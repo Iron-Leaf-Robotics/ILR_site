@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Orchard A, visit 2 | Iron Leaf Robotics</title>
+  <meta name="description" content="Public sample of an Iron Leaf Robotics ground scouting report.">
+  <meta name="theme-color" content="#0A1510">
+  <link rel="stylesheet" href="assets/leaflet.css">
+  <link rel="stylesheet" href="assets/report.css">
+  <script src="assets/leaflet.js" defer></script>
+  <script src="assets/report.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="app-shell">
+    <div class="wrap">
+      <a class="wordmark" href="../../" aria-label="Iron Leaf Robotics home">Iron Leaf Robotics</a>
+      <div id="header-report">Orchard A · Visit 2</div>
+      <div class="visit-chip" id="header-date">Nov 2026 · Public sample</div>
+      <div class="actions">
+        <a href="../../" class="btn ghost">Home</a>
+        <a href="../" class="btn primary">All sample reports</a>
+        <button class="btn ghost" id="print-report" type="button">Print</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap report-hero">
+      <p class="eyebrow">Public sample</p>
+      <h1 id="report-title">Ground Scouting Report</h1>
+      <p class="lead report-headline" id="report-headline"></p>
+      <dl class="meta">
+        <div><dt>Sample</dt><dd id="meta-grower"></dd></div>
+        <div><dt>Visit</dt><dd id="meta-visit"></dd></div>
+        <div><dt>Crop</dt><dd id="meta-crop"></dd></div>
+        <div><dt>Scanned</dt><dd id="meta-date"></dd></div>
+      </dl>
+      <div class="kpis" id="visit-facts"></div>
+    </section>
+
+    <section class="wrap" id="summary">
+      <div class="card summary" id="summary-lines"></div>
+    </section>
+
+    <section class="wrap" id="overview">
+      <h2>Map</h2>
+      <div class="overview">
+        <figure>
+          <div class="interactive">
+            <div id="map-note" class="map-note"></div>
+            <div id="interactive-map" aria-label="Map"></div>
+            <section class="map-controls" id="map-controls" aria-label="Map controls">
+              <div class="view-toggle" role="radiogroup" aria-label="Map view">
+                <label><input type="radio" name="map-view" value="pins" checked> Pins</label>
+                <label><input type="radio" name="map-view" value="heat"> Heat</label>
+              </div>
+              <div id="map-filters" class="filters"></div>
+              <div class="heat-legend" id="heat-legend" hidden aria-label="Heat">
+                <canvas width="120" height="10" aria-hidden="true"></canvas>
+              </div>
+            </section>
+            <p id="map-status" role="status"></p>
+          </div>
+        </figure>
+        <aside class="findings-rail">
+          <div class="findings-label">Findings</div>
+          <div id="findings"></div>
+          <button type="button" class="show-all" id="show-all" hidden></button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap" id="look">
+      <h2>Where to look first</h2>
+      <ol class="report-actions" id="report-actions"></ol>
+      <div class="table-scroll">
+        <table class="top">
+          <thead><tr><th>Row</th><th class="n">Marks</th><th class="n">Per 100 m</th><th class="barc"></th></tr></thead>
+          <tbody id="rows-body"></tbody>
+        </table>
+      </div>
+      <p class="lead" id="rows-lead"></p>
+    </section>
+
+    <section class="wrap" id="about">
+      <h2>About this report</h2>
+      <div class="card"><dl class="about" id="about-list"></dl></div>
+    </section>
+  </main>
+
+  <dialog id="image-dialog" aria-labelledby="image-title">
+    <button type="button" id="image-close">Close</button>
+    <h2 id="image-title"></h2>
+    <div class="skim">
+      <button type="button" id="skim-prev">Previous</button>
+      <span id="skim-pos" aria-live="polite"></span>
+      <button type="button" id="skim-next">Next</button>
+    </div>
+    <div class="photo-wrap">
+      <img id="full-image" alt="">
+      <div class="photo-boxes" id="photo-boxes"></div>
+    </div>
+    <label class="photo-toggle"><input type="checkbox" id="photo-boxes-on" checked> Show boxes</label>
+    <dl id="image-meta" class="detail-meta"></dl>
+  </dialog>
+
+  <footer>
+    <div class="wrap">
+      <span id="footer-contact"></span>
+      <span class="prov" id="footer-details"></span>
+    </div>
+  </footer>
+</body>
+</html>
