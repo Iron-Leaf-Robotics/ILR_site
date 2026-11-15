@@ -86,7 +86,7 @@
       crs: L.CRS.Simple,
       minZoom: -4,
       maxZoom: 5,
-      maxBounds: bounds,
+      maxBounds: bounds.pad(0.6),
       maxBoundsViscosity: 1,
       zoomSnap: 0.25,
       attributionControl: false
@@ -230,11 +230,17 @@
       declutter();
     }
 
+    let popupTicket = 0;
     function openFinding(finding) {
       if (heatMode) setHeat(false);
       highlight(finding);
+      if (window.matchMedia('(max-width: 52rem)').matches) {
+        const box = host.getBoundingClientRect();
+        if (box.top < 0 || box.bottom > window.innerHeight) host.scrollIntoView({block: 'center'});
+      }
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       map.flyTo([finding.position.y, finding.position.x], Math.min(map.getZoom() + 1.5, map.getMaxZoom()), {
-        animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        animate: !reduce
       });
       const image = finding.images?.[0];
       const popup = node('div', undefined, 'finding-popup');
@@ -250,10 +256,13 @@
         button.addEventListener('click', () => openPhoto(finding));
         popup.append(button);
       }
-      L.popup({maxWidth: 300, minWidth: 190, autoPanPadding: [20, 20]})
+      const show = () => L.popup({maxWidth: 300, minWidth: 190, autoPanPadding: [56, 24]})
         .setLatLng([finding.position.y, finding.position.x])
         .setContent(popup)
         .openOn(map);
+      const ticket = ++popupTicket;
+      const showOnce = () => { if (ticket === popupTicket) { popupTicket++; show(); } };
+      if (reduce) showOnce(); else { map.once('moveend', showOnce); setTimeout(showOnce, 1800); }
     }
 
     function openPhoto(finding) {
