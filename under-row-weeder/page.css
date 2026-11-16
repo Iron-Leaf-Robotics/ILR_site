@@ -1,0 +1,31 @@
+/* R83 G4 weeder page. */
+.wd-sec { padding-top: 0; }
+.wd-h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.02; letter-spacing: -.025em; margin: .6rem 0 0; }
+.wd-text .eyebrow { margin-bottom: .9rem; }
+.wd-text p:not(.eyebrow) { color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.6; max-width: 38rem; margin: 1.2rem 0 0; }
+.wd-text h2 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); margin: clamp(2rem, 4vw, 2.6rem) 0 0; }
+.wd-avoid { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.wd-avoid li { font: 500 .85rem var(--mono); color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .85rem; }
+.wd-fig { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.wd-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-md); border: 1px solid var(--border); background: #000; }
+.wd-fig figcaption { color: var(--muted); margin: .9rem 0 0; line-height: 1.5; max-width: 44rem; }
+.wd-side { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.wd-side .wd-fig { margin-top: 0; }
+.wd-links { margin-top: clamp(2rem, 4vw, 3rem); }
+.wd-block { border-top: 1px solid var(--border); margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2.5rem, 5vw, 4rem); }
+.wd-h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.08; letter-spacing: -.015em; margin: .4rem 0 1.4rem; }
+.wd-diagram { margin: 0; background: var(--card); border: 1px dashed rgba(229,199,90,.45); border-radius: var(--radius-md); padding: clamp(.4rem, 1.5vw, 1rem); }
+.wd-diagram img { display: block; width: 100%; height: auto; }
+.wd-steps { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.wd-steps li { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.1rem 1.2rem; }
+.wd-steps .k { font: 500 .8rem var(--mono); color: var(--dim); margin-right: .5rem; }
+.wd-steps b { font-size: 1.1rem; }
+.wd-steps p { color: var(--muted); margin: .5rem 0 0; line-height: 1.5; }
+.wd-note { color: var(--dim); font-size: .95rem; margin: 1rem 0 0; }
+.wd-video.wd-depthv { aspect-ratio: 1280 / 400; }
+.wd-h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); margin: 0; }
+.wd-stats { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.wd-stats li { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.2rem 1.3rem; }
+.wd-stats b { display: block; font-size: clamp(1.8rem, 3.4vw, 2.4rem); color: var(--mint); letter-spacing: -.02em; }
+.wd-stats span { display: block; color: var(--muted); margin-top: .4rem; line-height: 1.5; }
+@media (max-width: 52rem) { .wd-side { grid-template-columns: minmax(0, 1fr); } }
