@@ -242,7 +242,7 @@
   }
 
   /* ===== Roadmap ===== */
-  .roadmap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); }
+  .roadmap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--border); }
   .roadmap li { padding: 2rem 2rem 0 0; position: relative; }
   .roadmap li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--border-hi); }
   .roadmap li.now::before { background: var(--mint); box-shadow: 0 0 0 6px var(--mint-soft); animation: pulse 2s ease-in-out infinite; }
@@ -590,12 +590,12 @@
           <p class="eyebrow"><span class="num">03</span>What the cart sees</p>
           <h2>What the cameras are learning to find.</h2>
         </div>
-        <p class="lead reveal" style="--i:1">Our first models rank gopher-mound frames and test box detection. Grower reports stay human-confirmed. Irrigation and canopy work are on the roadmap.</p>
+        <p class="lead reveal" style="--i:1">Our first models rank gopher-mound frames and test box detection. Grower reports stay human-confirmed. Under-row weeder vision is in development; canopy work is on the roadmap.</p>
       </div>
 
       <div class="tabs reveal" role="tablist" aria-label="Finding types">
         <button class="tab" role="tab" id="tab-gophers" aria-controls="panel-gophers" aria-selected="true"><span class="k">A</span>Gopher mounds</button>
-        <button class="tab" role="tab" id="tab-stakes" aria-controls="panel-stakes" aria-selected="false" tabindex="-1"><span class="k">B</span>Irrigation stakes</button>
+        <button class="tab" role="tab" id="tab-stakes" aria-controls="panel-stakes" aria-selected="false" tabindex="-1"><span class="k">B</span>Under-row weeder</button>
         <button class="tab" role="tab" id="tab-canopy" aria-controls="panel-canopy" aria-selected="false" tabindex="-1"><span class="k">C</span>Canopy and dripline</button>
       </div>
 
@@ -618,18 +618,19 @@
       </div>
 
       <div class="sees-panel" role="tabpanel" id="panel-stakes" aria-labelledby="tab-stakes" hidden>
-        <div class="sees-media" data-clip-cat="stakes">
-          <div class="pending-media"><div><b>Stake clips</b>Reviewed-label frames coming soon</div></div>
+        <div class="sees-media">
+          <video data-inview muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-vision/weeder-vision-poster.webp" aria-label="A vineyard row seen from the cart, with the prototype weeder model's outlines on trunks, posts and drip line"><source src="/assets/media/weeder-vision/weeder-vision-720.webm" type="video/webm"><source src="/assets/media/weeder-vision/weeder-vision-720.mp4" type="video/mp4"></video>
           <div class="shade"></div>
-          <div class="chips" data-clip-chips></div>
+          <div class="chips"><span class="chip prov model-unreviewed">Model output, not yet checked</span></div>
         </div>
         <div class="sees-copy">
           <span class="chip amber"><span class="dot"></span>In development</span>
-          <h3>Irrigation stakes</h3>
-          <p>Growers have shown interest in irrigation-stake checks.</p>
+          <h3>Under-row weeder</h3>
+          <p>An under-row weeder has to see what not to hit: trunks, posts, sprinkler stakes, irrigation lines and emitters. Our tractor-mounted, vision-guided weeding kit is in development; first grower pilots are planned for spring 2027.</p>
           <ul>
-            <li><span>Focus</span><span>Irrigation-stake checks</span></li>
-            <li><span>Model</span><span>In development</span></li>
+            <li><span>Focus</span><span>Trunks, posts, stakes, lines and emitters</span></li>
+            <li><span>Model</span><span>Prototype in training, not validated</span></li>
+            <li><span>Pilots</span><span>Planned for spring 2027</span></li>
           </ul>
         </div>
       </div>
@@ -732,7 +733,8 @@
         <li class="now reveal" style="--i:0"><time>Fall 2026 · Now</time><h3>Record gopher activity for review</h3><p>Free field demos with Okanagan growers, with each finding checked by a reviewer.</p></li>
         <li class="reveal" style="--i:1"><time>Next</time><h3>Ground and canopy in the same pass</h3><p>Planned: ground issues and canopy condition recorded alongside gopher activity, without a second walk.</p></li>
         <li class="reveal" style="--i:2"><time>2027</time><h3>Leaf scanner</h3><p>A bench prototype reads relative leaf reflectance. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027. Soil-probe timing depends on scanner progress and funding.</p></li>
-        <li class="reveal" style="--i:3"><time>Beyond</time><h3>Less walking, more doing</h3><p>Under-row weeder field testing is planned for 2028. Pruning follows on a robot of its own, with no date set.</p></li>
+        <li class="reveal" style="--i:3"><time>Spring 2027</time><h3>Under-row weeder pilots</h3><p>A tractor-mounted, vision-guided under-row weeding kit is in development; first grower pilots are planned for spring 2027.</p></li>
+        <li class="reveal" style="--i:4"><time>Beyond</time><h3>Less walking, more doing</h3><p>Pruning follows on a robot of its own, with no date set.</p></li>
       </ol>
     </div>
   </section>
@@ -838,6 +840,7 @@
 </footer>
 
 <script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/inview-clips.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15e10db8485a4055a0745e1057180f8e"}'></script>
 </body>
