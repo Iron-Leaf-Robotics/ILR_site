@@ -1,0 +1,13 @@
+/* R83 G5 leaf scanner page. */
+.lf-sec { padding-top: 0; }
+.lf-h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.02; letter-spacing: -.025em; margin: .6rem 0 0; }
+.lf-text .eyebrow { margin-bottom: .9rem; }
+.lf-text p:not(.eyebrow) { color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.6; max-width: 38rem; margin: 1.2rem 0 0; }
+.lf-fig { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.lf-fig .chart { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: clamp(.6rem, 2vw, 1.4rem); }
+.lf-fig img { display: block; width: 100%; height: auto; }
+.lf-fig figcaption { color: var(--dim); font: .85rem var(--mono); margin-top: .8rem; }
+.lf-side { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.lf-side .lf-fig { margin-top: 0; }
+.lf-links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: clamp(2rem, 4vw, 3rem); }
+@media (max-width: 52rem) { .lf-side { grid-template-columns: minmax(0, 1fr); } }
