@@ -14,6 +14,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="/gopher/strip.css">
 <link rel="stylesheet" href="/gopher/clump.css">
+<link rel="stylesheet" href="/gopher/page.css">
 </head>
 
 <body>
@@ -43,10 +44,28 @@
 </header>
 
 <main id="main" class="page-top">
+  <section class="gp-intro" id="intro">
+    <div class="wrap gp-hero">
+      <div>
+      <p class="eyebrow">Gopher scouting</p>
+      <h1 class="gp-h1">Gopher mounds, row by row</h1>
+      <p class="lead">The cart's cameras record each row it passes, and the operator marks mounds as it goes. Each mark lands on the report map with its row, its distance along the row and, where the camera caught it, a photo.</p>
+      <div class="gp-actions"><a class="btn primary" href="/sample-report/orchard-a-visit-2/">Open the sample report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="#strip">How a frame becomes a mark</a></div>
+      </div>
+      <figure class="clump-fig reveal">
+        <video class="clump-video" muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/gopher-clump/gopher-clump-poster.webp" aria-label="Cart camera driving down an orchard row past a dense patch of gopher mounds, each mound boxed">
+          <source src="/assets/media/gopher-clump/gopher-clump-720.webm" type="video/webm">
+          <source src="/assets/media/gopher-clump/gopher-clump-720.mp4" type="video/mp4">
+        </video>
+        <figcaption>Boxes set on one frame every half second, moved smoothly between those frames. One pass, Nov 2026.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="strip-sec" id="strip">
     <div class="wrap">
-      <p class="eyebrow">Gopher scouting</p>
-      <h1 class="strip-h">From one camera frame to the report</h1>
+      <p class="eyebrow">From the footage</p>
+      <h2 class="strip-h">From one camera frame to the report</h2>
       <div class="strip" data-play>
         <figure style="--i:0">
           <div class="strip-frame"><img src="/sample-report/orchard-a-visit-2/img/photo-007.webp" width="1280" height="800" loading="lazy" alt="Cart camera frame of an orchard row with two gopher mounds boxed and labelled fresh"><span class="strip-box side" style="left:35.30%;top:86.18%;width:7.65%;height:11.02%"><i>fresh</i></span><span class="strip-box" style="left:42.05%;top:62.02%;width:16.06%;height:19.03%"><i>fresh</i></span></div>
@@ -70,19 +89,13 @@
     </div>
   </section>
 
-
-  <section class="clump-sec" id="clump">
+  <section class="gp-reports" id="reports">
     <div class="wrap">
-      <p class="eyebrow">A dense patch</p>
-      <h2 class="clump-h">One stretch of row, every box carried along</h2>
-      <figure class="clump-fig reveal">
-        <video class="clump-video" muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/gopher-clump/gopher-clump-poster.webp" aria-label="Cart camera driving down an orchard row past a dense patch of gopher mounds, each mound boxed">
-          <source src="/assets/media/gopher-clump/gopher-clump-720.webm" type="video/webm">
-          <source src="/assets/media/gopher-clump/gopher-clump-720.mp4" type="video/mp4">
-        </video>
-        <figcaption>Boxes set on one frame every half second, moved smoothly between those frames. One pass, Nov 2026.</figcaption>
-      </figure>
-      <a class="btn primary" href="/sample-report/orchard-a-visit-2/">Open the sample report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <p class="eyebrow">Sample reports</p>
+      <h2>Open a full report</h2>
+      <p class="lead">These are anonymous copies of real field reports. Grower names, exact visit dates and geographic coordinates have been removed.</p>
+      <ul class="gp-report-list"><li><a href="/sample-report/orchard-a-visit-2/">Orchard A, visit 2<span>Nov 2026</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="/sample-report/orchard-a/">Orchard A<span>Oct 2026</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="/sample-report/orchard-b/">Orchard B<span>Oct 2026</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="/sample-report/orchard-c/">Orchard C<span>Oct 2026</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul>
+      <a class="more" href="/sample-report/">All sample reports</a>
     </div>
   </section>
 </main>
