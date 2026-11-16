@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Projection with synthetic data: an illustrative leaf reflectance curve from 400 to 1700 nanometres with the planned 2027 scanner channels marked; not a measurement">
+<defs><pattern id="hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="18" stroke="#E5C75A" stroke-width="2" opacity=".07"/></pattern></defs>
+<rect width="1200" height="675" fill="#0A1510"/>
+<rect x="120" y="30" width="1040" height="515" fill="url(#hatch)"/>
+<rect x="120.0" y="30" width="240.0" height="515" fill="#3FAE6A" opacity=".08"/>
+<text x="240.0" y="170" fill="#F1F6F3" font-size="30" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">visible</text>
+<rect x="360.0" y="30" width="40.0" height="515" fill="#B04C8A" opacity=".08"/>
+<rect x="400.0" y="30" width="200.0" height="515" fill="#5B5F70" opacity=".08"/>
+<text x="500.0" y="170" fill="#F1F6F3" font-size="30" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">near infrared</text>
+<rect x="600.0" y="30" width="560.0" height="515" fill="#E5C75A" opacity=".08"/>
+<text x="880.0" y="170" fill="#F1F6F3" font-size="30" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">short-wave infrared</text>
+<line x1="120" x2="1160" y1="545.0" y2="545.0" stroke="#1F3A2D" stroke-width="1"/>
+<text x="106" y="551.0" fill="#9DB2A6" font-size="30" text-anchor="end" font-family="Menlo, Consolas, monospace">0.0</text>
+<line x1="120" x2="1160" y1="330.4" y2="330.4" stroke="#1F3A2D" stroke-width="1"/>
+<text x="106" y="336.4" fill="#9DB2A6" font-size="30" text-anchor="end" font-family="Menlo, Consolas, monospace">0.5</text>
+<line x1="120" x2="1160" y1="115.8" y2="115.8" stroke="#1F3A2D" stroke-width="1"/>
+<text x="106" y="121.8" fill="#9DB2A6" font-size="30" text-anchor="end" font-family="Menlo, Consolas, monospace">1.0</text>
+<text x="120.0" y="587" fill="#9DB2A6" font-size="30" text-anchor="middle" font-family="Menlo, Consolas, monospace">400</text>
+<text x="280.0" y="587" fill="#9DB2A6" font-size="30" text-anchor="middle" font-family="Menlo, Consolas, monospace">600</text>
+<text x="440.0" y="587" fill="#9DB2A6" font-size="30" text-anchor="middle" font-family="Menlo, Consolas, monospace">800</text>
+<text x="600.0" y="587" fill="#9DB2A6" font-size="30" text-anchor="middle" font-family="Menlo, Consolas, monospace">1000</text>
+<text x="760.0" y="587" fill="#9DB2A6" font-size="30" text-anchor="middle" font-family="Menlo, Consolas, monospace">1200</text>
+<text x="920.0" y="587" fill="#9DB2A6" font-size="30" text-anchor="middle" font-family="Menlo, Consolas, monospace">1400</text>
+<text x="1080.0" y="587" fill="#9DB2A6" font-size="30" text-anchor="middle" font-family="Menlo, Consolas, monospace">1600</text>
+<text x="640.0" y="653" fill="#9DB2A6" font-size="32" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">Wavelength (nm)</text>
+<text transform="translate(40 287.5) rotate(-90)" fill="#9DB2A6" font-size="32" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">Reflectance</text>
+<polyline points="128.0,523.5 132.0,523.5 136.0,523.5 140.0,523.5 144.0,523.5 148.0,523.5 152.0,523.5 156.0,523.5 160.0,523.5 164.0,523.5 168.0,523.4 172.0,523.3 176.0,523.1 180.0,522.8 184.0,522.2 188.0,521.5 192.0,520.3 196.0,518.8 200.0,516.7 204.0,514.0 208.0,510.8 212.0,507.0 216.0,502.8 220.0,498.5 224.0,494.3 228.0,490.5 232.0,487.5 236.0,485.6 240.0,484.9 244.0,485.6 248.0,487.5 252.0,490.5 256.0,494.3 260.0,498.5 264.0,502.8 268.0,507.0 272.0,510.8 276.0,514.0 280.0,516.7 284.0,518.8 288.0,520.3 292.0,521.4 296.0,522.2 300.0,522.7 304.0,523.0 308.0,523.1 312.0,523.2 316.0,523.1 320.0,523.0 324.0,522.7 328.0,522.2 332.0,521.5 336.0,520.4 340.0,518.6 344.0,515.8 348.0,511.7 352.0,505.5 356.0,496.6 360.0,484.2 364.0,468.1 368.0,448.5 372.0,427.0 376.0,405.4 380.0,385.9 384.0,369.7 388.0,357.4 392.0,348.4 396.0,342.3 400.0,338.1 404.0,335.4 408.0,333.6 412.0,332.4 416.0,331.7 420.0,331.2 424.0,330.9 428.0,330.7 432.0,330.6 436.0,330.5 440.0,330.5 444.0,330.5 448.0,330.4 452.0,330.4 456.0,330.4 460.0,330.4 464.0,330.4 468.0,330.4 472.0,330.4 476.0,330.4 480.0,330.4 484.0,330.4 488.0,330.4 492.0,330.4 496.0,330.4 500.0,330.4 504.0,330.4 508.0,330.4 512.0,330.4 516.0,330.4 520.0,330.4 524.0,330.4 528.0,330.4 532.0,330.4 536.0,330.5 540.0,330.6 544.0,330.8 548.0,331.3 552.0,332.1 556.0,333.4 560.0,335.1 564.0,337.1 568.0,339.1 572.0,340.6 576.0,341.1 580.0,340.6 584.0,339.1 588.0,337.1 592.0,335.1 596.0,333.4 600.0,332.1 604.0,331.3 608.0,330.8 612.0,330.6 616.0,330.5 620.0,330.4 624.0,330.4 628.0,330.4 632.0,330.4 636.0,330.4 640.0,330.4 644.0,330.4 648.0,330.4 652.0,330.4 656.0,330.4 660.0,330.5 664.0,330.5 668.0,330.5 672.0,330.6 676.0,330.6 680.0,330.7 684.0,331.1 688.0,331.5 692.0,332.0 696.0,332.7 700.0,333.6 704.0,334.7 708.0,336.1 712.0,337.9 716.0,340.0 720.0,342.5 724.0,345.3 728.0,348.5 732.0,351.9 736.0,355.4 740.0,358.8 744.0,362.0 748.0,364.8 752.0,367.1 756.0,368.6 760.0,369.3 764.0,369.2 768.0,368.3 772.0,366.7 776.0,364.5 780.0,361.9 784.0,359.1 788.0,356.3 792.0,353.6 796.0,351.1 800.0,349.0 804.0,347.3 808.0,346.0 812.0,345.2 816.0,344.7 820.0,344.6 824.0,344.8 828.0,345.2 832.0,345.9 836.0,346.8 840.0,347.9 844.0,349.1 848.0,350.5 852.0,352.1 856.0,354.0 860.0,356.0 864.0,358.2 868.0,360.8 872.0,363.7 876.0,366.9 880.0,370.5 884.0,374.5 888.0,379.0 892.0,383.9 896.0,389.4 900.0,395.4 904.0,401.9 908.0,408.8 912.0,416.1 916.0,423.7 920.0,431.5 924.0,439.4 928.0,447.1 932.0,454.6 936.0,461.7 940.0,468.1 944.0,473.7 948.0,478.4 952.0,482.0 956.0,484.4 960.0,485.6 964.0,485.5 968.0,484.2 972.0,481.7 976.0,478.2 980.0,473.8 984.0,468.6 988.0,462.8 992.0,456.5 996.0,450.1 1000.0,443.6 1004.0,437.3 1008.0,431.1 1012.0,425.4 1016.0,420.0 1020.0,415.2 1024.0,410.9 1028.0,407.1 1032.0,403.8 1036.0,401.1 1040.0,398.8 1044.0,396.9 1048.0,395.4 1052.0,394.3 1056.0,393.4 1060.0,392.7 1064.0,392.2 1068.0,391.9 1072.0,391.7 1076.0,391.6 1080.0,391.6 1084.0,391.7 1088.0,391.7 1092.0,391.8 1096.0,392.0 1100.0,392.1 1104.0,392.3 1108.0,392.5 1112.0,392.6 1116.0,392.8 1120.0,393.0 1124.0,393.2 1128.0,393.3 1132.0,393.5 1136.0,393.7 1140.0,393.9 1144.0,394.1 1148.0,394.2 1152.0,394.4" fill="none" stroke="#E5C75A" stroke-width="5" stroke-dasharray="14 10" stroke-linejoin="round"/>
+<circle cx="160.0" cy="523.5" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="224.0" cy="494.3" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="256.0" cy="494.3" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="328.0" cy="522.2" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="364.0" cy="468.1" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="392.0" cy="348.4" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="480.0" cy="330.4" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="576.0" cy="341.1" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="640.0" cy="330.4" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="760.0" cy="369.3" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="840.0" cy="347.9" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="960.0" cy="485.6" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="1008.0" cy="431.1" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<circle cx="1120.0" cy="393.0" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<rect x="140" y="44" width="560" height="44" rx="8" fill="#0A1510" stroke="#E5C75A" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="420" y="74" fill="#E5C75A" font-size="24" text-anchor="middle" font-family="Menlo, Consolas, monospace">PROJECTION · SYNTHETIC DATA · NOT MEASURED</text>
+</svg>
