@@ -21,6 +21,15 @@
 .lf-bands { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; max-width: 48rem; }
 .lf-bands li { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .8rem 1rem; color: var(--muted); }
 .lf-bands b { display: block; font: 500 .8rem var(--mono); color: var(--amber); margin-bottom: .2rem; }
+.lf-h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.lf-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; margin-top: 1.8rem; }
+.lf-compare .col { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.2rem 1.3rem; }
+.lf-compare .col.proj { border-style: dashed; border-color: rgba(229,199,90,.45); }
+.lf-compare h3 { font-size: 1.15rem; margin: 0 0 .6rem; }
+.lf-compare ul { margin: 0; padding-left: 1.1rem; color: var(--muted); line-height: 1.55; }
+.lf-compare li + li { margin-top: .5rem; }
+.lf-compare b { color: var(--text); font-weight: 600; }
+.lf-note { color: var(--dim); font-size: .95rem; margin: 1rem 0 0; max-width: 48rem; }
 .lf-projcard { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding: 1.2rem 1.4rem; border: 1px dashed rgba(229,199,90,.55); border-radius: var(--radius-md); color: var(--text); text-decoration: none; max-width: 48rem; }
 .lf-projcard span { color: var(--muted); display: block; margin-top: .2rem; }
 .lf-projcard svg { width: 1.1rem; height: 1.1rem; color: var(--amber); flex: none; }

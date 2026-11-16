@@ -66,7 +66,21 @@
           <div class="chart"><img src="/assets/leaf-v3-projection-2027.svg" width="1200" height="675" loading="lazy" alt="Projection with synthetic data: an illustrative leaf curve from 400 to 1700 nm with the planned 2027 channels marked; not a measurement"></div>
           <figcaption>Synthetic data: an illustrative leaf curve, not a reading from any leaf or any scanner. Dots mark the planned channels.</figcaption>
         </figure>
-        <ul class="lf-bands"><li><b>450&ndash;740 nm</b>Pigments, greenness and the red edge</li><li><b>850 nm</b>Leaf structure</li><li><b>970, 1200, 1450 nm</b>Leaf water</li><li><b>1650 nm</b>Dry matter</li></ul>
+        <h3 class="lf-h3">What each can tell you</h3>
+        <div class="lf-compare">
+          <div class="col"><p class="lf-tag">Today &middot; measured</p><h3>Bench scanner, 410&ndash;940 nm</h3><ul>
+            <li><b>Relative reflectance</b> in 18 bands: the measured chart above.</li>
+            <li><b>Red-edge greenness index</b> (R760/R705 &minus; 1), a proxy for chlorophyll and, after calibration, nitrogen. On the apple leaf above it is about 0.6: a relative number, not calibrated.</li>
+            <li><b>No nutrient values yet:</b> chlorophyll and nitrogen proxies need per-crop calibration against lab tests.</li>
+          </ul></div>
+          <div class="col proj"><p class="lf-tag proj">2027 &middot; planned</p><h3>New board, about 450&ndash;1650 nm</h3><ul>
+            <li><b>The same greenness index</b>, from its pigment and red-edge channels.</li>
+            <li><b>Leaf water:</b> the dip near 1450 nm compared with 1300 nm, with weaker water bands at 970 and 1200 nm.</li>
+            <li><b>Dry matter and leaf structure</b> (850 and 1650 nm), used to correct the other readings.</li>
+            <li><b>A second, weaker nitrogen proxy:</b> leaf protein absorbs near 1510 and 1650 nm. The signal is small and sits beside the water dip, so it is usable only with very low noise and a model that removes water first.</li>
+          </ul></div>
+        </div>
+        <p class="lf-note">Neither scanner reads phosphorus, potassium, calcium, magnesium or disease directly. Nutrient numbers wait for pairing with lab tests.</p>
       </div>
       <div class="lf-links"><a class="btn primary" href="/sample-report/">See the sample reports <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="/#what">Back to what we do</a></div>
     </div>

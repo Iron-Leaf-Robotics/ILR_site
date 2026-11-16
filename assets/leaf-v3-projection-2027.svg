@@ -39,6 +39,11 @@
 <circle cx="960.0" cy="485.6" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
 <circle cx="1008.0" cy="431.1" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
 <circle cx="1120.0" cy="393.0" r="9" fill="#0A1510" stroke="#E5C75A" stroke-width="4.5"/>
+<text x="377.6" y="261.7" fill="#5FE3A1" font-size="24" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">greenness · N proxy</text>
+<text x="760.0" y="429.1" fill="#E5C75A" font-size="24" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">water</text>
+<text x="960.0" y="532.1" fill="#E5C75A" font-size="24" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">leaf water</text>
+<text x="1008.0" y="343.3" fill="#E5C75A" font-size="24" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">protein · weak N proxy</text>
+<text x="1152.0" y="278.9" fill="#E5C75A" font-size="24" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif">dry matter</text>
 <rect x="140" y="44" width="560" height="44" rx="8" fill="#0A1510" stroke="#E5C75A" stroke-width="2" stroke-dasharray="8 6"/>
 <text x="420" y="74" fill="#E5C75A" font-size="24" text-anchor="middle" font-family="Menlo, Consolas, monospace">PROJECTION · SYNTHETIC DATA · NOT MEASURED</text>
 </svg>
