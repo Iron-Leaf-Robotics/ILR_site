@@ -417,18 +417,20 @@
             <h3>Gopher mounds</h3>
             <p>Ground cameras record each row. An early model flags frames that may show mounds; a person confirms or rejects each one before it counts.</p>
             <p class="cap">Okanagan orchard, October 2026. Model output; prototype, not validated. Demo-only model, trained on footage that includes this pass.</p>
+            <a class="what-more" href="/gopher/">Gopher scouting <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </li>
         <li class="what-card reveal" style="--i:1">
-          <div class="sees-media" data-clip="stakes-c1-model">
-            <img src="/assets/media/stakes-c1-model/stakes-c1-model-poster.webp" width="1280" height="720" loading="lazy" alt="Cart ground camera frame with prototype model boxes on irrigation stakes">
+          <div class="sees-media">
+            <video data-inview muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-tile/weeder-tile-poster.webp" aria-label="A vineyard row seen from the cart, with the prototype weeder model's outlines on trunks, posts and drip line"><source src="/assets/media/weeder-tile/weeder-tile-720.webm" type="video/webm"><source src="/assets/media/weeder-tile/weeder-tile-720.mp4" type="video/mp4"></video>
             <div class="shade"></div>
           </div>
           <div class="body">
             <div class="tags"><span class="chip amber"><span class="dot"></span>In development</span><span class="chip prov model-unreviewed">Model output, not yet checked</span></div>
-            <h3>Irrigation stakes</h3>
-            <p>An early stake model marks sprinkler stakes in cart camera footage. Growers have shown interest in stake checks.</p>
-            <p class="cap">Okanagan orchard, October 2026. Model output; prototype, not validated; not yet checked by a person. Demo-only model, trained on footage that includes this pass.</p>
+            <h3>Under-row weeder</h3>
+            <p>A tractor-mounted, vision-guided under-row weeding kit, in development. First grower pilots are planned for spring 2027.</p>
+            <p class="cap">What an under-row weeder has to see and avoid: our prototype weeder model in training outlines trunks (yellow), posts (green) and drip line (blue). Okanagan vineyard, November 2026, a farm in its training footage. Not validated.</p>
+            <a class="what-more" href="/under-row-weeder/">Under-row weeder <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </li>
         <li class="what-card reveal" style="--i:2">
@@ -440,6 +442,7 @@
             <h3>Leaf scanner</h3>
             <p>Reads relative leaf reflectance across 18 bands, 410&ndash;940 nm. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027.</p>
             <p class="cap">One apple leaf, bench reading, October 2026. Raw relative reflectance.</p>
+            <a class="what-more" href="/leaf-scanner/">Leaf scanner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </li>
       </ul>
@@ -838,6 +841,7 @@
 </footer>
 
 <script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/inview-clips.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15e10db8485a4055a0745e1057180f8e"}'></script>
 </body>
