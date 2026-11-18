@@ -242,7 +242,7 @@
   }
 
   /* ===== Roadmap ===== */
-  .roadmap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--border); }
+  .roadmap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); }
   .roadmap li { padding: 2rem 2rem 0 0; position: relative; }
   .roadmap li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--border-hi); }
   .roadmap li.now::before { background: var(--mint); box-shadow: 0 0 0 6px var(--mint-soft); animation: pulse 2s ease-in-out infinite; }
@@ -375,7 +375,7 @@
         <span class="line-mask" aria-hidden="true" style="--i:1"><span>for <em>orchards and</em></span></span>
         <span class="line-mask" aria-hidden="true" style="--i:2"><span><em>vineyards.</em></span></span>
       </h1>
-      <p class="lead reveal" style="--i:4">Robots that monitor and tend to every tree &amp; vine. Today, that is a human-pushed sensor cart that records the rows it passes and ties each gopher mark to a place in the block, with irrigation issues and canopy health on the roadmap.</p>
+      <p class="lead reveal" style="--i:4">Robots that monitor and tend to every tree &amp; vine. Today, that is a human-pushed sensor cart that records the rows it passes and ties each gopher mark to a place in the block. In the spring, we will mount it on the equipment already driving through the rows to improve the mechanical weeder systems already in use alongside our gopher detections. The handheld leaf scanner kicks off our canopy health roadmap.</p>
       <div class="actions reveal" style="--i:5">
         <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe5dzY7OfdAvxtrpBQ2OQt7nHWoGa4omEySV5xiUur_IMOnBg/viewform" target="_blank" rel="noopener">Book a free field demo
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -599,7 +599,6 @@
       <div class="tabs reveal" role="tablist" aria-label="Finding types">
         <button class="tab" role="tab" id="tab-gophers" aria-controls="panel-gophers" aria-selected="true"><span class="k">A</span>Gopher mounds</button>
         <button class="tab" role="tab" id="tab-stakes" aria-controls="panel-stakes" aria-selected="false" tabindex="-1"><span class="k">B</span>Under-row weeder</button>
-        <button class="tab" role="tab" id="tab-canopy" aria-controls="panel-canopy" aria-selected="false" tabindex="-1"><span class="k">C</span>Canopy and dripline</button>
       </div>
 
       <div class="sees-panel reveal" role="tabpanel" id="panel-gophers" aria-labelledby="tab-gophers">
@@ -634,23 +633,6 @@
             <li><span>Focus</span><span>Trunks, posts, stakes, lines and emitters</span></li>
             <li><span>Model</span><span>Prototype in training, not validated</span></li>
             <li><span>Pilots</span><span>Planned for spring 2027</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="sees-panel" role="tabpanel" id="panel-canopy" aria-labelledby="tab-canopy" hidden>
-        <div class="sees-media" data-clip-cat="canopy">
-          <div class="pending-media"><div><b>Canopy clips</b>No clip published yet</div></div>
-          <div class="shade"></div>
-          <div class="chips" data-clip-chips></div>
-        </div>
-        <div class="sees-copy">
-          <span class="chip"><span class="dot"></span>Early work</span>
-          <h3>Canopy and dripline</h3>
-          <p>Canopy scanning is planned; it is not a validated capability today.</p>
-          <ul>
-            <li><span>Status</span><span>Planned canopy scanning</span></li>
-            <li><span>On the roadmap</span><span>No date set</span></li>
           </ul>
         </div>
       </div>
@@ -734,10 +716,9 @@
       </div>
       <ol class="roadmap">
         <li class="now reveal" style="--i:0"><time>Fall 2026 · Now</time><h3>Record gopher activity for review</h3><p>Free field demos with Okanagan growers, with each finding checked by a reviewer.</p></li>
-        <li class="reveal" style="--i:1"><time>Next</time><h3>Ground and canopy in the same pass</h3><p>Planned: ground issues and canopy condition recorded alongside gopher activity, without a second walk.</p></li>
+        <li class="reveal" style="--i:1"><time>Spring 2027</time><h3>Under-row weeder pilots</h3><p>A tractor-mounted, vision-guided under-row weeding kit is in development; first grower pilots are planned for spring 2027.</p></li>
         <li class="reveal" style="--i:2"><time>2027</time><h3>Leaf scanner</h3><p>A bench prototype reads relative leaf reflectance. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027. Soil-probe timing depends on scanner progress and funding.</p></li>
-        <li class="reveal" style="--i:3"><time>Spring 2027</time><h3>Under-row weeder pilots</h3><p>A tractor-mounted, vision-guided under-row weeding kit is in development; first grower pilots are planned for spring 2027.</p></li>
-        <li class="reveal" style="--i:4"><time>Beyond</time><h3>Less walking, more doing</h3><p>Pruning follows on a robot of its own, with no date set.</p></li>
+        <li class="reveal" style="--i:3"><time>Beyond</time><h3>Less walking, more doing</h3><p>Pruning follows on a robot of its own, with no date set.</p></li>
       </ol>
     </div>
   </section>
