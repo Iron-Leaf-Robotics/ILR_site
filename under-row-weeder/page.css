@@ -29,3 +29,15 @@
 .wd-stats b { display: block; font-size: clamp(1.8rem, 3.4vw, 2.4rem); color: var(--mint); letter-spacing: -.02em; }
 .wd-stats span { display: block; color: var(--muted); margin-top: .4rem; line-height: 1.5; }
 @media (max-width: 52rem) { .wd-side { grid-template-columns: minmax(0, 1fr); } }
+
+/* R83 2026-11-28: concept-render clip (R48) replaces the how-it-works diagram */
+.wd-video.wd-renderv { aspect-ratio: 1280 / 800; }
+.wd-vwrap { position: relative; }
+.wd-concept { position: absolute; top: .7rem; left: .7rem; font: 500 .78rem/1.2 var(--mono); color: var(--amber); background: rgba(7, 16, 12, .8); border: 1px solid rgba(229, 199, 90, .5); border-radius: 999px; padding: .35rem .7rem; pointer-events: none; }
+.wd-render { margin: 0; }
+@media (max-width: 30rem) { .wd-concept { top: .45rem; left: .45rem; font-size: .66rem; padding: .25rem .55rem; } }
+@media (min-width: 52.01rem) {
+  .wd-how { grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); align-items: start; }
+  .wd-how .wd-steps { grid-template-columns: minmax(0, 1fr); margin: 0; gap: .8rem; }
+  .wd-how .wd-steps li { padding: .95rem 1.1rem; }
+}
