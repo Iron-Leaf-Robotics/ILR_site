@@ -41,3 +41,49 @@
   .wd-how .wd-steps { grid-template-columns: minmax(0, 1fr); margin: 0; gap: .8rem; }
   .wd-how .wd-steps li { padding: .95rem 1.1rem; }
 }
+
+/* R83 2026-11-28: weeder camera viewer (R48 concept render), site styling */
+.wcv { --wcv-h: clamp(12.5rem, 30vw, 26rem); margin-top: 1.4rem; }
+.wcv [hidden] { display: none !important; }
+.wcv-stage { position: relative; background: #000; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; height: calc(var(--wcv-h) + 5.6rem); }
+.wcv-flat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+.wcv-flat.off { opacity: 0; pointer-events: none; }   /* stays rendered: a display:none video stops feeding the 3D texture on iPhone */
+.wcv-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--border-hi) transparent; padding-top: 3.1rem; }
+.wcv-inner { position: relative; height: var(--wcv-h); aspect-ratio: 3072 / 726; margin: 0 auto; }
+.wcv-inner video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wcv-tick { position: absolute; top: -1.75rem; transform: translateX(-50%); font: 500 .75rem var(--mono); color: var(--muted); white-space: nowrap; pointer-events: none; }
+.wcv-tick::after { content: ""; position: absolute; left: 50%; top: 1.2rem; width: 1px; height: .5rem; background: var(--muted); }
+.wcv-tick.ahead { color: var(--mint); }
+.wcv-tick.ahead::after { background: var(--mint); height: calc(var(--wcv-h) + .5rem); opacity: .45; }
+.wcv-gl { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+.wcv-gl canvas { display: block; width: 100%; height: 100%; }
+.wcv .wd-concept { z-index: 3; }
+.wcv-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; font: 600 .95rem var(--body); color: var(--bg-deep); background: var(--mint); border: 0; border-radius: 999px; padding: .75rem 1.2rem; min-height: 44px; cursor: pointer; }
+.wcv-readout { position: absolute; left: 50%; bottom: .8rem; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: .6rem; background: rgba(7, 16, 12, .82); border: 1px solid var(--border); border-radius: 10px; padding: .3rem .75rem .3rem .3rem; font: 500 .8rem var(--mono); color: var(--text); font-variant-numeric: tabular-nums; pointer-events: none; white-space: nowrap; }
+.wcv-dial { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid var(--border-hi); position: relative; flex: none; }
+.wcv-dial i { position: absolute; left: 50%; top: 50%; width: 7px; height: 11px; margin: -5px 0 0 -3.5px; background: var(--muted); border-radius: 2px; }
+.wcv-wedge { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from -30deg, rgba(95, 227, 161, .5) 0 60deg, transparent 60deg); }
+.wcv-msg { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 4; width: max-content; max-width: min(86%, 26rem); margin: 0; background: rgba(7, 16, 12, .9); border: 1px solid var(--border-hi); border-radius: 12px; padding: .8rem 1rem; text-align: center; color: var(--text); font-size: .95rem; line-height: 1.45; pointer-events: none; }
+.wcv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1rem; }
+.wcv-bar .btn { min-height: 44px; cursor: pointer; font-family: var(--body); }
+.wcv-hint { color: var(--dim); font-size: .95rem; }
+.wcv-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wcv.is-3d .wcv-stage { height: calc(var(--wcv-h) + 7rem); }
+@media (max-width: 30rem) { .wcv { --wcv-h: 13rem; } .wcv.is-3d .wcv-stage { height: 26rem; } }
+@media (prefers-reduced-motion: reduce) { .wcv-scroll { scroll-behavior: auto; } }
+
+/* layout C: preview card, viewer opens full screen */
+.wcv-card { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: #000; cursor: pointer; }
+.wcv-card img { display: block; width: 100%; height: clamp(10rem, 23.6vw, 18.4rem); object-fit: cover; }
+.wcv-card .wcv-open { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); white-space: nowrap; }
+.wcv-card:hover .wcv-open { background: var(--mint-hi); }
+.wcv-card:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.wcv-dialog { position: fixed; inset: 0; z-index: 200; background: var(--bg-deep); display: flex; flex-direction: column; padding: max(.8rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
+.wcv-dialog[hidden] { display: none; }
+.wcv-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
+.wcv-title { margin: 0; font: 700 clamp(1.05rem, 2vw, 1.35rem) var(--display); }
+.wcv-ov { --wcv-h: min(56vh, 46vw); }
+.wcv-ov .wcv-stage, .wcv-ov.is-3d .wcv-stage { flex: 1; height: auto; min-height: 0; }
+.wcv-ov .wcv-bar { justify-content: center; }
+html.wcv-lock, html.wcv-lock body { overflow: hidden; }
+@media (max-width: 30rem) { .wcv-ov { --wcv-h: 15rem; } .wcv-ov.is-3d .wcv-stage { height: auto; } }

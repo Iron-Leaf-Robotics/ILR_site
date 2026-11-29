@@ -69,6 +69,31 @@
         </div>
         <p class="wd-note">Mechanical weeding only: nothing is sprayed. The same pass can also record gopher activity for the block's map.</p>
       </section>
+      <section class="wd-block" id="cameras">
+        <p class="eyebrow">Concept render &middot; planned, not built</p>
+        <h2 class="wd-h2">See what the cameras see</h2>
+        <div class="wd-text"><p>In this concept render, two cameras, one on each side of the tractor, are stitched into one view of a computer-drawn vineyard row. Swipe sideways to look along the row, or switch to 3D and move your phone (or drag) to look around.</p></div>
+        <div class="wcv wcv-ov" data-wcv="overlay">
+          <button class="wcv-card reveal" type="button" data-wcv-open aria-haspopup="dialog"><img src="/assets/media/weeder-cameras/weeder-cameras-poster.jpg" width="3072" height="726" loading="lazy" alt="Preview of the stitched camera view of the concept render"><span class="wd-concept">Concept render: planned, not built</span><span class="btn primary wcv-open">Open the camera view</span></button>
+          <div class="wcv-dialog" role="dialog" aria-modal="true" aria-labelledby="wcv-title" hidden>
+            <div class="wcv-top"><p class="wcv-title" id="wcv-title">See what the cameras see</p><button class="btn ghost wcv-close" type="button" data-wcv-close>Close</button></div>
+            <div class="wcv-stage">
+            <div class="wcv-flat"><div class="wcv-scroll"><div class="wcv-inner">
+              <video class="wcv-video" muted loop playsinline preload="none" crossorigin="anonymous" width="3072" height="726" aria-label="Stitched view from both cameras of the concept render, looking along a computer-drawn vineyard row"><source data-src="/assets/media/weeder-cameras/weeder-cameras-3072.webm" type="video/webm"><source data-src="/assets/media/weeder-cameras/weeder-cameras-3072.mp4" type="video/mp4"></video>
+              <span class="wcv-tick" style="left:25%">Left side</span><span class="wcv-tick ahead" style="left:50%">Straight ahead</span><span class="wcv-tick" style="left:75%">Right side (weeder)</span>
+            </div></div></div>
+            <div class="wcv-gl" hidden></div>
+            <span class="wd-concept">Concept render: planned, not built</span>
+            <button class="wcv-play" type="button" hidden>Play the camera view</button>
+            <div class="wcv-readout" hidden aria-hidden="true"><span class="wcv-dial"><span class="wcv-wedge"></span><i></i></span><span class="wcv-dir">Straight ahead</span></div>
+            <p class="wcv-msg" hidden></p>
+          </div>
+          <div class="wcv-bar"><button class="btn primary" type="button" data-wcv-toggle aria-pressed="false">3D view</button><button class="btn ghost" type="button" data-wcv-recenter hidden>Set straight ahead</button><span class="wcv-hint">Swipe sideways to look along the row.</span></div>
+          <p class="wcv-live" aria-live="polite"></p>
+          </div>
+        </div>
+        <p class="wd-note">Render setup: cameras 1.5 m up, angled 65&deg; out and 60&deg; down. The light border marks the edge of what the cameras see; black is where neither camera sees.</p>
+      </section>
       <section class="wd-block" id="model">
         <p class="eyebrow">Vision</p>
         <h2 class="wd-h2">The model we're training</h2>
@@ -139,6 +164,7 @@
 
 <script src="/assets/js/site.js" defer></script>
 <script src="/under-row-weeder/clip.js" defer></script>
+<script src="/under-row-weeder/viewer.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15e10db8485a4055a0745e1057180f8e"}'></script>
 </body>
