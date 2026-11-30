@@ -322,13 +322,7 @@
   .what-card h3 { font-size: 1.2rem; margin: .2rem 0 0; }
   .what-card p { margin: 0; color: var(--muted); }
   .what-card .cap { margin-top: auto; padding-top: .5rem; font-size: .78rem; color: var(--dim); line-height: 1.45; }
-  .what-steps { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
-  .what-steps li { border-top: 1px solid var(--border); padding-top: .8rem; }
-  .what-steps .k { font-family: var(--mono); font-size: .78rem; color: var(--mint); margin-right: .5rem; }
-  .what-steps b { font-weight: 700; }
-  .what-steps p { margin: .3rem 0 0; color: var(--muted); font-size: .95rem; }
-  .what-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
-  @media (max-width: 58rem) { .what-cards, .what-steps { grid-template-columns: 1fr; } }
+  @media (max-width: 58rem) { .what-cards { grid-template-columns: 1fr; } }
 </style>
 </head>
 
@@ -448,15 +442,6 @@
           </div>
         </li>
       </ul>
-      <ol class="what-steps reveal">
-        <li><span class="k">01</span><b>Walk</b><p>Push the cart down each row. Cameras, lidar and GPS record as it goes.</p></li>
-        <li><span class="k">02</span><b>Flag</b><p>Early models flag frames worth a look. A person confirms or rejects each one before it counts.</p></li>
-        <li><span class="k">03</span><b>Report</b><p>You get a map of reviewed marks by row and location, as leads to check on the ground.</p></li>
-      </ol>
-      <div class="what-links">
-        <a class="btn primary" href="/sample-report/">See a sample report</a>
-        <a class="btn ghost" href="#platform">How a pass works</a>
-      </div>
     </div>
   </section>
 
