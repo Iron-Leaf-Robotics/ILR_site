@@ -44,7 +44,8 @@
                     0.3201
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -61,7 +62,8 @@
             "lat": 0.0020685,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -147,7 +149,8 @@
                     0.3783
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -157,7 +160,8 @@
                     0.2629
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -174,7 +178,8 @@
             "lat": 0.00110188,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -223,7 +228,8 @@
                     0.3683
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -233,7 +239,8 @@
                     0.0263
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -243,7 +250,8 @@
                     0.0705
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -253,7 +261,8 @@
                     0.1083
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -270,7 +279,8 @@
             "lat": 0.00120604,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -356,7 +366,8 @@
                     0.3446
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -366,7 +377,8 @@
                     0.1379
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -383,7 +395,8 @@
             "lat": 0.0014098,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -469,7 +482,8 @@
                     0.145
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -479,7 +493,8 @@
                     0.2
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -489,7 +504,8 @@
                     0.2533
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -506,7 +522,8 @@
             "lat": 0.00206807,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -592,7 +609,8 @@
                     0.2604
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -602,7 +620,8 @@
                     0.2138
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -612,7 +631,8 @@
                     0.1779
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -629,7 +649,8 @@
             "lat": 0.00203066,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -715,7 +736,8 @@
                     0.203
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -732,7 +754,8 @@
             "lat": 0.00200561,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -781,7 +804,8 @@
                     0.2417
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -798,7 +822,8 @@
             "lat": 0.00200408,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -847,7 +872,8 @@
                     0.1787
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -864,7 +890,8 @@
             "lat": 0.0019114,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -913,7 +940,8 @@
                     0.1859
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -923,7 +951,8 @@
                     0.135
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -933,7 +962,8 @@
                     0.1516
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -950,7 +980,8 @@
             "lat": 0.00157672,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -999,7 +1030,8 @@
                     0.2075
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -1009,7 +1041,8 @@
                     0.2333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -1019,7 +1052,8 @@
                     0.3191
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -1029,7 +1063,8 @@
                     0.08
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -1039,7 +1074,8 @@
                     0.2487
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -1049,7 +1085,8 @@
                     0.2267
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -1066,7 +1103,8 @@
             "lat": 0.00154733,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -1115,7 +1153,8 @@
                     0.2896
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -1125,7 +1164,8 @@
                     0.2746
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -1142,7 +1182,8 @@
             "lat": 0.00149663,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -1191,7 +1232,8 @@
                     0.2737
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -1208,7 +1250,8 @@
             "lat": 0.00147838,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -1257,7 +1300,8 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -1274,7 +1318,8 @@
             "lat": 0.00205759,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -1360,7 +1405,8 @@
                     0.2334
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -1370,7 +1416,8 @@
                     0.2963
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -1380,7 +1427,8 @@
                     0.1779
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -1397,7 +1445,8 @@
             "lat": 0.00215035,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -1446,7 +1495,9 @@
                     0.2087
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent",
+                  "own": true
                 },
                 {
                   "box": [
@@ -1456,7 +1507,8 @@
                     0.1875
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -1473,7 +1525,8 @@
             "lat": 0.00207264,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -1522,7 +1575,8 @@
                     0.316
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -1539,7 +1593,8 @@
             "lat": 0.00124124,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -1588,7 +1643,8 @@
                     0.2158
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -1598,7 +1654,8 @@
                     0.1217
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -1615,7 +1672,8 @@
             "lat": 0.00118011,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -1664,7 +1722,8 @@
                     0.2467
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -1674,7 +1733,8 @@
                     0.1999
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -1691,7 +1751,8 @@
             "lat": 0.00101818,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -1740,7 +1801,8 @@
                     0.4258
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -1757,7 +1819,8 @@
             "lat": 0.00214621,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -1806,7 +1869,8 @@
                     0.3042
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -1816,7 +1880,8 @@
                     0.1975
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -1826,7 +1891,8 @@
                     0.1229
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -1843,7 +1909,8 @@
             "lat": 0.00204128,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -1892,7 +1959,9 @@
                     0.2804
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 },
                 {
                   "box": [
@@ -1902,7 +1971,8 @@
                     0.1887
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -1912,7 +1982,8 @@
                     0.2025
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -1929,7 +2000,8 @@
             "lat": 0.00121298,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -2015,7 +2087,8 @@
                     0.3042
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -2032,7 +2105,8 @@
             "lat": 0.0008997,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -2081,7 +2155,8 @@
                     0.3142
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -2091,7 +2166,8 @@
                     0.1383
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -2101,7 +2177,8 @@
                     0.1484
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -2111,7 +2188,9 @@
                     0.3016
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 },
                 {
                   "box": [
@@ -2121,7 +2200,8 @@
                     0.1379
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -2138,7 +2218,8 @@
             "lat": 0.00210182,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -2187,7 +2268,8 @@
                     0.2196
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -2197,7 +2279,8 @@
                     0.2367
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -2207,7 +2290,8 @@
                     0.107
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -2217,7 +2301,8 @@
                     0.185
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -2234,7 +2319,8 @@
             "lat": 0.00208141,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -2320,7 +2406,8 @@
                     0.2158
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -2337,7 +2424,8 @@
             "lat": 0.00103204,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -2497,7 +2585,8 @@
                     0.1527
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -2514,7 +2603,8 @@
             "lat": 0.00212021,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -2563,7 +2653,8 @@
                     0.25
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -2580,7 +2671,8 @@
             "lat": 0.002004,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -2629,7 +2721,8 @@
                     0.2299
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -2646,7 +2739,8 @@
             "lat": 0.00196642,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -2695,7 +2789,8 @@
                     0.4292
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -2705,7 +2800,8 @@
                     0.1809
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -2715,7 +2811,8 @@
                     0.1334
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -2732,7 +2829,8 @@
             "lat": 0.00189542,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -2781,7 +2879,8 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -2798,7 +2897,8 @@
             "lat": 0.00181818,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -2921,7 +3021,8 @@
                     0.1333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -2931,7 +3032,8 @@
                     0.125
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -2941,7 +3043,8 @@
                     0.2
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -2958,7 +3061,8 @@
             "lat": 0.00175069,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -3007,7 +3111,8 @@
                     0.3379
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -3024,7 +3129,8 @@
             "lat": 0.00172751,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -3073,7 +3179,8 @@
                     0.3767
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -3090,7 +3197,8 @@
             "lat": 0.00141925,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -3139,7 +3247,8 @@
                     0.1724
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -3149,7 +3258,8 @@
                     0.1838
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -3166,7 +3276,8 @@
             "lat": 0.00122316,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -3215,7 +3326,8 @@
                     0.1735
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -3225,7 +3337,8 @@
                     0.1768
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -3242,7 +3355,8 @@
             "lat": 0.00117624,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -3291,7 +3405,8 @@
                     0.3114
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -3308,7 +3423,8 @@
             "lat": 0.00111658,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -3394,7 +3510,8 @@
                     0.245
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -3411,7 +3528,8 @@
             "lat": 0.00198499,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -3460,7 +3578,9 @@
                     0.2271
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent",
+                  "own": true
                 },
                 {
                   "box": [
@@ -3470,7 +3590,8 @@
                     0.125
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -3487,7 +3608,8 @@
             "lat": 0.00190782,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -3647,7 +3769,8 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -3664,7 +3787,8 @@
             "lat": 0.00213973,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -3713,7 +3837,8 @@
                     0.2873
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -3730,7 +3855,8 @@
             "lat": 0.00182326,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -3779,7 +3905,8 @@
                     0.2699
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -3796,7 +3923,8 @@
             "lat": 0.00184615,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -3993,7 +4121,8 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -4010,7 +4139,8 @@
             "lat": 0.00148461,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -4059,7 +4189,8 @@
                     0.3186
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -4076,7 +4207,8 @@
             "lat": 0.00144611,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -4236,7 +4368,8 @@
                     0.217
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -4253,7 +4386,8 @@
             "lat": 0.0021266,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -4302,7 +4436,8 @@
                     0.2892
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -4312,7 +4447,8 @@
                     0.4046
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -4329,7 +4465,8 @@
             "lat": 0.00133145,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -4378,7 +4515,8 @@
                     0.2233
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -4388,7 +4526,8 @@
                     0.1446
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -4398,7 +4537,8 @@
                     0.2929
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -4415,7 +4555,8 @@
             "lat": 0.00125458,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -4464,7 +4605,8 @@
                     0.2729
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -4474,7 +4616,8 @@
                     0.1513
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -4484,7 +4627,8 @@
                     0.1192
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -4501,7 +4645,8 @@
             "lat": 0.00121087,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -4624,7 +4769,8 @@
                     0.3125
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -4634,7 +4780,8 @@
                     0.4575
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -4644,7 +4791,8 @@
                     0.5716
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -4654,7 +4802,8 @@
                     0.3925
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -4671,7 +4820,8 @@
             "lat": 0.00200128,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -4720,7 +4870,8 @@
                     0.1748
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -4737,7 +4888,8 @@
             "lat": 0.00198687,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -4823,7 +4975,8 @@
                     0.2162
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -4833,7 +4986,8 @@
                     0.1217
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -4850,7 +5004,8 @@
             "lat": 0.00206288,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -4936,7 +5091,8 @@
                     0.1488
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -4946,7 +5102,8 @@
                     0.1812
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -4963,7 +5120,8 @@
             "lat": 0.00194877,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -5012,7 +5170,8 @@
                     0.2538
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -5029,7 +5188,8 @@
             "lat": 0.00215614,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -5078,7 +5238,8 @@
                     0.2029
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5088,7 +5249,8 @@
                     0.1812
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5098,7 +5260,8 @@
                     0.1579
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5108,7 +5271,8 @@
                     0.4079
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -5125,7 +5289,8 @@
             "lat": 0.00206463,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -5174,7 +5339,8 @@
                     0.3242
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5184,7 +5350,8 @@
                     0.0951
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -5201,7 +5368,8 @@
             "lat": 0.00194551,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -5287,7 +5455,8 @@
                     0.3242
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5297,7 +5466,8 @@
                     0.2171
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -5314,7 +5484,8 @@
             "lat": 0.00210355,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -5400,7 +5571,8 @@
                     0.2096
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5410,7 +5582,8 @@
                     0.3946
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -5427,7 +5600,8 @@
             "lat": 0.00205194,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -5476,7 +5650,8 @@
                     0.2333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5486,7 +5661,8 @@
                     0.1054
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -5503,7 +5679,8 @@
             "lat": 0.00203168,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -5552,7 +5729,8 @@
                     0.1908
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5562,7 +5740,8 @@
                     0.145
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5572,7 +5751,8 @@
                     0.1687
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -5589,7 +5769,8 @@
             "lat": 0.00191083,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -5638,7 +5819,8 @@
                     0.24
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -5648,7 +5830,8 @@
                     0.1613
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -5658,7 +5841,8 @@
                     0.0962
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -5675,7 +5859,8 @@
             "lat": 0.00189239,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -5724,7 +5909,8 @@
                     0.135
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5734,7 +5920,8 @@
                     0.1741
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -5751,7 +5938,8 @@
             "lat": 0.00212893,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -5800,7 +5988,8 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -5817,7 +6006,8 @@
             "lat": 0.00208035,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -5866,7 +6056,8 @@
                     0.1546
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5876,7 +6067,8 @@
                     0.2796
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5886,7 +6078,8 @@
                     0.3087
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -5903,7 +6096,8 @@
             "lat": 0.00214807,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -5989,7 +6183,8 @@
                     0.2533
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -5999,7 +6194,8 @@
                     0.1446
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -6009,7 +6205,8 @@
                     0.1792
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -6026,7 +6223,8 @@
             "lat": 0.00212433,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -6075,7 +6273,8 @@
                     0.1825
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -6092,7 +6291,8 @@
             "lat": 0.00208621,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -6178,7 +6378,8 @@
                     0.3182
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -6195,7 +6396,8 @@
             "lat": 0.00190461,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -6244,7 +6446,8 @@
                     0.145
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -6254,7 +6457,8 @@
                     0.1675
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -6264,7 +6468,8 @@
                     0.1404
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -6274,7 +6479,8 @@
                     0.2408
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -6284,7 +6490,8 @@
                     0.2063
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -6301,7 +6508,8 @@
             "lat": 0.00183871,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -6350,7 +6558,8 @@
                     0.4654
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -6360,7 +6569,8 @@
                     0.2137
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -6377,7 +6587,8 @@
             "lat": 0.00170461,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -6500,7 +6711,8 @@
                     0.2638
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -6517,7 +6729,8 @@
             "lat": 0.0021497,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -6566,7 +6779,8 @@
                     0.3168
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -6583,7 +6797,8 @@
             "lat": 0.00204908,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -6706,7 +6921,8 @@
                     0.395
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -6723,7 +6939,8 @@
             "lat": 0.00118509,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -6772,7 +6989,8 @@
                     0.1679
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -6782,7 +7000,8 @@
                     0.0559
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -6792,7 +7011,8 @@
                     0.13
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -6809,7 +7029,8 @@
             "lat": 0.00122455,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -6858,7 +7079,8 @@
                     0.23
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -6868,7 +7090,8 @@
                     0.1316
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -6878,7 +7101,8 @@
                     0.13
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -6895,7 +7119,8 @@
             "lat": 0.00220038,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -7018,7 +7243,8 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -7035,7 +7261,8 @@
             "lat": 0.00216516,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -7158,7 +7385,8 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -7175,7 +7403,8 @@
             "lat": 0.00217012,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -7224,7 +7453,8 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -7241,7 +7471,8 @@
             "lat": 0.0021207,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -7327,7 +7558,8 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -7344,7 +7576,8 @@
             "lat": 0.0022039,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -7393,7 +7626,8 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -7410,7 +7644,8 @@
             "lat": 0.00214227,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -7460,7 +7695,9 @@
                     0.2106
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 },
                 {
                   "box": [
@@ -7470,7 +7707,8 @@
                     0.088
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -7480,7 +7718,8 @@
                     0.1501
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -7497,7 +7736,8 @@
             "lat": 0.00147841,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -7547,7 +7787,9 @@
                     0.2345
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 },
                 {
                   "box": [
@@ -7557,7 +7799,8 @@
                     0.1316
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -7574,7 +7817,8 @@
             "lat": 0.00153717,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -7624,7 +7868,9 @@
                     0.2585
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 }
               ],
               "derived": {
@@ -7641,7 +7887,8 @@
             "lat": 0.00191068,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -7691,7 +7938,9 @@
                     0.3437
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 },
                 {
                   "box": [
@@ -7701,7 +7950,8 @@
                     0.1157
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -7711,7 +7961,8 @@
                     0.1158
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -7721,7 +7972,8 @@
                     0.0862
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -7738,7 +7990,8 @@
             "lat": 0.00196603,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -7788,7 +8041,8 @@
                     0.4985
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "own": true
                 }
               ],
               "derived": {
@@ -7805,7 +8059,8 @@
             "lat": 0.00198126,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -7855,7 +8110,9 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 }
               ],
               "derived": {
@@ -7872,7 +8129,8 @@
             "lat": 0.00209689,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -7922,7 +8180,9 @@
                     0.273
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -7932,7 +8192,8 @@
                     0.1554
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -7949,7 +8210,8 @@
             "lat": 0.00216926,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -7999,7 +8261,9 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 }
               ],
               "derived": {
@@ -8016,7 +8280,8 @@
             "lat": 0.00219233,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8066,7 +8331,8 @@
                     0.2641
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 },
                 {
                   "box": [
@@ -8076,7 +8342,8 @@
                     0.2728
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -8093,7 +8360,8 @@
             "lat": 0.00207546,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8143,7 +8411,9 @@
                     0.393
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -8153,7 +8423,8 @@
                     0.0881
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -8170,7 +8441,8 @@
             "lat": 0.0019251,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8220,7 +8492,9 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 }
               ],
               "derived": {
@@ -8237,7 +8511,8 @@
             "lat": 0.00169555,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8287,7 +8562,9 @@
                     0.2934
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 }
               ],
               "derived": {
@@ -8304,7 +8581,8 @@
             "lat": 0.00161108,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8354,7 +8632,9 @@
                     0.1026
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -8364,7 +8644,8 @@
                     0.0792
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 },
                 {
                   "box": [
@@ -8374,7 +8655,8 @@
                     0.0963
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -8391,7 +8673,8 @@
             "lat": 0.00124987,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8441,7 +8724,8 @@
                     0.1502
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 },
                 {
                   "box": [
@@ -8451,7 +8735,8 @@
                     0.1334
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 },
                 {
                   "box": [
@@ -8461,7 +8746,8 @@
                     0.2061
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 },
                 {
                   "box": [
@@ -8471,7 +8757,8 @@
                     0.2376
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -8488,7 +8775,8 @@
             "lat": 0.00120368,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8538,7 +8826,9 @@
                     0.2461
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -8548,7 +8838,8 @@
                     0.2835
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -8565,7 +8856,8 @@
             "lat": 0.00094678,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8615,7 +8907,9 @@
                     0.1779
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -8625,7 +8919,8 @@
                     0.3263
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 },
                 {
                   "box": [
@@ -8635,7 +8930,8 @@
                     0.6432
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 },
                 {
                   "box": [
@@ -8645,7 +8941,8 @@
                     0.1004
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -8662,7 +8959,8 @@
             "lat": 0.00102604,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8712,7 +9010,9 @@
                     0.2744
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 }
               ],
               "derived": {
@@ -8729,7 +9029,8 @@
             "lat": 0.00109826,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8779,7 +9080,9 @@
                     0.2438
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 }
               ],
               "derived": {
@@ -8796,7 +9099,8 @@
             "lat": 0.00114808,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8846,7 +9150,9 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 }
               ],
               "derived": {
@@ -8863,7 +9169,8 @@
             "lat": 0.00118119,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -8913,7 +9220,9 @@
                     0.2361
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 },
                 {
                   "box": [
@@ -8923,7 +9232,8 @@
                     0.301
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -8940,7 +9250,8 @@
             "lat": 0.00124943,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -8990,7 +9301,9 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 }
               ],
               "derived": {
@@ -9007,7 +9320,8 @@
             "lat": 0.0019054,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -9057,7 +9371,9 @@
                     0.3394
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -9067,7 +9383,8 @@
                     0.1553
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 },
                 {
                   "box": [
@@ -9077,7 +9394,8 @@
                     0.24
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -9104,7 +9422,8 @@
             "lat": 0.00205214,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -9154,7 +9473,9 @@
                     0.7173
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 }
               ],
               "derived": {
@@ -9171,7 +9492,8 @@
             "lat": 0.00215787,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -9221,7 +9543,9 @@
                     0.2043
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 },
                 {
                   "box": [
@@ -9231,7 +9555,8 @@
                     0.4791
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -9248,7 +9573,8 @@
             "lat": 0.00217753,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -9298,7 +9624,9 @@
                     0.3239
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 }
               ],
               "derived": {
@@ -9315,7 +9643,8 @@
             "lat": 0.00134669,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -9365,7 +9694,9 @@
                     0.3379
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -9375,7 +9706,8 @@
                     0.1456
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -9392,7 +9724,8 @@
             "lat": 0.00121422,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -9442,7 +9775,9 @@
                     0.2493
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 }
               ],
               "derived": {
@@ -9459,7 +9794,8 @@
             "lat": 0.00107914,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -9509,7 +9845,9 @@
                     0.1483
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -9519,7 +9857,8 @@
                     0.311
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -9536,7 +9875,8 @@
             "lat": 0.00101605,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -9586,7 +9926,9 @@
                     0.1646
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -9596,7 +9938,8 @@
                     0.1435
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -9613,7 +9956,8 @@
             "lat": 0.00085563,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -9663,7 +10007,9 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 }
               ],
               "derived": {
@@ -9680,7 +10026,8 @@
             "lat": 0.00093843,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -9730,7 +10077,8 @@
                     0.207
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -9747,7 +10095,8 @@
             "lat": 0.00102097,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -9797,7 +10146,9 @@
                     0.248
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent",
+                  "own": true
                 }
               ],
               "derived": {
@@ -9814,7 +10165,8 @@
             "lat": 0.00106205,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -9864,7 +10216,9 @@
                     0.1604
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -9874,7 +10228,8 @@
                     0.3122
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -9891,7 +10246,8 @@
             "lat": 0.00119733,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -9941,7 +10297,8 @@
                     0.3309
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -9958,7 +10315,8 @@
             "lat": 0.00136147,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -10046,7 +10404,8 @@
                     0.1961
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -10063,7 +10422,8 @@
             "lat": 0.00167814,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -10113,7 +10473,9 @@
                     0.2703
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent",
+                  "own": true
                 },
                 {
                   "box": [
@@ -10123,7 +10485,8 @@
                     0.1115
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -10140,7 +10503,8 @@
             "lat": 0.00208413,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -10190,7 +10554,8 @@
                     0.3541
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 },
                 {
                   "box": [
@@ -10200,7 +10565,8 @@
                     0.2642
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent"
                 }
               ],
               "derived": {
@@ -10217,7 +10583,8 @@
             "lat": 0.00214456,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -10267,7 +10634,8 @@
                     0.5
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "own": true
                 }
               ],
               "derived": {
@@ -10284,7 +10652,8 @@
             "lat": 0.00195561,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -10334,7 +10703,9 @@
                     0.1614
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -10344,7 +10715,8 @@
                     0.352
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -10361,7 +10733,8 @@
             "lat": 0.00180504,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -10411,7 +10784,9 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 }
               ],
               "derived": {
@@ -10428,7 +10803,8 @@
             "lat": 0.00150292,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -10478,7 +10854,8 @@
                     0.3333
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -10495,7 +10872,8 @@
             "lat": 0.0012246,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -10545,7 +10923,8 @@
                     0.3431
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 },
                 {
                   "box": [
@@ -10555,7 +10934,8 @@
                     0.1394
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 },
                 {
                   "box": [
@@ -10565,7 +10945,8 @@
                     0.1321
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old"
                 }
               ],
               "derived": {
@@ -10582,7 +10963,8 @@
             "lat": 0.00110538,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -10670,7 +11052,9 @@
                     0.125
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 },
                 {
                   "box": [
@@ -10680,7 +11064,8 @@
                     0.1162
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -10690,7 +11075,8 @@
                     0.0904
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -10700,7 +11086,8 @@
                     0.0926
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -10717,7 +11104,8 @@
             "lat": 0.00173534,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -10805,7 +11193,8 @@
                     0.2814
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -10822,7 +11211,8 @@
             "lat": 0.00188548,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -10872,7 +11262,9 @@
                     0.2083
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 }
               ],
               "derived": {
@@ -10889,7 +11281,8 @@
             "lat": 0.00212598,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -10939,7 +11332,9 @@
                     0.3177
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "old",
+                  "own": true
                 },
                 {
                   "box": [
@@ -10949,7 +11344,8 @@
                     0.0405
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -10966,7 +11362,8 @@
             "lat": 0.00181165,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "old"
         }
       ],
       "context_photos": [],
@@ -11016,7 +11413,9 @@
                     0.211
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 }
               ],
               "derived": {
@@ -11033,7 +11432,8 @@
             "lat": 0.00147013,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -11083,7 +11483,8 @@
                     0.3023
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -11100,7 +11501,8 @@
             "lat": 0.00138878,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -11150,7 +11552,9 @@
                     0.1087
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "recent",
+                  "own": true
                 },
                 {
                   "box": [
@@ -11160,7 +11564,8 @@
                     0.2923
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -11177,7 +11582,8 @@
             "lat": 0.00181812,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "recent"
         }
       ],
       "context_photos": [],
@@ -11227,7 +11633,8 @@
                     0.1079
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -11237,7 +11644,8 @@
                     0.0591
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -11247,7 +11655,8 @@
                     0.0579
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -11257,7 +11666,8 @@
                     0.0613
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -11267,7 +11677,8 @@
                     0.0705
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -11277,7 +11688,8 @@
                     0.0851
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -11287,7 +11699,8 @@
                     0.1022
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -11304,7 +11717,8 @@
             "lat": 0.00218606,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -11354,7 +11768,8 @@
                     0.2702
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -11364,7 +11779,8 @@
                     0.1856
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 },
                 {
                   "box": [
@@ -11374,7 +11790,8 @@
                     0.2138
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week"
                 }
               ],
               "derived": {
@@ -11391,7 +11808,8 @@
             "lat": 0.0022111,
             "quality": "fair",
             "uncertainty_m": 2.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],
@@ -11441,7 +11859,9 @@
                     0.2651
                   ],
                   "class": "mound",
-                  "reviewed": true
+                  "reviewed": true,
+                  "age": "week",
+                  "own": true
                 }
               ],
               "derived": {
@@ -11458,7 +11878,8 @@
             "lat": 0.00215905,
             "quality": "fair",
             "uncertainty_m": 1.0
-          }
+          },
+          "age": "week"
         }
       ],
       "context_photos": [],

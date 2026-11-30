@@ -39,6 +39,12 @@ export const COPY = Object.freeze({
   noPhotoOn: date => `No photo on ${date}.`,
   notCheckedOn: date => `Not driven on ${date}.`,
   cartDidntPassHere: date => `The cart didn't pass here on ${date}.`,
+  // Box colours on a photo: how old each mound looked when ILR checked the photo (Ryan's own labels, 3 classes).
+  ageLegendTitle: 'How old it looked to ILR:',
+  ageLabel: {recent: 'Fresh (a day or so)', week: 'About a week', old: 'Old', unknown: 'Not sure'},
+  agePinUnknown: 'Photo, age not sure',
+  agePinNoPhoto: 'Marked from the cart, no photo',
+  ownBox: 'Thick box: this mound (its pin colour)',
   markedCaption: date => `Marked ${date}`,
   checkedCaption: date => `Checked by ILR ${date}`,
   contextCaption: date => `Cart photo at this spot · ${date}`,

@@ -208,6 +208,22 @@ button,input,select{font:inherit}button,a{touch-action:manipulation}a{color:inhe
 .photo-frame img{display:block;width:100%;height:auto}
 .photo-box{position:absolute;border:2px solid var(--mint);border-radius:3px;box-shadow:0 0 0 1px rgba(7,16,12,.7)}
 .photo-frame.boxes-off .photo-box{display:none}
+/* Mound age on photo boxes (Ryan 2026-11-30, 3 classes; look A, colour only): red fresh, amber about a week, blue old,
+   white not sure. The same colours as the pins. */
+.photo-box.age-unknown{border:2px solid var(--text)}
+.photo-box.age-recent{border-color:var(--red)}.photo-box.age-week{border-color:var(--amber)}.photo-box.age-old{border-color:#8FB7FF}
+/* Pins take the same age colours (Ryan 2026-11-30); a pin with no age is white, a no-photo pin keeps its dashed shape. */
+.pin.age-recent{background:var(--red)}.pin.age-week{background:var(--amber)}.pin.age-old{background:#8FB7FF}
+.pin.age-unknown{background:var(--text)}
+.pin.age-none{border-radius:6px;border:2px dashed var(--text);background:rgba(7,16,12,.92);color:var(--text)}
+.photo-box.own{border-width:4px}
+.age-own-key{flex-basis:100%}
+.age-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .9rem;margin:0;color:var(--muted);font:400 .75rem var(--mono)}
+.age-legend[hidden]{display:none}
+.age-key{display:inline-flex;align-items:center;gap:.35rem}
+.age-key i{display:inline-block;width:16px;height:12px;border:2px solid var(--mint);border-radius:2px}
+.age-key.age-unknown i{border-color:var(--text)}
+.age-key.age-recent i{border-color:var(--red)}.age-key.age-week i{border-color:var(--amber)}.age-key.age-old i{border-color:#8FB7FF}
 .sheet-photo figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;color:var(--muted);font:400 .75rem var(--mono)}
 .box-toggle{min-height:36px;padding:.35rem .9rem;border:1px solid var(--border-hi);border-radius:999px;background:none;color:var(--muted);font:500 .75rem var(--mono)}
 .box-toggle[aria-pressed=true]{color:var(--bg-deep);background:var(--mint);border-color:var(--mint)}

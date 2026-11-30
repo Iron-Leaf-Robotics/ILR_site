@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "publish": {
-    "id": "sample-orchard-a-20261128",
+    "id": "sample-orchard-a-20261130",
     "published_utc": "2026-11-15T02:15:00Z"
   },
   "farm": {
@@ -37,7 +37,7 @@
   "imagery": {
     "name": "Orchard imagery",
     "attribution": "Imagery: Regional District of Central Okanagan, 2018 (OBWB, GeoBC). Contains information licensed under the Open Government License – Regional District of Central Okanagan.",
-    "image": "aerial/6df9ed075e4ec553e750fd2b.webp",
+    "image": "aerial/9b9e7a951d69552ea8101d98.webp",
     "bounds": [
       0.0006144122062522457,
       -0.00019895779374775422,
