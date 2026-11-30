@@ -206,8 +206,13 @@ function pinHtml(mound, observation, dot = false, selected = false) {
   const appearance = stateAppearance(observation);
   const display = spotNumber(mound, observation.visit_id);
   const number = dot || appearance.hide_number ? '' : String(display);
+  // Pin colour = the mound's age class, as its photo boxes (Ryan 2026-11-30). A mark with no photo is a dashed square on
+  // every visit (R82 2026-11-30: Oct drew it as a white circle, Nov as a dashed square); a photo left unsure is white.
+  const age = !farmHasAges() ? ''
+    : !observation.images?.length ? 'age-none'
+    : `age-${AGE_ORDER.includes(observation.age) ? observation.age : 'unknown'}`;
   const classes = [
-    'pin', `pin-${appearance.pin_style}`, dot ? 'dot' : '', selected ? 'selected' : '',
+    'pin', `pin-${appearance.pin_style}`, age, dot ? 'dot' : '', selected ? 'selected' : '',
     String(display).length >= 3 ? 'three' : '',
   ].filter(Boolean).join(' ');
   const treated = (treatedFor(mound, observation.visit_id) || mound.treatments.length) ? '<span class="treated-badge">✓</span>' : '';
@@ -228,7 +233,22 @@ function stateLegend(observations, heatOn, extra = '') {
   const calibrated = observations.some(item => item.observation.kind);
   const checkedPins = observations.some(item => item.observation.kind === 'checked');
   if (!present.length) present.push({});
-  present.forEach(observation => {
+  if (farmHasAges()) {
+    // Age keys for the photo pins on this map, then the no-photo key: one look for both on every visit.
+    const ages = new Set(observations.filter(item => item.observation.images?.length)
+      .map(item => (AGE_ORDER.includes(item.observation.age) ? item.observation.age : 'unknown')));
+    AGE_ORDER.filter(kind => ages.has(kind)).forEach(kind => {
+      const item = node('span', 'legend-item');
+      const words = kind === 'unknown' ? COPY.agePinUnknown : COPY.ageLabel[kind];
+      item.innerHTML = `${legendPin({age: kind === 'unknown' ? null : kind, images: [{}], visit_id: ''})}<span>${escapeHtml(words)}</span>`;
+      legend.append(item);
+    });
+    if (observations.some(item => !item.observation.images?.length)) {
+      const item = node('span', 'legend-item');
+      item.innerHTML = `${legendPin({images: [], visit_id: ''})}<span>${escapeHtml(COPY.agePinNoPhoto)}</span>`;
+      legend.append(item);
+    }
+  } else present.forEach(observation => {
     const item = node('span', 'legend-item');
     item.innerHTML = `${legendPin(observation)}<span>${escapeHtml(stateAppearance(observation).label)}</span>`;
     legend.append(item);
@@ -330,6 +350,19 @@ function moundSequence(visitId) {
 }
 
 let boxesShown = true;
+// Box colour = how old Ryan judged each mound on the hub, in three classes (Ryan 2026-11-30: "Split week into is own
+// class and old as its own class. 3 classes"). A farm with no ages keeps the plain box; on a farm with ages, a box he
+// left unsure is plain white and the legend says so.
+const AGE_ORDER = ['recent', 'week', 'old', 'unknown'];
+let farmAges = null;
+const farmHasAges = () => {
+  if (farmAges === null) {
+    farmAges = (state.mounds?.mounds || []).some(mound => (mound.observations || []).some(observation =>
+      (observation.images || []).some(image => (image.boxes || []).some(box => box.age))));
+  }
+  return farmAges;
+};
+
 function photoWithBoxes(entry) {
   const {mound, observation} = entry;
   const visitId = observation.visit_id;
@@ -346,14 +379,37 @@ function photoWithBoxes(entry) {
   frame.append(img);
   // Only boxes Ryan reviewed reach a grower bundle; draw only those.
   const boxes = media.kind === 'reviewed' ? (media.image.boxes || []).filter(box => box.reviewed === true) : [];
-  boxes.forEach(({box: [x, y, width, height]}) => {
-    const mark = node('i', 'photo-box');
+  const aged = farmHasAges();
+  const present = new Set();
+  // With several boxes, the pin's own mound gets a thicker box (independent review 2026-11-30: the pin colour
+  // otherwise looks wrong next to boxes of other ages).
+  const showOwn = boxes.length > 1 && boxes.some(box => box.own);
+  boxes.forEach(({box: [x, y, width, height], age, own}) => {
+    const mark = node('i', showOwn && own ? 'photo-box own' : 'photo-box');
+    if (aged) {
+      const kind = AGE_ORDER.includes(age) ? age : 'unknown';
+      present.add(kind);
+      mark.classList.add(`age-${kind}`);
+    }
     mark.style.left = pct(x); mark.style.top = pct(y);
     mark.style.width = pct(width); mark.style.height = pct(height);
     frame.append(mark);
   });
   frame.classList.toggle('boxes-off', !boxesShown);
   figure.append(frame);
+  let legend = null;
+  if (present.size) {
+    legend = node('p', 'age-legend');
+    legend.append(node('span', 'age-legend-title', COPY.ageLegendTitle));
+    AGE_ORDER.filter(kind => present.has(kind)).forEach(kind => {
+      const item = node('span', `age-key age-${kind}`);
+      item.append(node('i'), node('span', '', COPY.ageLabel[kind]));
+      legend.append(item);
+    });
+    if (showOwn) legend.append(node('span', 'age-own-key', COPY.ownBox));
+    legend.hidden = !boxesShown;
+    figure.append(legend);
+  }
   const caption = node('figcaption');
   caption.append(node('span', '', photoCaption(mound, visitId, media)));
   if (boxes.length) {
@@ -364,6 +420,7 @@ function photoWithBoxes(entry) {
       boxesShown = !boxesShown;
       toggle.setAttribute('aria-pressed', String(boxesShown));
       frame.classList.toggle('boxes-off', !boxesShown);
+      if (legend) legend.hidden = !boxesShown;
     });
     caption.append(toggle);
   }
@@ -373,7 +430,10 @@ function photoWithBoxes(entry) {
 }
 
 // sequence: the mounds the arrows step through (default every mound of the visit; a crew list passes its own, in walk order).
-function openMoundSheet(entry, sequence = null) {
+// The arrows sit above the map and again under the photo (Ryan 2026-11-29: "so you dont have to scroll everytime on a
+// desktop"); stepping with the lower ones keeps them where they were on screen, so Next stays under the pointer.
+// bottomTop: the lower arrows' screen top before the step (null when the step came from elsewhere).
+function openMoundSheet(entry, sequence = null, bottomTop = null) {
   const visitId = entry.observation.visit_id;
   const order = sequence || moundSequence(visitId);
   const index = Math.max(0, order.findIndex(item => item.mound.number === entry.mound.number));
@@ -381,25 +441,42 @@ function openMoundSheet(entry, sequence = null) {
   const {mound, observation} = current;
   const wrap = node('div', 'mound-sheet');
   wrap.dataset.mound = String(spotNumber(mound, visitId));
-  const nav = node('div', 'mound-nav');
-  const previous = node('button', 'mound-arrow', '‹');
-  previous.type = 'button';
-  previous.setAttribute('aria-label', 'Previous mound');
-  const next = node('button', 'mound-arrow', '›');
-  next.type = 'button';
-  next.setAttribute('aria-label', 'Next mound');
-  previous.disabled = index <= 0;
-  next.disabled = index >= order.length - 1;
-  previous.addEventListener('click', () => openMoundSheet(order[index - 1], sequence));
-  next.addEventListener('click', () => openMoundSheet(order[index + 1], sequence));
-  nav.append(previous, node('span', 'mound-count', `${index + 1} of ${order.length}`), next);
+  const hasPrevious = index > 0;
+  const hasNext = index < order.length - 1;
+  const step = (offset, from = null) => openMoundSheet(order[index + offset], sequence,
+    from ? from.getBoundingClientRect().top : null);
+  const moundNav = bottom => {
+    const nav = node('div', bottom ? 'mound-nav mound-nav-bottom' : 'mound-nav');
+    const previous = node('button', 'mound-arrow', '‹');
+    previous.type = 'button';
+    previous.setAttribute('aria-label', 'Previous mound');
+    const next = node('button', 'mound-arrow', '›');
+    next.type = 'button';
+    next.setAttribute('aria-label', 'Next mound');
+    previous.disabled = !hasPrevious;
+    next.disabled = !hasNext;
+    previous.addEventListener('click', () => step(-1, bottom ? nav : null));
+    next.addEventListener('click', () => step(1, bottom ? nav : null));
+    nav.append(previous, node('span', 'mound-count', `${index + 1} of ${order.length}`), next);
+    return nav;
+  };
+  const bottomNav = moundNav(true);
   const place = current.place ?? placeText(current);
-  wrap.append(nav, node('p', 'muted', [rowLabel(mound.row_id), place, `${stateLabel(mound, observation)} ${formatDate(visitId, true)}`]
+  wrap.append(moundNav(false), node('p', 'muted', [rowLabel(mound.row_id), place, `${stateLabel(mound, observation)} ${formatDate(visitId, true)}`]
     .filter(Boolean).join(' · ')));
   const host = node('div', 'sheet-map');
-  wrap.append(host, node('p', 'map-note', COPY.position), photoWithBoxes(current),
+  const photo = photoWithBoxes(current);
+  wrap.append(host, node('p', 'map-note', COPY.position), photo, bottomNav,
     notesPanel(mound, visitId, () => openMoundSheet(current, sequence)));
   openSheet(wrap, `Mound ${spotNumber(mound, visitId)}`);
+  if (bottomTop !== null) {
+    const keep = () => {
+      sheet.scrollTop += bottomNav.getBoundingClientRect().top - bottomTop;
+      bottomNav.scrollIntoView({block: 'nearest'});
+    };
+    keep();
+    photo.querySelector('img')?.addEventListener('load', keep, {once: true});
+  }
   // With a position radius, zoom in and draw a small pin so the circle is visible around it (Ryan 2026-11-25).
   const radius = state.farm.features?.position_uncertainty ? observation.position.uncertainty_m : null;
   if (radius) host.classList.add('with-radius');
@@ -416,8 +493,8 @@ function openMoundSheet(entry, sequence = null) {
   }
   wrap.tabIndex = -1;
   wrap.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' && !previous.disabled) openMoundSheet(order[index - 1], sequence);
-    if (event.key === 'ArrowRight' && !next.disabled) openMoundSheet(order[index + 1], sequence);
+    if (event.key === 'ArrowLeft' && hasPrevious) step(-1);
+    if (event.key === 'ArrowRight' && hasNext) step(1);
   });
 }
 
