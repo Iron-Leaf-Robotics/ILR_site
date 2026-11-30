@@ -12,6 +12,7 @@
 .strip-map { background: radial-gradient(circle at 50% 45%, #1a3025 0, #0d1b14 72%); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; display: block; }
 .strip-map svg, .strip-map img { display: block; width: 100%; height: auto; }
 .strip-box.plain { border-color: rgba(255, 255, 255, .85); }
+.strip-box.plain i { background: rgba(255, 255, 255, .9); }
 .strip-map .row { stroke: #A9B8AE; stroke-width: 3; stroke-linecap: round; opacity: .75; }
 .strip-map .cart { fill: none; stroke: #A9B8AE; stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .5; }
 .strip-map .pin { fill: var(--mint); opacity: .35; }
