@@ -1,0 +1,716 @@
+{
+  "schema_version": "3.0",
+  "publish": {
+    "id": "sample-orchard-a-20261128",
+    "published_utc": "2026-11-15T02:15:00Z"
+  },
+  "farm": {
+    "name": "Orchard A",
+    "tone": "short",
+    "grouping": "block",
+    "timezone": "America/Vancouver",
+    "banner": "Sample report from a real orchard visit. The farm's name and location are removed."
+  },
+  "features": {
+    "stakes": false,
+    "condition_words": false,
+    "position_uncertainty": true,
+    "writes": false,
+    "context_photos": false
+  },
+  "review": {
+    "status": "approved",
+    "reviewer": "ILR",
+    "reviewed_utc": "2026-11-15T02:00:00Z"
+  },
+  "checks": {
+    "claims": {
+      "status": "CLEAR"
+    },
+    "bundle": {
+      "status": "PASS"
+    },
+    "leak_scan": {
+      "status": "PASS"
+    }
+  },
+  "imagery": {
+    "name": "Orchard imagery",
+    "attribution": "Imagery: Regional District of Central Okanagan, 2018 (OBWB, GeoBC). Contains information licensed under the Open Government License – Regional District of Central Okanagan.",
+    "image": "aerial/6df9ed075e4ec553e750fd2b.webp",
+    "bounds": [
+      0.0006144122062522457,
+      -0.00019895779374775422,
+      0.0034054577937477543,
+      0.002449597793747754
+    ],
+    "width": 1063,
+    "height": 1009
+  },
+  "blocks": [
+    {
+      "id": "block-1",
+      "name": "Block 1",
+      "crop": "Apples",
+      "rows": [
+        "row-01",
+        "row-10",
+        "row-11",
+        "row-12",
+        "row-13",
+        "row-02",
+        "row-14",
+        "row-03",
+        "row-15",
+        "row-16",
+        "row-17",
+        "row-18",
+        "row-19",
+        "row-20",
+        "row-04",
+        "row-21",
+        "row-22",
+        "row-23",
+        "row-24",
+        "row-05",
+        "row-06",
+        "row-07",
+        "row-08",
+        "row-09"
+      ]
+    },
+    {
+      "id": "block-2",
+      "name": "Block 2",
+      "crop": "Apples",
+      "rows": [
+        "row-25",
+        "row-26",
+        "row-27"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "row-01",
+      "name": "01",
+      "block_id": "block-1",
+      "length_m": 112.7,
+      "band": [
+        [
+          0.00118631,
+          0.00122744
+        ],
+        [
+          0.00083899,
+          0.0021793
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-02",
+      "name": "02",
+      "block_id": "block-1",
+      "length_m": 95.1,
+      "band": [
+        [
+          0.00116623,
+          0.00138768
+        ],
+        [
+          0.00087309,
+          0.00219105
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-03",
+      "name": "03",
+      "block_id": "block-1",
+      "length_m": 142.5,
+      "band": [
+        [
+          0.00135362,
+          0.00098765
+        ],
+        [
+          0.00091432,
+          0.00219156
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-04",
+      "name": "04",
+      "block_id": "block-1",
+      "length_m": 150.3,
+      "band": [
+        [
+          0.00140669,
+          0.0009261
+        ],
+        [
+          0.00094334,
+          0.00219592
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-05",
+      "name": "05",
+      "block_id": "block-1",
+      "length_m": 148.6,
+      "band": [
+        [
+          0.00145221,
+          0.00094007
+        ],
+        [
+          0.00099397,
+          0.0021959
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-06",
+      "name": "06",
+      "block_id": "block-1",
+      "length_m": 158.1,
+      "band": [
+        [
+          0.00152864,
+          0.00083907
+        ],
+        [
+          0.00104119,
+          0.00217493
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-07",
+      "name": "07",
+      "block_id": "block-1",
+      "length_m": 158.7,
+      "band": [
+        [
+          0.00157548,
+          0.00083899
+        ],
+        [
+          0.00108629,
+          0.00217962
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-08",
+      "name": "08",
+      "block_id": "block-1",
+      "length_m": 159.5,
+      "band": [
+        [
+          0.00161333,
+          0.00084248
+        ],
+        [
+          0.00112159,
+          0.0021901
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-09",
+      "name": "09",
+      "block_id": "block-1",
+      "length_m": 155.7,
+      "band": [
+        [
+          0.00163952,
+          0.00087642
+        ],
+        [
+          0.00115961,
+          0.00219163
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-10",
+      "name": "10",
+      "block_id": "block-1",
+      "length_m": 150.3,
+      "band": [
+        [
+          0.00167572,
+          0.0008914
+        ],
+        [
+          0.00121239,
+          0.00216118
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-11",
+      "name": "11",
+      "block_id": "block-1",
+      "length_m": 154.2,
+      "band": [
+        [
+          0.00171567,
+          0.00089067
+        ],
+        [
+          0.00124035,
+          0.00219329
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-12",
+      "name": "12",
+      "block_id": "block-1",
+      "length_m": 150.3,
+      "band": [
+        [
+          0.00174768,
+          0.00091632
+        ],
+        [
+          0.00128437,
+          0.00218603
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-13",
+      "name": "13",
+      "block_id": "block-1",
+      "length_m": 147.1,
+      "band": [
+        [
+          0.00184891,
+          0.00096828
+        ],
+        [
+          0.00139539,
+          0.00221117
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-14",
+      "name": "14",
+      "block_id": "block-1",
+      "length_m": 134.6,
+      "band": [
+        [
+          0.00206196,
+          0.00104523
+        ],
+        [
+          0.00164701,
+          0.00218242
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-15",
+      "name": "15",
+      "block_id": "block-1",
+      "length_m": 13.8,
+      "band": [
+        [
+          0.00213318,
+          0.00209445
+        ],
+        [
+          0.00209066,
+          0.00221099
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-16",
+      "name": "16",
+      "block_id": "block-1",
+      "length_m": 38.1,
+      "band": [
+        [
+          0.00228921,
+          0.00188334
+        ],
+        [
+          0.00217168,
+          0.00220543
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-17",
+      "name": "17",
+      "block_id": "block-1",
+      "length_m": 39.4,
+      "band": [
+        [
+          0.00220753,
+          0.00220546
+        ],
+        [
+          0.00232884,
+          0.00187299
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-18",
+      "name": "18",
+      "block_id": "block-1",
+      "length_m": 49.1,
+      "band": [
+        [
+          0.00239389,
+          0.00180509
+        ],
+        [
+          0.00224254,
+          0.00221988
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-19",
+      "name": "19",
+      "block_id": "block-1",
+      "length_m": 45.7,
+      "band": [
+        [
+          0.00242214,
+          0.00182626
+        ],
+        [
+          0.00228123,
+          0.00221241
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-20",
+      "name": "20",
+      "block_id": "block-1",
+      "length_m": 14.2,
+      "band": [
+        [
+          0.0023721,
+          0.00206923
+        ],
+        [
+          0.00232829,
+          0.00218928
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-21",
+      "name": "21",
+      "block_id": "block-1",
+      "length_m": 14.2,
+      "band": [
+        [
+          0.00241187,
+          0.00208107
+        ],
+        [
+          0.00236817,
+          0.00220085
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-22",
+      "name": "22",
+      "block_id": "block-1",
+      "length_m": 20.4,
+      "band": [
+        [
+          0.00240651,
+          0.0021923
+        ],
+        [
+          0.00246949,
+          0.00201969
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-23",
+      "name": "23",
+      "block_id": "block-1",
+      "length_m": 77.9,
+      "band": [
+        [
+          0.00289082,
+          0.00152981
+        ],
+        [
+          0.00265054,
+          0.00218831
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-24",
+      "name": "24",
+      "block_id": "block-1",
+      "length_m": 70.0,
+      "band": [
+        [
+          0.00291794,
+          0.00158915
+        ],
+        [
+          0.00270225,
+          0.00218026
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-25",
+      "name": "25",
+      "block_id": "block-2",
+      "length_m": 28.1,
+      "band": [
+        [
+          0.00144625,
+          0.00191233
+        ],
+        [
+          0.00136118,
+          0.00215032
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-26",
+      "name": "26",
+      "block_id": "block-2",
+      "length_m": 30.2,
+      "band": [
+        [
+          0.00155345,
+          0.0019618
+        ],
+        [
+          0.00146213,
+          0.0022173
+        ]
+      ],
+      "from_end": "N"
+    },
+    {
+      "id": "row-27",
+      "name": "27",
+      "block_id": "block-2",
+      "length_m": 11.1,
+      "band": [
+        [
+          0.0016276,
+          0.00210373
+        ],
+        [
+          0.00159405,
+          0.0021976
+        ]
+      ],
+      "from_end": "N"
+    }
+  ],
+  "visits": [
+    {
+      "id": "2026-10-17",
+      "label": "Visit 1",
+      "date": "2026-10-17",
+      "kind": "full",
+      "count_word": "marks",
+      "rows_checked": 25,
+      "spots_marked": 119,
+      "spots_with_photo": 78,
+      "pdf": null
+    },
+    {
+      "id": "2026-11-10",
+      "label": "Visit 2",
+      "date": "2026-11-10",
+      "kind": "full",
+      "count_word": "mounds",
+      "rows_checked": 11,
+      "spots_marked": 56,
+      "spots_with_photo": 52,
+      "pdf": null
+    }
+  ],
+  "now": {
+    "counts": {
+      "spots_to_check": 56,
+      "rows_stale": 16
+    },
+    "summary": {
+      "headline": "56 mounds marked. 54 in 11 rows.",
+      "secondary": "52 with a checked photo.",
+      "coverage": "11 rows driven.",
+      "lines": [
+        {
+          "id": "found",
+          "text": "56 mounds marked. 54 in 11 rows."
+        },
+        {
+          "id": "look",
+          "text": "Check Row 04 first."
+        }
+      ]
+    },
+    "actions": [
+      {
+        "kind": "top_row",
+        "text": "Check Row 04 first. 9 mounds.",
+        "backing": {
+          "count": 9,
+          "rows": [
+            "row-04"
+          ]
+        },
+        "filter": {
+          "rows": [
+            "row-04"
+          ]
+        }
+      }
+    ],
+    "spot_numbers": [
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175
+    ],
+    "row_last_checked": {
+      "row-1": "2026-10-17",
+      "row-2": "2026-11-10",
+      "row-3": "2026-11-10",
+      "row-b1": "2026-10-17",
+      "row-b10": "2026-11-10",
+      "row-b11": "2026-10-17",
+      "row-b12": "2026-10-17",
+      "row-b15": "2026-10-17",
+      "row-b2": "2026-11-10",
+      "row-b21": "2026-10-17",
+      "row-b3": "2026-11-10",
+      "row-b33": "2026-10-17",
+      "row-b35": "2026-10-17",
+      "row-b36": "2026-10-17",
+      "row-b37": "2026-10-17",
+      "row-b38": "2026-10-17",
+      "row-b39": "2026-10-17",
+      "row-b4": "2026-11-10",
+      "row-b40": "2026-10-17",
+      "row-b41": "2026-10-17",
+      "row-b47": "2026-10-17",
+      "row-b48": "2026-10-17",
+      "row-b5": "2026-11-10",
+      "row-b6": "2026-11-10",
+      "row-b7": "2026-11-10",
+      "row-b8": "2026-11-10",
+      "row-b9": "2026-11-10"
+    },
+    "stale": false
+  },
+  "text": {
+    "title": "Ground Scouting Report",
+    "about": [
+      "Marked mounds are places to check on the ground.",
+      "Photos come from the cart and are checked by ILR.",
+      "Position is approximate."
+    ],
+    "contact": {
+      "name": "Iron Leaf Robotics",
+      "email": "rcollins@ironleafrobotics.ca"
+    }
+  }
+}
