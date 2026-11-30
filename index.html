@@ -295,6 +295,8 @@
   .sample-card h3 { font: 700 1.55rem var(--display); margin: 0 0 .65rem; }
   .sample-card p { color: var(--muted); margin: 0 0 1.4rem; font-size: .95rem; }
   .sample-card .sample-open { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); font-weight: 600; }
+  .sample-grid.one { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 52.01rem) { .sample-grid.one .sample-card { flex-direction: row; } .sample-grid.one .sample-card img { width: 62%; border-bottom: 0; border-right: 1px solid var(--border); } }
   .sample-note { color: var(--muted); font-size: .92rem; max-width: 57rem; margin: 1.6rem 0 0; }
   .samples-intro { padding: calc(var(--nav-h) + 5rem) 0 3rem; }
   .samples-intro h1 { max-width: 50rem; }
@@ -529,12 +531,12 @@
                 <div class="shade"></div>
               </div>
               <div class="layer review" data-step="2" aria-hidden="true" inert>
-                <img src="/sample-report/orchard-c/review.webp" loading="lazy" alt="Camera photo with annotations from an anonymous sample report">
+                <img src="/assets/media/report-stills/pass-review.webp" loading="lazy" alt="Camera photo with annotations from an anonymous field report">
                 <span class="chip layer-tag">Source report annotations</span>
               </div>
               <div class="layer report" data-step="3" aria-hidden="true" inert>
-                <img src="/assets/media/report-stills/orchard-c-summary.webp" loading="lazy" alt="Anonymous ground scouting report summary: rows scanned, row covered and operator marks">
-                <a class="chip layer-tag" href="/sample-report/orchard-c/">Explore this report &#8599;</a>
+                <img src="/assets/media/report-stills/sample-compare.webp" loading="lazy" alt="Anonymous ground scouting report: camera photos of the same rows from two visits, side by side">
+                <a class="chip layer-tag" href="/sample-report/">Explore this report &#8599;</a>
               </div>
             </div>
             <div class="pass-actions" data-pass-actions hidden>
@@ -648,33 +650,19 @@
     <div class="wrap">
       <div class="section-head">
         <div><p class="eyebrow"><span class="num">04</span>What you get back</p><h2>From a field visit to a report you can use.</h2></div>
-        <p class="lead">Explore three ground scouting reports: row maps, operator marks and camera photos, brought together in one view.</p>
+        <p class="lead">Explore a ground scouting report from two visits: row maps, operator marks and camera photos, brought together in one view.</p>
       </div>
-      <div class="sample-grid">
-        <a class="sample-card" href="/sample-report/orchard-a/">
-          <img src="/assets/media/report-stills/orchard-a-look.webp" width="1440" height="900" loading="lazy" alt="Orchard A sample report: rows ranked by operator marks">
-          <div class="sample-card-copy"><span class="k">01 / OCTOBER 2026</span><h3>Orchard A</h3>
-            <p>A ground scouting report with an interactive row map and 78 camera photos.</p>
-            <span class="sample-open">Explore this report <span aria-hidden="true">&#8599;</span></span>
-          </div>
-        </a>
-        <a class="sample-card" href="/sample-report/orchard-b/">
-          <img src="/assets/media/report-stills/orchard-b-look.webp" width="1440" height="900" loading="lazy" alt="Orchard B sample report: rows ranked by operator marks">
-          <div class="sample-card-copy"><span class="k">02 / OCTOBER 2026</span><h3>Orchard B</h3>
-            <p>A ground scouting report with an interactive row map and 40 camera photos.</p>
-            <span class="sample-open">Explore this report <span aria-hidden="true">&#8599;</span></span>
-          </div>
-        </a>
-        <a class="sample-card" href="/sample-report/orchard-c/">
-          <img src="/assets/media/report-stills/orchard-c-look.webp" width="1440" height="900" loading="lazy" alt="Orchard C sample report: rows ranked by operator marks">
-          <div class="sample-card-copy"><span class="k">03 / OCTOBER 2026</span><h3>Orchard C</h3>
-            <p>A ground scouting report with an interactive row map and 12 camera photos.</p>
+      <div class="sample-grid one">
+        <a class="sample-card" href="/sample-report/">
+          <img src="/assets/media/report-stills/sample-farm.webp" width="1440" height="900" loading="lazy" alt="Orchard A sample report: the row map with marked mounds on the aerial photo">
+          <div class="sample-card-copy"><span class="k">OCT + NOV 2026</span><h3>Orchard A</h3>
+            <p>A ground scouting report from two visits, with an interactive row map, a visit-to-visit compare and 130 camera photos.</p>
             <span class="sample-open">Explore this report <span aria-hidden="true">&#8599;</span></span>
           </div>
         </a>
       </div>
-      <p class="sample-note">These are anonymous copies of real field reports. Grower names, exact visit dates and geographic coordinates have been removed. The maps show the scanned rows on a 2018 public aerial photo, rotated and cropped to the scanned blocks. Findings are leads to check on the ground.</p>
-      <div class="report-foot"><a class="btn ghost" href="/sample-report/">Browse the sample reports <span aria-hidden="true">&#8594;</span></a></div>
+      <p class="sample-note">This is an anonymous copy of a real field report. The grower's name and geographic coordinates have been removed and the rows renumbered. The map shows the scanned rows on a 2018 public aerial photo, rotated and cropped to the scanned block. Findings are leads to check on the ground.</p>
+      <div class="report-foot"><a class="btn ghost" href="/sample-report/">Open the sample report <span aria-hidden="true">&#8594;</span></a></div>
     </div>
   </section>
 
