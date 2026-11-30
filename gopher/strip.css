@@ -10,7 +10,8 @@
 .strip-box i { position: absolute; left: -2px; bottom: 100%; margin-bottom: 3px; font: 500 .7rem/1 var(--mono); font-style: normal; color: var(--bg-deep); background: var(--amber); padding: .2rem .35rem; border-radius: 3px; white-space: nowrap; }
 .strip-box.side i { left: auto; right: 100%; bottom: -2px; margin: 0 4px 0 0; }
 .strip-map { background: radial-gradient(circle at 50% 45%, #1a3025 0, #0d1b14 72%); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; display: block; }
-.strip-map svg { display: block; width: 100%; height: auto; }
+.strip-map svg, .strip-map img { display: block; width: 100%; height: auto; }
+.strip-box.plain { border-color: rgba(255, 255, 255, .85); }
 .strip-map .row { stroke: #A9B8AE; stroke-width: 3; stroke-linecap: round; opacity: .75; }
 .strip-map .cart { fill: none; stroke: #A9B8AE; stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .5; }
 .strip-map .pin { fill: var(--mint); opacity: .35; }
