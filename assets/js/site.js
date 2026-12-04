@@ -152,8 +152,7 @@
   }
 
   /* ---------- How a pass works: deliberate stage choices ---------- */
-  const pass = $('[data-pass]');
-  if (pass) {
+  $$('[data-pass]').forEach((pass) => {
     const steps = $$('[data-pass-steps] li', pass);
     const choices = $$('[data-pass-select]', pass);
     const count = $('[data-pass-count]', pass);
@@ -227,7 +226,7 @@
     if (next) next.addEventListener('click', () => select(current + 1, true));
     if (actions) actions.hidden = false;
     select(0);
-  }
+  });
 
   /* ---------- Tabs ---------- */
   $$('[role="tablist"]').forEach((list) => {

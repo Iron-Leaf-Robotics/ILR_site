@@ -75,6 +75,22 @@
   .problems article.in::after { transform: scaleX(1); }
   @media (max-width: 54rem) { .problems { grid-template-columns: 1fr; } .problems .n { margin-bottom: 2.5rem; } .problems article::after { top: 3.4rem; } }
 
+  /* ===== Problem stepper (R83): reuses .pass; two views per stage ===== */
+  #problem .pass { padding: clamp(1.5rem, 4vw, 3rem) 0 0; }
+  #problem .prob-views { position: absolute; inset: 0; display: grid; gap: 1px; background: var(--border); }
+  #problem .prob-views figure { margin: 0; position: relative; background: var(--bg-deep); overflow: hidden; }
+  #problem .prob-views img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #problem .prob-views figcaption { position: absolute; left: .7rem; top: .6rem; font: .62rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: rgba(7,16,12,.7); padding: .2rem .45rem; border-radius: 6px; }
+  #problem .prob-quote { margin: clamp(2rem, 4vw, 3rem) 0 0; max-width: 46rem; }
+  #problem .prob-quote blockquote { margin: 0; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.45; color: var(--text); }
+  #problem .prob-quote figcaption { margin-top: .6rem; font: .72rem var(--mono); color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
+  #problem .prob-close { margin: 1.25rem 0 0; color: var(--muted); max-width: 46rem; }
+
+  #problem .pass-grid { grid-template-columns: 1fr .8fr; align-items: start; }
+  #problem .pass-stage { aspect-ratio: 4 / 5; }
+  #problem .prob-views { grid-template-rows: 3fr 2fr; }
+  @media (max-width: 54rem) { #problem .pass-grid { grid-template-columns: 1fr; } #problem .pass-stage { aspect-ratio: 4 / 5; } }
+
   /* ===== Platform opener (full-bleed footage) ===== */
   #platform { padding-top: 0; }
   .opener { position: relative; min-height: min(88svh, 52rem); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; margin-bottom: clamp(3.5rem, 7vw, 6rem); }
@@ -451,15 +467,53 @@
       <div class="section-head">
         <div class="reveal">
           <p class="eyebrow"><span class="num">01</span>The problem</p>
-          <h2>Gophers are hard to get ahead of on foot.</h2>
+          <h2>By the time a tree wilts, it may be too late to save.</h2>
         </div>
-        <p class="lead reveal" style="--i:1">Most of the growers we interviewed told us they want gopher control. Today, scouting a block means walking it.</p>
+        <p class="lead reveal" style="--i:1">Gophers feed on roots underground and are rarely seen. The early sign above ground is a fresh mound.</p>
       </div>
-      <div class="problems">
-        <article class="reveal" style="--i:0"><span class="n">01 / 03</span><h3>Found late</h3><p>Gopher mounds and ground damage can be easy to miss until the trees or vines above them are already affected.</p></article>
-        <article class="reveal" style="--i:1"><span class="n">02 / 03</span><h3>Hard to find again</h3><p>A problem spotted mid-row may not be tied to a precise location, so follow-up can mean walking the row again.</p></article>
-        <article class="reveal" style="--i:2"><span class="n">03 / 03</span><h3>Hard to compare</h3><p>Without a consistent record, it can be hard to tell whether a block is getting better or worse over a season.</p></article>
+      <div class="pass prob-pass" data-pass data-step="0">
+        <div class="pass-grid">
+          <div>
+            <div class="pass-title"><span>What happens underground</span><span class="count" data-pass-count aria-live="polite" aria-atomic="true">1 of 3</span></div>
+            <div class="pass-stage" id="prob-stage" role="region" aria-labelledby="prob-step-1">
+              <div class="layer" data-step="0" aria-hidden="false">
+                <div class="prob-views">
+                  <figure><img src="/assets/media/problem/problem-1-front-720.webp" srcset="/assets/media/problem/problem-1-front-720.webp 720w, /assets/media/problem/problem-1-front-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Cutaway of an apple row: a young replant between mature trees, roots intact; a tunnel runs toward it and one fresh mound, ringed, sits on the surface"><figcaption>Cutaway</figcaption></figure>
+                  <figure><img src="/assets/media/problem/problem-1-top-720.webp" srcset="/assets/media/problem/problem-1-top-720.webp 720w, /assets/media/problem/problem-1-top-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="600" loading="lazy" decoding="async" alt="The same row from above with soil hidden: the tunnel in amber reaches one fresh mound, ringed"><figcaption>From above, tunnels in amber</figcaption></figure>
+                </div>
+              </div>
+              <div class="layer" data-step="1" aria-hidden="true" inert>
+                <div class="prob-views">
+                  <figure><img src="/assets/media/problem/problem-2-front-720.webp" srcset="/assets/media/problem/problem-2-front-720.webp 720w, /assets/media/problem/problem-2-front-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Cutaway: the tunnel now runs under the young tree and a feeding branch has chewed its roots; the leaves are still green; a second, fresher mound has appeared"><figcaption>Cutaway</figcaption></figure>
+                  <figure><img src="/assets/media/problem/problem-2-top-720.webp" srcset="/assets/media/problem/problem-2-top-720.webp 720w, /assets/media/problem/problem-2-top-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="600" loading="lazy" decoding="async" alt="From above: the tunnel runs past the young tree with side branches to two mounds, the fresh one ringed"><figcaption>From above, tunnels in amber</figcaption></figure>
+                </div>
+              </div>
+              <div class="layer" data-step="2" aria-hidden="true" inert>
+                <div class="prob-views">
+                  <figure><img src="/assets/media/problem/problem-3-front-720.webp" srcset="/assets/media/problem/problem-3-front-720.webp 720w, /assets/media/problem/problem-3-front-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Cutaway: the young tree's roots are gone and its leaves hang limp and dull; the tunnel has moved on to the next tree, with more mounds along the row"><figcaption>Cutaway</figcaption></figure>
+                  <figure><img src="/assets/media/problem/problem-3-top-720.webp" srcset="/assets/media/problem/problem-3-top-720.webp 720w, /assets/media/problem/problem-3-top-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="600" loading="lazy" decoding="async" alt="From above: the tunnel network has spread along the row with mounds of different ages, the fresh ones ringed"><figcaption>From above, tunnels in amber</figcaption></figure>
+                </div>
+              </div>
+            </div>
+            <div class="pass-actions" data-pass-actions hidden>
+              <button type="button" data-pass-prev disabled aria-controls="prob-stage">Previous</button>
+              <span class="pass-hint">Choose any step</span>
+              <button type="button" data-pass-next aria-controls="prob-stage">Next</button>
+            </div>
+            <p class="pass-schematic-note">Illustration, not to scale</p>
+          </div>
+          <ol class="pass-steps" data-pass-steps aria-label="Stages of gopher damage">
+            <li class="on"><button class="pass-step" type="button" id="prob-step-1" data-pass-select="0" aria-controls="prob-stage" aria-pressed="true" disabled><span class="k">01</span><span class="pass-step-title">A fresh mound</span><span class="pass-step-copy">A gopher pushes up a fresh mound beside the row. The young tree's roots are still whole.</span></button></li>
+            <li><button class="pass-step" type="button" id="prob-step-2" data-pass-select="1" aria-controls="prob-stage" aria-pressed="false" disabled><span class="k">02</span><span class="pass-step-title">Roots being eaten</span><span class="pass-step-copy">The burrow reaches the young tree. Its roots are being eaten, but the top still looks healthy.</span></button></li>
+            <li><button class="pass-step" type="button" id="prob-step-3" data-pass-select="2" aria-controls="prob-stage" aria-pressed="false" disabled><span class="k">03</span><span class="pass-step-title">Too late</span><span class="pass-step-copy">The roots are gone. Only now does the tree wilt.</span></button></li>
+          </ol>
+        </div>
       </div>
+      <figure class="prob-quote reveal">
+        <blockquote>&ldquo;There'll be a plant totally wilted and you just like pick it up and a gopher is just eating the whole root system.&rdquo;</blockquote>
+        <figcaption>Grower interview, June 2026</figcaption>
+      </figure>
+      <p class="prob-close reveal">Most of the growers we interviewed told us they want gopher control. Today, scouting a block means walking it.</p>
     </div>
   </section>
 
