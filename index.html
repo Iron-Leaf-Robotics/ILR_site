@@ -81,10 +81,23 @@
   #problem .prob-views figure { margin: 0; position: relative; background: var(--bg-deep); overflow: hidden; }
   #problem .prob-views img { display: block; width: 100%; height: 100%; object-fit: cover; }
   #problem .prob-views figcaption { position: absolute; left: .7rem; top: .6rem; font: .62rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: rgba(7,16,12,.7); padding: .2rem .45rem; border-radius: 6px; }
-  #problem .prob-quote { margin: clamp(2rem, 4vw, 3rem) 0 0; max-width: 46rem; }
-  #problem .prob-quote blockquote { margin: 0; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.45; color: var(--text); }
-  #problem .prob-quote figcaption { margin-top: .6rem; font: .72rem var(--mono); color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
   #problem .prob-close { margin: 1.25rem 0 0; color: var(--muted); max-width: 46rem; }
+
+  /* Problem numbers (R83): the site's .stats strip, four across, sources under each */
+  #problem .prob-stats { grid-template-columns: repeat(4, 1fr); margin: clamp(2rem, 4vw, 3rem) 0 0; }
+  #problem .prob-stats .src { display: block; margin-top: .6rem; font: .62rem var(--mono); letter-spacing: .06em; color: var(--dim); }
+  #problem .prob-stats .src a { color: var(--dim); text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 64rem) { #problem .prob-stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 40rem) { #problem .prob-stats { grid-template-columns: 1fr; } }
+
+  /* Problem grower quotes (R83) */
+  #problem .prob-q { margin: 0; padding: 1.15rem 1.25rem 1.1rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  #problem .prob-q blockquote { margin: 0; font-size: clamp(1rem, 1.5vw, 1.12rem); line-height: 1.45; color: var(--text); }
+  #problem .prob-q figcaption { margin-top: .6rem; font: .68rem var(--mono); color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
+  #problem .prob-voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: clamp(2rem, 4vw, 3rem) 0 0; }
+  #problem .prob-voices > div { display: grid; gap: .75rem; align-content: start; }
+  #problem .prob-voices h3 { margin: 0 0 .1rem; font: 500 .76rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
+  @media (max-width: 54rem) { #problem .prob-voices { grid-template-columns: 1fr; } }
 
   #problem .pass-grid { grid-template-columns: 1fr .8fr; align-items: start; }
   #problem .pass-stage { aspect-ratio: 4 / 5; }
@@ -509,11 +522,30 @@
           </ol>
         </div>
       </div>
-      <figure class="prob-quote reveal">
-        <blockquote>&ldquo;There'll be a plant totally wilted and you just like pick it up and a gopher is just eating the whole root system.&rdquo;</blockquote>
-        <figcaption>Grower interview, June 2026</figcaption>
-      </figure>
-      <p class="prob-close reveal">Most of the growers we interviewed told us they want gopher control. Today, scouting a block means walking it.</p>
+      <div class="stats prob-stats reveal">
+        <div><b>14&ndash;23%</b><small>of a vineyard&rsquo;s crop lost to rodents a year without control (4&ndash;5% with it)</small><span class="src"><a href="https://escholarship.org/uc/item/4j3552qj" target="_blank" rel="noopener">California wine-grape growers, 2012</a></span></div>
+        <div><b>US$428&ndash;811</b><small>of crop per acre a year saved by controlling rodents in vineyards</small><span class="src"><a href="https://escholarship.org/uc/item/4j3552qj" target="_blank" rel="noopener">California wine-grape growers, 2012</a></span></div>
+        <div><b>8 seasons</b><small>for a replacement apple tree to reach full crop</small><span class="src"><a href="https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/animal-and-crops/crop-production/2021_tree_fruit_acreage_and_maturity_report.pdf" target="_blank" rel="noopener">BC Ministry of Agriculture, 2021</a></span></div>
+        <div><b>Not insured</b><small>Rodents are not among the insured causes of tree loss in BC</small><span class="src"><a href="https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs/redirect-production-insurance/tree-fruits" target="_blank" rel="noopener">BC Production Insurance, 2026</a></span></div>
+      </div>
+      <div class="prob-voices reveal">
+        <div>
+          <h3>Found late</h3>
+          <figure class="prob-q"><blockquote>&ldquo;Sometimes it&rsquo;s weeks before I go to that very corner of the orchard.&rdquo;</blockquote><figcaption>Orchard grower</figcaption></figure>
+          <figure class="prob-q"><blockquote>&ldquo;You think you found them, and then you don&rsquo;t find them. They do kill the whole plant.&rdquo;</blockquote><figcaption>Vineyard grower</figcaption></figure>
+        </div>
+        <div>
+          <h3>Young trees die</h3>
+          <figure class="prob-q"><blockquote>&ldquo;I&rsquo;ve seen blocks where there&rsquo;s three or four trees all in a row dead, and then you just go and you pull them out.&rdquo;</blockquote><figcaption>Orchard grower</figcaption></figure>
+          <figure class="prob-q"><blockquote>&ldquo;Usually it&rsquo;s on the younger plants. Root damage, and then you can&rsquo;t ever get a plant established.&rdquo;</blockquote><figcaption>Vineyard grower</figcaption></figure>
+        </div>
+        <div>
+          <h3>It never ends</h3>
+          <figure class="prob-q"><blockquote>&ldquo;We get them clean, and then they just show up again.&rdquo;</blockquote><figcaption>Orchard grower</figcaption></figure>
+          <figure class="prob-q"><blockquote>&ldquo;I&rsquo;ve caught about 500. It takes me about two hours. You need to do it daily to be on the ball.&rdquo;</blockquote><figcaption>Vineyard grower</figcaption></figure>
+        </div>
+      </div>
+      <p class="prob-close reveal">Today, scouting a block means walking it.</p>
     </div>
   </section>
 
