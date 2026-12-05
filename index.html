@@ -100,9 +100,9 @@
   @media (max-width: 54rem) { #problem .prob-voices { grid-template-columns: 1fr; } }
 
   #problem .pass-grid { grid-template-columns: 1fr .8fr; align-items: start; }
-  #problem .pass-stage { aspect-ratio: 4 / 5; }
-  #problem .prob-views { grid-template-rows: 3fr 2fr; }
-  @media (max-width: 54rem) { #problem .pass-grid { grid-template-columns: 1fr; } #problem .pass-stage { aspect-ratio: 4 / 5; } }
+  #problem .pass-stage { aspect-ratio: 4 / 3; }   /* one 4:3 picture per step (R83 2026-12-04) */
+  #problem .prob-views { grid-template-rows: 1fr; }
+  @media (max-width: 54rem) { #problem .pass-grid { grid-template-columns: 1fr; } #problem .pass-stage { aspect-ratio: 4 / 3; } }
 
   /* ===== Platform opener (full-bleed footage) ===== */
   #platform { padding-top: 0; }
@@ -423,11 +423,83 @@
     </div>
   </section>
 
+  <!-- ========== Problem ========== -->
+  <section id="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="eyebrow"><span class="num">01</span>The problem</p>
+          <h2>By the time a tree wilts, it may be too late to save.</h2>
+        </div>
+        <p class="lead reveal" style="--i:1">Gophers feed on roots underground and are rarely seen. The early sign above ground is a fresh mound.</p>
+      </div>
+      <div class="pass prob-pass" data-pass data-step="0">
+        <div class="pass-grid">
+          <div>
+            <div class="pass-title"><span>What happens underground</span><span class="count" data-pass-count aria-live="polite" aria-atomic="true">1 of 3</span></div>
+            <div class="pass-stage" id="prob-stage" role="region" aria-labelledby="prob-step-1">
+              <div class="layer" data-step="0" aria-hidden="false">
+                <div class="prob-views">
+                  <figure><img src="/assets/media/problem/problem-1-q34-720.webp" srcset="/assets/media/problem/problem-1-q34-720.webp 720w, /assets/media/problem/problem-1-q34-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Apple row seen from above the front, with the soil cut away along the row: a young replant between mature trees, its roots whole; a gopher tunnel, shown in amber through the ground, comes along the far side of the trees toward it and ends at one fresh mound in the grass, ringed"><figcaption>Cutaway, tunnels in amber</figcaption></figure>
+                </div>
+              </div>
+              <div class="layer" data-step="1" aria-hidden="true" inert>
+                <div class="prob-views">
+                  <figure><img src="/assets/media/problem/problem-2-q34-720.webp" srcset="/assets/media/problem/problem-2-q34-720.webp 720w, /assets/media/problem/problem-2-q34-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="The same row: the tunnel has reached the young tree and feeding tunnels wrap its roots, which are being eaten; its leaves are still green; a fresh mound, ringed, sits beside it and the first mound is now a week old"><figcaption>Cutaway, tunnels in amber</figcaption></figure>
+                </div>
+              </div>
+              <div class="layer" data-step="2" aria-hidden="true" inert>
+                <div class="prob-views">
+                  <figure><img src="/assets/media/problem/problem-3-q34-720.webp" srcset="/assets/media/problem/problem-3-q34-720.webp 720w, /assets/media/problem/problem-3-q34-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="The same row: the young tree's roots are gone and its leaves hang limp and dull; the tunnels all end at it, with fresh mounds beside it, ringed, an older mound further along, and the burrow moving on past the next tree"><figcaption>Cutaway, tunnels in amber</figcaption></figure>
+                </div>
+              </div>
+            </div>
+            <div class="pass-actions" data-pass-actions hidden>
+              <button type="button" data-pass-prev disabled aria-controls="prob-stage">Previous</button>
+              <span class="pass-hint">Choose any step</span>
+              <button type="button" data-pass-next aria-controls="prob-stage">Next</button>
+            </div>
+            <p class="pass-schematic-note">Illustration, not to scale</p>
+          </div>
+          <ol class="pass-steps" data-pass-steps aria-label="Stages of gopher damage">
+            <li class="on"><button class="pass-step" type="button" id="prob-step-1" data-pass-select="0" aria-controls="prob-stage" aria-pressed="true" disabled><span class="k">01</span><span class="pass-step-title">A fresh mound</span><span class="pass-step-copy">A gopher pushes up a fresh mound beside the row. The young tree's roots are still whole.</span></button></li>
+            <li><button class="pass-step" type="button" id="prob-step-2" data-pass-select="1" aria-controls="prob-stage" aria-pressed="false" disabled><span class="k">02</span><span class="pass-step-title">Roots being eaten</span><span class="pass-step-copy">The burrow reaches the young tree. Its roots are being eaten, but the top still looks healthy.</span></button></li>
+            <li><button class="pass-step" type="button" id="prob-step-3" data-pass-select="2" aria-controls="prob-stage" aria-pressed="false" disabled><span class="k">03</span><span class="pass-step-title">Too late</span><span class="pass-step-copy">The roots are gone. Only now does the tree wilt.</span></button></li>
+          </ol>
+        </div>
+      </div>
+      <div class="stats prob-stats reveal">
+        <div><b>14&ndash;23%</b><small>of a vineyard&rsquo;s crop lost to rodents a year without control (4&ndash;5% with it)</small><span class="src"><a href="https://escholarship.org/uc/item/4j3552qj" target="_blank" rel="noopener">California wine-grape growers, 2012</a></span></div>
+        <div><b>US$428&ndash;811</b><small>of crop per acre a year saved by controlling rodents in vineyards</small><span class="src"><a href="https://escholarship.org/uc/item/4j3552qj" target="_blank" rel="noopener">California wine-grape growers, 2012</a></span></div>
+        <div><b>8 seasons</b><small>for a replacement apple tree to reach full crop</small><span class="src"><a href="https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/animal-and-crops/crop-production/2021_tree_fruit_acreage_and_maturity_report.pdf" target="_blank" rel="noopener">BC Ministry of Agriculture, 2021</a></span></div>
+        <div><b>Not insured</b><small>Rodents are not among the insured causes of tree loss in BC</small><span class="src"><a href="https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs/redirect-production-insurance/tree-fruits" target="_blank" rel="noopener">BC Production Insurance, 2026</a></span></div>
+      </div>
+      <div class="prob-voices reveal">
+        <div>
+          <h3>Found late</h3>
+          <figure class="prob-q"><blockquote>&ldquo;Sometimes it&rsquo;s weeks before I go to that very corner of the orchard.&rdquo;</blockquote><figcaption>Orchard grower</figcaption></figure>
+          <figure class="prob-q"><blockquote>&ldquo;You think you found them, and then you don&rsquo;t find them. They do kill the whole plant.&rdquo;</blockquote><figcaption>Vineyard grower</figcaption></figure>
+        </div>
+        <div>
+          <h3>Young trees die</h3>
+          <figure class="prob-q"><blockquote>&ldquo;I&rsquo;ve seen blocks where there&rsquo;s three or four trees all in a row dead, and then you just go and you pull them out.&rdquo;</blockquote><figcaption>Orchard grower</figcaption></figure>
+          <figure class="prob-q"><blockquote>&ldquo;Usually it&rsquo;s on the younger plants. Root damage, and then you can&rsquo;t ever get a plant established.&rdquo;</blockquote><figcaption>Vineyard grower</figcaption></figure>
+        </div>
+        <div>
+          <h3>It never ends</h3>
+          <figure class="prob-q"><blockquote>&ldquo;We get them clean, and then they just show up again.&rdquo;</blockquote><figcaption>Orchard grower</figcaption></figure>
+          <figure class="prob-q"><blockquote>&ldquo;I&rsquo;ve caught about 500. It takes me about two hours. You need to do it daily to be on the ball.&rdquo;</blockquote><figcaption>Vineyard grower</figcaption></figure>
+        </div>
+      </div>
+      <p class="prob-close reveal">Today, scouting a block means walking it.</p>
+    </div>
+  </section>
+
   <!-- ========== What we do (R4 2026-11-01) ========== -->
   <section id="what" class="band" aria-labelledby="what-title">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">What we do</p>
+        <p class="eyebrow"><span class="num">02</span>What we do</p>
         <h2 id="what-title">Row-by-row field data, checked by a person.</h2>
         <p class="lead what-lead">We collect it with a human-pushed sensor cart. Its cameras record each row it passes; early prototype models flag possible gopher mounds, and a person confirms what goes in a report. A leaf scanner is in bench testing.</p>
       </div>
@@ -474,81 +546,6 @@
     </div>
   </section>
 
-  <!-- ========== Problem ========== -->
-  <section id="problem">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="reveal">
-          <p class="eyebrow"><span class="num">01</span>The problem</p>
-          <h2>By the time a tree wilts, it may be too late to save.</h2>
-        </div>
-        <p class="lead reveal" style="--i:1">Gophers feed on roots underground and are rarely seen. The early sign above ground is a fresh mound.</p>
-      </div>
-      <div class="pass prob-pass" data-pass data-step="0">
-        <div class="pass-grid">
-          <div>
-            <div class="pass-title"><span>What happens underground</span><span class="count" data-pass-count aria-live="polite" aria-atomic="true">1 of 3</span></div>
-            <div class="pass-stage" id="prob-stage" role="region" aria-labelledby="prob-step-1">
-              <div class="layer" data-step="0" aria-hidden="false">
-                <div class="prob-views">
-                  <figure><img src="/assets/media/problem/problem-1-front-720.webp" srcset="/assets/media/problem/problem-1-front-720.webp 720w, /assets/media/problem/problem-1-front-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Cutaway of an apple row: a young replant between mature trees, roots intact; a tunnel runs toward it and one fresh mound, ringed, sits on the surface"><figcaption>Cutaway</figcaption></figure>
-                  <figure><img src="/assets/media/problem/problem-1-top-720.webp" srcset="/assets/media/problem/problem-1-top-720.webp 720w, /assets/media/problem/problem-1-top-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="600" loading="lazy" decoding="async" alt="The same row from above with soil hidden: the tunnel in amber reaches one fresh mound, ringed"><figcaption>From above, tunnels in amber</figcaption></figure>
-                </div>
-              </div>
-              <div class="layer" data-step="1" aria-hidden="true" inert>
-                <div class="prob-views">
-                  <figure><img src="/assets/media/problem/problem-2-front-720.webp" srcset="/assets/media/problem/problem-2-front-720.webp 720w, /assets/media/problem/problem-2-front-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Cutaway: the tunnel now runs under the young tree and a feeding branch has chewed its roots; the leaves are still green; a second, fresher mound has appeared"><figcaption>Cutaway</figcaption></figure>
-                  <figure><img src="/assets/media/problem/problem-2-top-720.webp" srcset="/assets/media/problem/problem-2-top-720.webp 720w, /assets/media/problem/problem-2-top-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="600" loading="lazy" decoding="async" alt="From above: the tunnel runs past the young tree with side branches to two mounds, the fresh one ringed"><figcaption>From above, tunnels in amber</figcaption></figure>
-                </div>
-              </div>
-              <div class="layer" data-step="2" aria-hidden="true" inert>
-                <div class="prob-views">
-                  <figure><img src="/assets/media/problem/problem-3-front-720.webp" srcset="/assets/media/problem/problem-3-front-720.webp 720w, /assets/media/problem/problem-3-front-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Cutaway: the young tree's roots are gone and its leaves hang limp and dull; the tunnel has moved on to the next tree, with more mounds along the row"><figcaption>Cutaway</figcaption></figure>
-                  <figure><img src="/assets/media/problem/problem-3-top-720.webp" srcset="/assets/media/problem/problem-3-top-720.webp 720w, /assets/media/problem/problem-3-top-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="600" loading="lazy" decoding="async" alt="From above: the tunnel network has spread along the row with mounds of different ages, the fresh ones ringed"><figcaption>From above, tunnels in amber</figcaption></figure>
-                </div>
-              </div>
-            </div>
-            <div class="pass-actions" data-pass-actions hidden>
-              <button type="button" data-pass-prev disabled aria-controls="prob-stage">Previous</button>
-              <span class="pass-hint">Choose any step</span>
-              <button type="button" data-pass-next aria-controls="prob-stage">Next</button>
-            </div>
-            <p class="pass-schematic-note">Illustration, not to scale</p>
-          </div>
-          <ol class="pass-steps" data-pass-steps aria-label="Stages of gopher damage">
-            <li class="on"><button class="pass-step" type="button" id="prob-step-1" data-pass-select="0" aria-controls="prob-stage" aria-pressed="true" disabled><span class="k">01</span><span class="pass-step-title">A fresh mound</span><span class="pass-step-copy">A gopher pushes up a fresh mound beside the row. The young tree's roots are still whole.</span></button></li>
-            <li><button class="pass-step" type="button" id="prob-step-2" data-pass-select="1" aria-controls="prob-stage" aria-pressed="false" disabled><span class="k">02</span><span class="pass-step-title">Roots being eaten</span><span class="pass-step-copy">The burrow reaches the young tree. Its roots are being eaten, but the top still looks healthy.</span></button></li>
-            <li><button class="pass-step" type="button" id="prob-step-3" data-pass-select="2" aria-controls="prob-stage" aria-pressed="false" disabled><span class="k">03</span><span class="pass-step-title">Too late</span><span class="pass-step-copy">The roots are gone. Only now does the tree wilt.</span></button></li>
-          </ol>
-        </div>
-      </div>
-      <div class="stats prob-stats reveal">
-        <div><b>14&ndash;23%</b><small>of a vineyard&rsquo;s crop lost to rodents a year without control (4&ndash;5% with it)</small><span class="src"><a href="https://escholarship.org/uc/item/4j3552qj" target="_blank" rel="noopener">California wine-grape growers, 2012</a></span></div>
-        <div><b>US$428&ndash;811</b><small>of crop per acre a year saved by controlling rodents in vineyards</small><span class="src"><a href="https://escholarship.org/uc/item/4j3552qj" target="_blank" rel="noopener">California wine-grape growers, 2012</a></span></div>
-        <div><b>8 seasons</b><small>for a replacement apple tree to reach full crop</small><span class="src"><a href="https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/animal-and-crops/crop-production/2021_tree_fruit_acreage_and_maturity_report.pdf" target="_blank" rel="noopener">BC Ministry of Agriculture, 2021</a></span></div>
-        <div><b>Not insured</b><small>Rodents are not among the insured causes of tree loss in BC</small><span class="src"><a href="https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs/redirect-production-insurance/tree-fruits" target="_blank" rel="noopener">BC Production Insurance, 2026</a></span></div>
-      </div>
-      <div class="prob-voices reveal">
-        <div>
-          <h3>Found late</h3>
-          <figure class="prob-q"><blockquote>&ldquo;Sometimes it&rsquo;s weeks before I go to that very corner of the orchard.&rdquo;</blockquote><figcaption>Orchard grower</figcaption></figure>
-          <figure class="prob-q"><blockquote>&ldquo;You think you found them, and then you don&rsquo;t find them. They do kill the whole plant.&rdquo;</blockquote><figcaption>Vineyard grower</figcaption></figure>
-        </div>
-        <div>
-          <h3>Young trees die</h3>
-          <figure class="prob-q"><blockquote>&ldquo;I&rsquo;ve seen blocks where there&rsquo;s three or four trees all in a row dead, and then you just go and you pull them out.&rdquo;</blockquote><figcaption>Orchard grower</figcaption></figure>
-          <figure class="prob-q"><blockquote>&ldquo;Usually it&rsquo;s on the younger plants. Root damage, and then you can&rsquo;t ever get a plant established.&rdquo;</blockquote><figcaption>Vineyard grower</figcaption></figure>
-        </div>
-        <div>
-          <h3>It never ends</h3>
-          <figure class="prob-q"><blockquote>&ldquo;We get them clean, and then they just show up again.&rdquo;</blockquote><figcaption>Orchard grower</figcaption></figure>
-          <figure class="prob-q"><blockquote>&ldquo;I&rsquo;ve caught about 500. It takes me about two hours. You need to do it daily to be on the ball.&rdquo;</blockquote><figcaption>Vineyard grower</figcaption></figure>
-        </div>
-      </div>
-      <p class="prob-close reveal">Today, scouting a block means walking it.</p>
-    </div>
-  </section>
-
   <!-- ========== Platform ========== -->
   <section id="platform">
     <div class="opener" data-zoom>
@@ -558,7 +555,7 @@
       <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="wrap">
         <div class="reveal">
-          <p class="eyebrow"><span class="num">02</span>The platform</p>
+          <p class="eyebrow"><span class="num">03</span>The platform</p>
           <h2>Walk the row once. Know what's in it.</h2>
           <p class="lead">An operator pushes the cart down the row at walking pace. It records the ground along the row, and every finding comes back tied to a place in the block.</p>
         </div>
@@ -663,7 +660,7 @@
     <div class="wrap">
       <div class="section-head">
         <div class="reveal">
-          <p class="eyebrow"><span class="num">03</span>What the cart sees</p>
+          <p class="eyebrow"><span class="num">04</span>What the cart sees</p>
           <h2>What the cameras are learning to find.</h2>
         </div>
         <p class="lead reveal" style="--i:1">Our first models rank gopher-mound frames and test box detection. Grower reports stay human-confirmed. Under-row weeder vision is in development; canopy work is on the roadmap.</p>
@@ -720,7 +717,7 @@
   <section id="report">
     <div class="wrap">
       <div class="section-head">
-        <div><p class="eyebrow"><span class="num">04</span>What you get back</p><h2>From a field visit to a report you can use.</h2></div>
+        <div><p class="eyebrow"><span class="num">05</span>What you get back</p><h2>From a field visit to a report you can use.</h2></div>
         <p class="lead">Explore a ground scouting report from two visits: row maps, operator marks and camera photos, brought together in one view.</p>
       </div>
       <div class="sample-grid one">
@@ -742,7 +739,7 @@
     <div class="wrap">
       <div class="section-head">
         <div class="reveal">
-          <p class="eyebrow"><span class="num">05</span>Pilots</p>
+          <p class="eyebrow"><span class="num">06</span>Pilots</p>
           <h2>What a demo or pilot involves.</h2>
         </div>
         <p class="lead reveal" style="--i:1">We offer free field demos to Okanagan growers this season, and a pilot can follow a demo. Here's what to expect.</p>
@@ -768,7 +765,7 @@
     <div class="wrap">
       <div class="section-head">
         <div class="reveal">
-          <p class="eyebrow"><span class="num">06</span>Roadmap</p>
+          <p class="eyebrow"><span class="num">07</span>Roadmap</p>
           <h2>From recording rows to working them.</h2>
         </div>
         <p class="lead reveal" style="--i:1">We aim to add capabilities to the same platform over time.</p>
@@ -786,15 +783,16 @@
   <section id="faq" class="band">
     <div class="wrap faq-grid">
       <div class="reveal">
-        <p class="eyebrow"><span class="num">07</span>FAQ</p>
+        <p class="eyebrow"><span class="num">08</span>FAQ</p>
         <h2>Questions growers ask.</h2>
       </div>
       <div class="faq reveal" style="--i:1">
-        <details><summary>Does the cart touch or damage the trees?</summary><p>The cart is pushed by hand down an existing row with at least 1.5 m clear and only takes pictures and measurements; nothing on it is meant to touch the trees, vines or fruit.</p></details>
-        <details><summary>Do I need Wi-Fi or power in the block?</summary><p>No. The cart runs on its own battery, and the operator's phone provides the data connection.</p></details>
-        <details><summary>Will it slow down my crew?</summary><p>The cart moves at walking pace down one row at a time, and visits are scheduled around your work.</p></details>
-        <details><summary>What happens to my data?</summary><p>You own the raw data collected on your land. We keep a copy to train our detection models, and delete it after training if you ask.</p></details>
-        <details><summary>Where do you operate?</summary><p>We're based in Kelowna and currently working with growers in the Okanagan.</p></details>
+        <details><summary>Can't I just walk the rows myself?</summary><p>You can, and that's how it's done today. The cart records every row it passes, so your report puts each checked mound on a map with its photo, and you can head straight to them.</p></details>
+        <details><summary>Will it find every gopher?</summary><p>No. It records the mounds visible from the row, which are the sign of an active gopher above ground. Early prototype models flag possible mounds, and a person checks each one before it goes in your report. We don't publish a detection rate yet.</p></details>
+        <details><summary>Will it get in the way of my trees or crew?</summary><p>The cart is pushed by hand at walking pace down rows with at least 1.5 m clear, and only takes pictures and measurements. Nothing on it is meant to touch the trees, vines or fruit, and visits are scheduled around your work.</p></details>
+        <details><summary>What does it cost?</summary><p>Field demos are free. If a pilot follows, we agree its terms with you in writing first.</p></details>
+        <details><summary>Who sees my data?</summary><p>You own the raw data from your land. We keep a copy to train our models and delete it after training if you ask, and we never share your farm's data in a form that identifies your farm.</p></details>
+        <details><summary>Where do you work, and on what crops?</summary><p>We're based in Kelowna and work with Okanagan growers. In fall 2026 the cart recorded rows in apple orchards and a wine-grape vineyard. It needs rows with at least 1.5 m clear, and no Wi-Fi or power.</p></details>
       </div>
     </div>
   </section>
@@ -808,7 +806,7 @@
         <span class="chip place" aria-hidden="true"><span class="dot" style="color:var(--mint)"></span>Kelowna, BC</span>
       </div>
       <div class="reveal" style="--i:1">
-        <p class="eyebrow"><span class="num">08</span>About</p>
+        <p class="eyebrow"><span class="num">09</span>About</p>
         <h2>Built in the Okanagan, guided by growers.</h2>
         <div class="prose" style="margin-top:2rem">
           <p class="big">Iron Leaf Robotics Inc. is a British Columbia company founded in Kelowna by Ryan Collins, a solo founder and registered EIT with an electrical engineering degree (mechatronics option), production robotics experience at 4AG Robotics and aerospace electrical leadership at UBC Okanagan.</p>
