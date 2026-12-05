@@ -100,9 +100,9 @@
   @media (max-width: 54rem) { #problem .prob-voices { grid-template-columns: 1fr; } }
 
   #problem .pass-grid { grid-template-columns: 1fr .8fr; align-items: start; }
-  #problem .pass-stage { aspect-ratio: 4 / 5; }
-  #problem .prob-views { grid-template-rows: 3fr 2fr; }
-  @media (max-width: 54rem) { #problem .pass-grid { grid-template-columns: 1fr; } #problem .pass-stage { aspect-ratio: 4 / 5; } }
+  #problem .pass-stage { aspect-ratio: 4 / 3; }   /* one 4:3 picture per step (R83 2026-12-04) */
+  #problem .prob-views { grid-template-rows: 1fr; }
+  @media (max-width: 54rem) { #problem .pass-grid { grid-template-columns: 1fr; } #problem .pass-stage { aspect-ratio: 4 / 3; } }
 
   /* ===== Platform opener (full-bleed footage) ===== */
   #platform { padding-top: 0; }
@@ -491,20 +491,17 @@
             <div class="pass-stage" id="prob-stage" role="region" aria-labelledby="prob-step-1">
               <div class="layer" data-step="0" aria-hidden="false">
                 <div class="prob-views">
-                  <figure><img src="/assets/media/problem/problem-1-front-720.webp" srcset="/assets/media/problem/problem-1-front-720.webp 720w, /assets/media/problem/problem-1-front-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Cutaway of an apple row: a young replant between mature trees, roots intact; a tunnel runs toward it and one fresh mound, ringed, sits on the surface"><figcaption>Cutaway</figcaption></figure>
-                  <figure><img src="/assets/media/problem/problem-1-top-720.webp" srcset="/assets/media/problem/problem-1-top-720.webp 720w, /assets/media/problem/problem-1-top-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="600" loading="lazy" decoding="async" alt="The same row from above with soil hidden: the tunnel in amber reaches one fresh mound, ringed"><figcaption>From above, tunnels in amber</figcaption></figure>
+                  <figure><img src="/assets/media/problem/problem-1-q34-720.webp" srcset="/assets/media/problem/problem-1-q34-720.webp 720w, /assets/media/problem/problem-1-q34-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Apple row seen from above the front, with the soil cut away along the row: a young replant between mature trees, its roots whole; a gopher tunnel, shown in amber through the ground, comes along the far side of the trees toward it and ends at one fresh mound in the grass, ringed"><figcaption>Cutaway, tunnels in amber</figcaption></figure>
                 </div>
               </div>
               <div class="layer" data-step="1" aria-hidden="true" inert>
                 <div class="prob-views">
-                  <figure><img src="/assets/media/problem/problem-2-front-720.webp" srcset="/assets/media/problem/problem-2-front-720.webp 720w, /assets/media/problem/problem-2-front-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Cutaway: the tunnel now runs under the young tree and a feeding branch has chewed its roots; the leaves are still green; a second, fresher mound has appeared"><figcaption>Cutaway</figcaption></figure>
-                  <figure><img src="/assets/media/problem/problem-2-top-720.webp" srcset="/assets/media/problem/problem-2-top-720.webp 720w, /assets/media/problem/problem-2-top-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="600" loading="lazy" decoding="async" alt="From above: the tunnel runs past the young tree with side branches to two mounds, the fresh one ringed"><figcaption>From above, tunnels in amber</figcaption></figure>
+                  <figure><img src="/assets/media/problem/problem-2-q34-720.webp" srcset="/assets/media/problem/problem-2-q34-720.webp 720w, /assets/media/problem/problem-2-q34-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="The same row: the tunnel has reached the young tree and feeding tunnels wrap its roots, which are being eaten; its leaves are still green; a fresh mound, ringed, sits beside it and the first mound is now a week old"><figcaption>Cutaway, tunnels in amber</figcaption></figure>
                 </div>
               </div>
               <div class="layer" data-step="2" aria-hidden="true" inert>
                 <div class="prob-views">
-                  <figure><img src="/assets/media/problem/problem-3-front-720.webp" srcset="/assets/media/problem/problem-3-front-720.webp 720w, /assets/media/problem/problem-3-front-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Cutaway: the young tree's roots are gone and its leaves hang limp and dull; the tunnel has moved on to the next tree, with more mounds along the row"><figcaption>Cutaway</figcaption></figure>
-                  <figure><img src="/assets/media/problem/problem-3-top-720.webp" srcset="/assets/media/problem/problem-3-top-720.webp 720w, /assets/media/problem/problem-3-top-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="600" loading="lazy" decoding="async" alt="From above: the tunnel network has spread along the row with mounds of different ages, the fresh ones ringed"><figcaption>From above, tunnels in amber</figcaption></figure>
+                  <figure><img src="/assets/media/problem/problem-3-q34-720.webp" srcset="/assets/media/problem/problem-3-q34-720.webp 720w, /assets/media/problem/problem-3-q34-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="The same row: the young tree's roots are gone and its leaves hang limp and dull; the tunnels all end at it, with fresh mounds beside it, ringed, an older mound further along, and the burrow moving on past the next tree"><figcaption>Cutaway, tunnels in amber</figcaption></figure>
                 </div>
               </div>
             </div>
