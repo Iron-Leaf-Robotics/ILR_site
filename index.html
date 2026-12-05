@@ -352,6 +352,29 @@
   .what-card p { margin: 0; color: var(--muted); }
   .what-card .cap { margin-top: auto; padding-top: .5rem; font-size: .78rem; color: var(--dim); line-height: 1.45; }
   @media (max-width: 58rem) { .what-cards { grid-template-columns: 1fr; } }
+  /* ===== R83 2026-12-05 roadmap as a trellis row: the low wire is the timeline, posts are the steps ===== */
+  .rm-row { position: relative; }
+  .rm-band { position: relative; aspect-ratio: 6 / 1; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
+  .rm-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rm-now { position: absolute; left: 2.00%; top: 58.00%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 6px var(--mint-soft); animation: pulse 2s ease-in-out infinite; }
+  .rm-run { position: absolute; top: 58.00%; left: 2.00%; width: 9%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--mint), transparent); filter: drop-shadow(0 0 6px var(--mint)); opacity: 0; pointer-events: none; }
+  .rm-row.go .rm-run { animation: rm-wire 6s ease-in-out infinite; }
+  .rm-row.off .rm-run { animation-play-state: paused; }
+  @keyframes rm-wire { 0% { left: 2.00%; opacity: 0; } 8% { opacity: .95; } 58% { opacity: .95; } 66% { left: 68.00%; opacity: 0; } 100% { left: 68.00%; opacity: 0; } }
+  .rm-row .roadmap { border-top: 0; }
+  .rm-row .roadmap li::before { display: none; }
+  .rm-row .roadmap li { padding: 1.1rem 2rem 0 8%; }
+  .rm-hint { display: none; }
+  @media (max-width: 54rem) {
+    .rm-row { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * var(--gutter, 1.25rem)); scrollbar-width: none; }
+    .rm-row::-webkit-scrollbar { display: none; }
+    .rm-track { width: 312vw; padding: 0 var(--gutter, 1.25rem); box-sizing: content-box; }
+    .rm-row .roadmap { grid-template-columns: repeat(4, 1fr); border-left: 0; }
+    .rm-row .roadmap li { padding: .9rem 1.5rem 0 8%; scroll-snap-align: start; scroll-margin-left: var(--gutter, 1.25rem); }
+    .rm-hint { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 .9rem; padding-left: var(--gutter, 1.25rem); }
+  }
+  @media (prefers-reduced-motion: reduce) { .rm-run { display: none; } .rm-now { animation: none; } }
+
 </style>
 </head>
 
@@ -770,13 +793,30 @@
         </div>
         <p class="lead reveal" style="--i:1">We aim to add capabilities to the same platform over time.</p>
       </div>
-      <ol class="roadmap">
+      <div class="rm-row reveal">
+        <p class="rm-hint">Swipe along the row &rarr;</p>
+        <div class="rm-track">
+          <div class="rm-band"><img src="/assets/media/roadmap-row/roadmap-row-1600.webp" srcset="/assets/media/roadmap-row/roadmap-row-1600.webp 1600w, /assets/media/roadmap-row/roadmap-row-2400.webp 2400w" sizes="(max-width: 54rem) 312vw, 1200px" width="2400" height="400" loading="lazy" alt="A vineyard row on its trellis"><span class="rm-now" aria-hidden="true"></span><span class="rm-run" aria-hidden="true"></span></div>
+          <ol class="roadmap">
         <li class="now reveal" style="--i:0"><time>Fall 2026 · Now</time><h3>Record gopher activity for review</h3><p>Free field demos with Okanagan growers, with each finding checked by a reviewer.</p></li>
         <li class="reveal" style="--i:1"><time>Spring 2027</time><h3>Under-row weeder pilots</h3><p>A tractor-mounted, vision-guided under-row weeding kit is in development; first grower pilots are planned for spring 2027.</p></li>
         <li class="reveal" style="--i:2"><time>2027</time><h3>Leaf scanner</h3><p>A bench prototype reads relative leaf reflectance. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027. Soil-probe timing depends on scanner progress and funding.</p></li>
         <li class="reveal" style="--i:3"><time>Beyond</time><h3>Less walking, more doing</h3><p>Pruning follows on a robot of its own, with no date set.</p></li>
       </ol>
+        </div>
+      </div>
     </div>
+  <script>
+/* R83 roadmap row: run the light along the wire only while the row is on screen */
+(() => {
+  const row = document.querySelector('.rm-row');
+  if (!row || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver((es) => es.forEach((e) => {
+    row.classList.toggle('off', !e.isIntersecting);
+    if (e.isIntersecting) row.classList.add('go');
+  }), { threshold: 0.2 }).observe(row);
+})();
+</script>
   </section>
 
   <!-- ========== FAQ ========== -->
