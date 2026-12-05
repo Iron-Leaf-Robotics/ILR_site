@@ -374,6 +374,17 @@
     .rm-hint { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 .9rem; padding-left: var(--gutter, 1.25rem); }
   }
   @media (prefers-reduced-motion: reduce) { .rm-run { display: none; } .rm-now { animation: none; } }
+  /* ===== R83 2026-12-04 pilots v4 B: tractor kit / push cart cards ===== */
+  .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .path-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; align-items: flex-start; }
+  .path-card h3 { margin: 1.1rem 0 .2rem; font-size: 1.45rem; }
+  .path-for { color: var(--muted); margin: 0 0 1.25rem; font-size: .97rem; }
+  .path-steps { list-style: none; margin: 0; padding: 0; counter-reset: p; display: grid; gap: 1rem; }
+  .path-steps li { counter-increment: p; position: relative; padding-left: 2.6rem; line-height: 1.5; }
+  .path-steps li::before { content: "0" counter(p); position: absolute; left: 0; top: .1rem; font-family: var(--mono); font-size: .75rem; color: var(--mint); border: 1px solid var(--border-hi); border-radius: 50%; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; }
+  .path-both { margin: 1.75rem 0 0; color: var(--muted); max-width: 46rem; }
+  .pilot-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+  @media (max-width: 54rem) { .paths { grid-template-columns: 1fr; } }
 
 </style>
 </head>
@@ -763,17 +774,40 @@
       <div class="section-head">
         <div class="reveal">
           <p class="eyebrow"><span class="num">06</span>Pilots</p>
-          <h2>What a demo or pilot involves.</h2>
+          <h2>One kit on your tractor, or the cart in your rows.</h2>
         </div>
-        <p class="lead reveal" style="--i:1">We offer free field demos to Okanagan growers this season, and a pilot can follow a demo. Here's what to expect.</p>
+        <p class="lead reveal" style="--i:1">Field demos run today with our push cart. For the spring 2027 pilots, we bring one kit from farm to farm and fit it to the tractor you already run; smaller farms keep the cart.</p>
       </div>
 
-      <ol class="track reveal" aria-label="Pilot steps">
-        <li><h3>Intro call</h3><p>We talk through your blocks, what you're watching for, and which rows make sense to start with. We'll also ask what other pain points you have, and any ideas you have for the platform.</p></li>
-        <li><h3>Site visit</h3><p>We walk the agreed rows with the cart. We'll agree on which rows and how long with you up front, and schedule around your work.</p></li>
-        <li><h3>Review</h3><p>Every candidate finding is checked by a person, and anything we couldn't confirm is marked that way.</p></li>
-        <li><h3>Your report</h3><p>You get your block map and findings, and we go through them together. Early on every finding is reviewed by hand, so turnaround is agreed with you up front and may shorten as detection improves.</p></li>
-      </ol>
+      <div class="paths">
+        <article class="path-card reveal">
+          <span class="chip amber"><span class="dot"></span>In development &middot; pilots spring 2027</span>
+          <h3>On your tractor</h3>
+          <p class="path-for">Medium and larger farms</p>
+          <ol class="path-steps">
+            <li>We bring the kit to your farm and fit it to your tractor and the under-row weeder you already use.</li>
+            <li>Your driver makes your usual weeding passes. The same passes record your gopher map.</li>
+            <li>When your passes are done, we take the kit off and move it to the next farm. You don't buy or store any hardware.</li>
+          </ol>
+        </article>
+        <article class="path-card reveal" style="--i:1">
+          <span class="chip mint"><span class="dot"></span>In use now</span>
+          <h3>In your rows</h3>
+          <p class="path-for">Smaller farms</p>
+          <ol class="path-steps">
+            <li>We push the cart down the rows you choose at walking pace, on a day that suits your crew.</li>
+            <li>It needs rows with at least 1.5 m clear, and no Wi-Fi or power.</li>
+            <li>We're upgrading the cart to carry the same sensors as the tractor kit.</li>
+          </ol>
+        </article>
+      </div>
+      <p class="path-both reveal">Either way, a person checks every mound before it reaches your report: a map of your block with each mound's photo and age.</p>
+
+      <div class="actions pilot-actions reveal">
+        <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe5dzY7OfdAvxtrpBQ2OQt7nHWoGa4omEySV5xiUur_IMOnBg/viewform" target="_blank" rel="noopener">Book a free field demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="/sample-report/">See a sample report</a>
+      </div>
 
       <div class="terms reveal">
         <div><h3>Cost</h3><p>Field demos are free. If a pilot follows, we agree its terms with you in writing first.</p></div>
