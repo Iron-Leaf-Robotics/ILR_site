@@ -44,8 +44,10 @@
   .hero-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
       linear-gradient(180deg, rgba(7,16,12,.72) 0%, rgba(7,16,12,0) 22%),
-      linear-gradient(0deg, rgba(7,16,12,.96) 4%, rgba(7,16,12,.55) 42%, rgba(7,16,12,.05) 75%),
-      linear-gradient(90deg, rgba(7,16,12,.55) 0%, rgba(7,16,12,0) 60%); }
+      linear-gradient(0deg, rgba(7,16,12,.97) 4%, rgba(7,16,12,.68) 45%, rgba(7,16,12,.1) 78%),
+      linear-gradient(90deg, rgba(7,16,12,.72) 0%, rgba(7,16,12,.35) 45%, rgba(7,16,12,0) 68%); }
+  @media (max-width: 54rem) { .hero-shade { background: linear-gradient(180deg, rgba(7,16,12,.72) 0%, rgba(7,16,12,0) 22%),
+      linear-gradient(0deg, rgba(7,16,12,.97) 0%, rgba(7,16,12,.78) 50%, rgba(7,16,12,.25) 80%, rgba(7,16,12,0) 92%); } }
   .hero .vf { inset: calc(var(--nav-h) + .25rem) 0 4.6rem 0; }
   .hero .staging-flag { top: calc(var(--nav-h) + 1.25rem); right: 2.75rem; }
   .hero-inner { width: 100%; padding-top: calc(var(--nav-h) + 4rem); padding-bottom: 2.5rem; }
