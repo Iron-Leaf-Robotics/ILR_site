@@ -11,7 +11,7 @@
 .wd-fig figcaption { color: var(--muted); margin: .9rem 0 0; line-height: 1.5; max-width: 44rem; }
 .wd-side { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
 .wd-side .wd-fig { margin-top: 0; }
-.wd-links { margin-top: clamp(2rem, 4vw, 3rem); }
+.wd-links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: clamp(2rem, 4vw, 3rem); }
 .wd-block { border-top: 1px solid var(--border); margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2.5rem, 5vw, 4rem); }
 .wd-h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.08; letter-spacing: -.015em; margin: .4rem 0 1.4rem; }
 .wd-diagram { margin: 0; background: var(--card); border: 1px dashed rgba(229,199,90,.45); border-radius: var(--radius-md); padding: clamp(.4rem, 1.5vw, 1rem); }
