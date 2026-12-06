@@ -386,6 +386,28 @@
   .pilot-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
   @media (max-width: 54rem) { .paths { grid-template-columns: 1fr; } }
 
+  /* ===== R83 2026-12-05 G35 platform: one sensor kit, two mounts (kit render, thin mint lines to tractor and cart) ===== */
+  .kity { margin: 0 0 clamp(4rem, 8vw, 7rem); text-align: center; }
+  .kity img { display: block; width: 100%; height: auto; }
+  .kity-eyebrow { font-family: var(--mono); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); margin: 0 0 1rem; }
+  .kity-kit { width: min(620px, 52%); margin: 0 auto; }
+  .kity-fork { position: relative; width: 50%; margin: .25rem auto 0; height: clamp(3rem, 7vw, 5.5rem); }
+  .kity-fork svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .kity-fork path { fill: none; stroke: var(--mint); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  .kity-fork i { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--mint); }
+  .kity-fork .d0 { left: 50%; top: 0; }
+  .kity-fork .d1 { left: 0; top: 100%; }
+  .kity-fork .d2 { left: 100%; top: 100%; }
+  .kity-mounts { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: .5rem; }
+  .kity-label { font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text); margin: .6rem 0 .25rem; }
+  .kity figcaption { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--dim); margin-top: 1.25rem; text-align: right; }
+  @media (max-width: 54rem) {
+    .kity-c .kity-kit { width: 86%; }
+    .kity-c .kity-fork { height: 2.75rem; }
+    .kity-c .kity-mounts { gap: 1rem; }
+    .kity-c .kity-label { font-size: .68rem; letter-spacing: .08em; }
+  }
+
 </style>
 </head>
 
@@ -594,6 +616,23 @@
           <p class="lead">An operator pushes the cart down the row at walking pace. It records the ground along the row, and every finding comes back tied to a place in the block.</p>
         </div>
       </div>
+    </div>
+
+    <!-- R83 G35 one sensor kit, two mounts (concept renders; Ryan's idea 1) -->
+    <div class="wrap">
+      <figure class="kity kity-c reveal">
+        <p class="kity-eyebrow">One sensor kit, two mounts</p>
+        <div class="kity-kit"><img src="/assets/media/platform/platform-kit-900.webp" srcset="/assets/media/platform/platform-kit-900.webp 900w, /assets/media/platform/platform-kit-1400.webp 1400w" sizes="(max-width: 54rem) 92vw, 620px" width="1400" height="733" loading="lazy" alt="Concept render of the sensor kit: two cameras under sun covers on a bar, with a compute box and a GPS antenna in the middle"></div>
+        <div class="kity-fork" aria-hidden="true">
+          <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M50 0V14M50 14L0 40M50 14L100 40"/></svg>
+          <i class="d0"></i><i class="d1"></i><i class="d2"></i>
+        </div>
+        <div class="kity-mounts">
+          <div class="kity-mount"><p class="kity-label">On a tractor</p><img src="/assets/media/platform/platform-tractor-900.webp" srcset="/assets/media/platform/platform-tractor-900.webp 900w, /assets/media/platform/platform-tractor-1400.webp 1400w" sizes="(max-width: 54rem) 46vw, 560px" width="1400" height="1271" loading="lazy" alt="Concept render of the same sensor kit clamped to a post on the front of a tractor"></div>
+          <div class="kity-mount"><p class="kity-label">On the push cart</p><img src="/assets/media/platform/platform-cart-800.webp" srcset="/assets/media/platform/platform-cart-800.webp 800w, /assets/media/platform/platform-cart-1200.webp 1200w" sizes="(max-width: 54rem) 46vw, 560px" width="1200" height="1223" loading="lazy" alt="Concept render of the same sensor kit on a smaller push cart"></div>
+        </div>
+        <figcaption>Concept renders. The tractor mount is in development.</figcaption>
+      </figure>
     </div>
 
     <div class="wrap">
