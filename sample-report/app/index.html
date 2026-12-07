@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#07100C">
   <title>Ground Scouting Report</title>
   <link rel="icon" type="image/png" href="assets/ilr-mark.png">
+  <!-- Add to Home Screen (Ryan 2026-12-06): opens in the browser, where the sign-in is kept. The manifest is .json so
+       every server sends it as JSON, and it sits behind the same sign-in, so it is fetched with credentials. -->
+  <link rel="apple-touch-icon" href="assets/ilr-mark.png">
+  <meta name="apple-mobile-web-app-title" content="ILR report">
+  <link rel="manifest" href="app/webapp.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="app/app.css">
 </head>
@@ -27,6 +32,7 @@
     <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="page-menu">⋮<span class="sr-only">Open menu</span></button>
     <div class="page-menu" id="page-menu" hidden>
       <a href="#/activity" data-notes-nav hidden>Activity</a>
+      <button id="tour-start" type="button">Take the tour</button>
       <button id="print-page">Print</button>
       <a href="#/about">About</a>
     </div>

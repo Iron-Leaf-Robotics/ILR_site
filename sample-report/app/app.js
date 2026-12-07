@@ -10,6 +10,7 @@ import {
   summarise,
   TRAP_CHECK_LABELS, TRAP_CHECKS, TRAP_DUE_DAYS, trapsOut, TREATING, withQueued,
 } from './crewcore.js';
+import {createTour} from './tour.js';
 
 const main = document.querySelector('#main');
 const sheet = document.querySelector('#sheet');
@@ -26,6 +27,12 @@ const spotLink = (mound, visit) => spotNumbers.has(visit)
 // Crew actions wait on the phone until the farm's server takes them (crew list v2, Ryan 2026-11-25).
 const browserStorage = (() => { try { return window.localStorage; } catch { return null; } })();
 const crewQueue = createQueue(browserStorage, location.pathname.split('/')[1] || 'local');
+// Grower tour (R3 G31): remembered per farm on this phone or computer; 'v1' lets a rewritten tour be offered once more.
+const onPhone = () => window.matchMedia('(max-width:52rem)').matches;
+const tour = createTour({
+  steps: () => tourSteps(), storage: browserStorage, copy: COPY.tour, isPhone: onPhone, mark: 'assets/ilr-mark.png',
+  storageKey: `ilr-tour:v1:${location.pathname.split('/')[1] || 'local'}`,
+});
 // Saved notes plus the phone's queued writes; null when notes are off (not signed in).
 const viewNotes = () => (notes ? withQueued(notes, crewQueue.items()) : null);
 // Treated: the mound's latest crew action is a trap set or bait, or an older 'Mark treated' note.
@@ -73,10 +80,33 @@ const formatDate = (value, year = false) => {
   }).format(date);
 };
 
+// A visit that ran over two days (one report for both) carries date_end in farm.json.
+const visitDate = (visitId, year = false) => {
+  const end = state.farm?.visits?.find(visit => visit.id === visitId)?.date_end;
+  if (!end) return formatDate(visitId, year);
+  // Same month: 'Nov 6 and 8' (narrow labels stay short).
+  const sameMonth = visitId.slice(0, 7) === end.slice(0, 7);
+  const last = sameMonth ? String(Number(end.slice(8, 10))) + (year ? `, ${end.slice(0, 4)}` : '') : formatDate(end, year);
+  return `${formatDate(visitId)} and ${last}`;
+};
+
+// One mound on one visit: its own day where the visit has an observation of it, else the visit's date(s).
+const moundDate = (mound, visitId, year = false) => {
+  const observation = observationFor(mound, visitId);
+  return observation ? seenDate(observation, year) : visitDate(visitId, year);
+};
+
+// One mound's own day: seen_on on a two-day visit's later day, else the visit's first day (the visit id).
+const seenDate = (observation, year = false) => formatDate(observation?.seen_on || observation?.visit_id, year);
+
+// 'Visit 1' never splits across lines.
+const keepTogether = text => String(text ?? '').replace(/ /g, ' ');
+
 const distanceText = metres => metres >= 1000 ? `${(metres / 1000).toFixed(1)} km` : `${Math.round(metres)} m`;
 const fullVisits = () => state.farm.visits.filter(visit => visit.kind === 'full');
 // 'marks' where one mound may have several presses (Ryan 2026-11-24: Oct 17), else 'mounds'.
 const countWord = visitId => state.farm.visits.find(visit => visit.id === visitId)?.count_word || 'mounds';
+const spotName = (mound, visitId) => `${countWord(visitId) === 'marks' ? 'Mark' : 'Mound'} ${spotNumber(mound, visitId)}`; // marks farms: each list item is a mark (Ryan 2026-12-06)
 const capitalWord = word => `${word[0].toUpperCase()}${word.slice(1)}`;
 const unit = visitId => (countWord(visitId) === 'marks' ? 'mark' : 'mound');
 // Marks with no row are 'not on a mapped row': some sit in a row the map does not have yet (G20 review pass 2 D).
@@ -115,6 +145,9 @@ const stateAppearance = observation => state.farm?.presentation?.states?.[observ
 const isCalibrated = visitId => Boolean(state.visits.get(visitId)?.map?.assessed_areas);
 const stateLabel = (_mound, observation) => stateAppearance(observation).label;
 const extendedCompare = () => Boolean(state.farm?.presentation);
+// Compare is always there (Ryan 2026-11-30: "keep it consistent and just have the demo 2 in both selection"): with one
+// full visit it shows that visit on both sides.
+const onlyOneVisit = () => fullVisits().length === 1;
 
 function recordPageDiagnostics() {
   const write = () => {
@@ -159,8 +192,8 @@ function reportPicker(currentId) {
     select.append(option);
   };
   [...state.farm.visits].reverse().forEach(visit => {
-    if (visit.kind === 'full') add(`visit:${visit.id}`, `${formatDate(visit.date, true)} · ${visit.label}`);
-    else if (visit.pdf) add(`pdf:${visit.id}`, `${formatDate(visit.date, true)} · ${visit.label} (PDF)`);
+    if (visit.kind === 'full') add(`visit:${visit.id}`, `${visitDate(visit.id, true)} · ${visit.label}`);
+    else if (visit.pdf) add(`pdf:${visit.id}`, `${visitDate(visit.id, true)} · ${visit.label} (PDF)`);
   });
   select.value = `visit:${currentId}`;
   select.addEventListener('change', () => {
@@ -225,13 +258,45 @@ function legendPin(observation) {
   return `<span class="legend-pin">${pinHtml(fakeMound, observation)}</span>`;
 }
 
+// The key under each map is shown or hidden with its arrow (Ryan 2026-12-06), hidden until opened; the choice is kept on
+// this phone or computer. The tour opens it for its key stops without remembering that.
+const LEGEND_KEY = 'ilr-legend-open';
+let legendOpen = (() => { try { return browserStorage?.getItem(LEGEND_KEY) === '1'; } catch { return false; } })();
+function applyLegend(wrap) {
+  wrap.classList.toggle('open', legendOpen);
+  wrap.querySelector('.legend-toggle')?.setAttribute('aria-expanded', String(legendOpen));
+  const body = wrap.querySelector('.map-legend');
+  if (body) body.hidden = !legendOpen;
+}
+function setLegendOpen(open, remember = true) {
+  legendOpen = open;
+  if (remember) { try { browserStorage?.setItem(LEGEND_KEY, open ? '1' : '0'); } catch { /* per-phone only */ } }
+  document.querySelectorAll('.legend-wrap').forEach(applyLegend);
+}
+
+// Pins: the pin keys on one row, the map's lines on the next, then the notes in small type (Ryan 2026-12-06: less
+// crowded). Heat: only the heat scale and its notes.
 function stateLegend(observations, heatOn, extra = '') {
-  const legend = node('div', 'map-legend');
+  const legend = node('div', heatOn ? 'map-legend heat-only' : 'map-legend');
+  const pinRow = node('div', 'legend-row');
+  const lineRow = node('div', 'legend-row');
+  const notesRow = node('div', 'legend-notes');
   const present = [...new Map(observations.map(item => [
     item.observation.state || item.observation.kind || '', item.observation,
   ])).values()].sort((a, b) => stateAppearance(a).priority - stateAppearance(b).priority);
   const calibrated = observations.some(item => item.observation.kind);
   const checkedPins = observations.some(item => item.observation.kind === 'checked');
+  if (heatOn) {
+    const heat = node('span', 'heat-key');
+    heat.append(node('span', '', 'none'));
+    const canvas = node('canvas');
+    paintHeatLegend(canvas);
+    heat.append(canvas, node('span', '', `about 31+ ${checkedPins ? 'mounds' : observations.some(item => countWord(item.observation.visit_id) === 'marks') ? 'marks' : 'marked mounds'} per 100 m of row.`));
+    notesRow.append(node('span', '', calibrated ? COPY.heatInStrips : COPY.heatAlongRows));
+    if (extra) notesRow.append(node('span', '', extra));
+    legend.append(heat, notesRow);
+    return legend;
+  }
   if (!present.length) present.push({});
   if (farmHasAges()) {
     // Age keys for the photo pins on this map, then the no-photo key: one look for both on every visit.
@@ -241,21 +306,22 @@ function stateLegend(observations, heatOn, extra = '') {
       const item = node('span', 'legend-item');
       const words = kind === 'unknown' ? COPY.agePinUnknown : COPY.ageLabel[kind];
       item.innerHTML = `${legendPin({age: kind === 'unknown' ? null : kind, images: [{}], visit_id: ''})}<span>${escapeHtml(words)}</span>`;
-      legend.append(item);
+      pinRow.append(item);
     });
     if (observations.some(item => !item.observation.images?.length)) {
       const item = node('span', 'legend-item');
       item.innerHTML = `${legendPin({images: [], visit_id: ''})}<span>${escapeHtml(COPY.agePinNoPhoto)}</span>`;
-      legend.append(item);
+      pinRow.append(item);
     }
   } else present.forEach(observation => {
     const item = node('span', 'legend-item');
     item.innerHTML = `${legendPin(observation)}<span>${escapeHtml(stateAppearance(observation).label)}</span>`;
-    legend.append(item);
+    pinRow.append(item);
   });
-  legend.append(node('span', 'pin-explanation', checkedPins ? COPY.pinLegendCalibrated : COPY.pinLegend));
+  const marksHere = observations.some(item => countWord(item.observation.visit_id) === 'marks');
+  notesRow.append(node('span', 'pin-explanation', checkedPins ? COPY.pinLegendCalibrated : marksHere ? COPY.pinLegendMarks : COPY.pinLegend));
   // Pins too close to number show as dots; every mound is still reachable (G20 review #7).
-  legend.append(node('span', 'pin-explanation', COPY.dotsLegend));
+  notesRow.append(node('span', 'pin-explanation', marksHere && !checkedPins ? COPY.dotsLegendMarks : COPY.dotsLegend));
   const marked = node('span', 'legend-item');
   marked.innerHTML = '<i class="line-key"></i><span>Marked areas</span>';
   const path = node('span', 'legend-item');
@@ -265,18 +331,10 @@ function stateLegend(observations, heatOn, extra = '') {
   if (calibrated) {
     const assessed = node('span', 'legend-item');
     assessed.innerHTML = `<i class="assessed-key"></i><span>${escapeHtml(COPY.assessedLegend)}</span>`;
-    legend.append(assessed, path, hatch, node('span', 'pin-explanation', COPY.notAssessedNote));
-  } else legend.append(marked, path, hatch);
-  if (heatOn) {
-    const heat = node('span', 'heat-key');
-    heat.append(node('span', '', 'none'));
-    const canvas = node('canvas');
-    paintHeatLegend(canvas);
-    heat.append(canvas, node('span', '', checkedPins ? 'about 31+ mounds per 100 m of row' : 'about 31+ marked mounds per 100 m of row'),
-      node('span', '', calibrated ? COPY.heatInStrips : COPY.heatAlongRows));
-    if (extra) heat.append(node('span', '', extra));
-    legend.append(heat);
-  }
+    lineRow.append(assessed, path, hatch);
+    notesRow.append(node('span', 'pin-explanation', COPY.notAssessedNote));
+  } else lineRow.append(marked, path, hatch);
+  legend.append(pinRow, lineRow, notesRow);
   return legend;
 }
 
@@ -336,7 +394,7 @@ function openSpotSheet(entries) {
   entries.sort((a, b) => a.mound.number - b.mound.number).forEach(entry => {
     const pick = node('button', 'sheet-pick');
     pick.type = 'button';
-    pick.append(node('span', '', `Mound ${spotNumber(entry.mound, entry.observation.visit_id)} · ${stateLabel(entry.mound, entry.observation)}`), node('span', '', '›'));
+    pick.append(node('span', '', `${spotName(entry.mound, entry.observation.visit_id)} · ${stateLabel(entry.mound, entry.observation)}`), node('span', '', '›'));
     pick.addEventListener('click', () => openMoundSheet(entry));
     list.append(pick);
   });
@@ -375,7 +433,7 @@ function photoWithBoxes(entry) {
   const frame = node('div', 'photo-frame');
   const img = node('img');
   img.src = media.image.src;
-  img.alt = `Mound ${spotNumber(mound, visitId)} on ${formatDate(visitId, true)}`;
+  img.alt = `${spotName(mound, visitId)} on ${visitDate(visitId, true)}`;
   frame.append(img);
   // Only boxes Ryan reviewed reach a grower bundle; draw only those.
   const boxes = media.kind === 'reviewed' ? (media.image.boxes || []).filter(box => box.reviewed === true) : [];
@@ -462,13 +520,13 @@ function openMoundSheet(entry, sequence = null, bottomTop = null) {
   };
   const bottomNav = moundNav(true);
   const place = current.place ?? placeText(current);
-  wrap.append(moundNav(false), node('p', 'muted', [rowLabel(mound.row_id), place, `${stateLabel(mound, observation)} ${formatDate(visitId, true)}`]
+  wrap.append(moundNav(false), node('p', 'muted', [rowLabel(mound.row_id), place, `${stateLabel(mound, observation)} ${observation ? seenDate(observation, true) : visitDate(visitId, true)}`]
     .filter(Boolean).join(' · ')));
   const host = node('div', 'sheet-map');
   const photo = photoWithBoxes(current);
   wrap.append(host, node('p', 'map-note', COPY.position), photo, bottomNav,
     notesPanel(mound, visitId, () => openMoundSheet(current, sequence)));
-  openSheet(wrap, `Mound ${spotNumber(mound, visitId)}`);
+  openSheet(wrap, `${spotName(mound, visitId)}`);
   if (bottomTop !== null) {
     const keep = () => {
       sheet.scrollTop += bottomNav.getBoundingClientRect().top - bottomTop;
@@ -500,10 +558,10 @@ function openMoundSheet(entry, sequence = null, bottomTop = null) {
 
 function openPhoto(image, date) {
   const wrap = node('div');
-  const heading = node('h2', '', formatDate(date, true));
+  const heading = node('h2', '', visitDate(date, true));
   const photo = node('img');
   photo.src = image.src;
-  photo.alt = `Mound photo from ${formatDate(date, true)}`;
+  photo.alt = `Mound photo from ${visitDate(date, true)}`;
   wrap.append(heading, photo, node('p', 'muted', COPY.photoCredit));
   openSheet(wrap, 'Photo');
 }
@@ -743,7 +801,11 @@ function mapCard(entries, visitData = null, options = {}) {
     top.append(filter);
   }
   const host = node('div', 'map-host');
-  const legendHolder = node('div');
+  const legendHolder = node('div', 'legend-wrap');
+  const legendToggle = node('button', 'legend-toggle');
+  legendToggle.type = 'button';
+  legendToggle.innerHTML = `<span>${escapeHtml(COPY.legend)}</span><i class="legend-arrow" aria-hidden="true"></i>`;
+  legendToggle.addEventListener('click', () => setLegendOpen(!legendOpen));
   card.append(top, host, legendHolder);
   if (options.mixed) card.append(node('div', 'mixed-strip', options.mixed));
   wrapper.append(card, node('p', 'map-note', COPY.position), node('p', 'credit', state.farm.imagery.attribution));
@@ -751,7 +813,9 @@ function mapCard(entries, visitData = null, options = {}) {
   const updateLegend = on => {
     pinsButton.classList.toggle('active', !on);
     heatButton.classList.toggle('active', on);
-    if (!options.noLegend) legendHolder.replaceChildren(stateLegend(entries, on, options.heatExtra || ''));
+    if (options.noLegend) return;
+    legendHolder.replaceChildren(legendToggle, stateLegend(entries, on, options.heatExtra || ''));
+    applyLegend(legendHolder);
   };
   mapControl = createMap(host, entries, visitData, {...options, onHeatChange: updateLegend});
   wrapper.mapControl = mapControl;
@@ -775,14 +839,14 @@ function spotCard(entry) {
   if (image) {
     const img = node('img');
     img.src = image;
-    img.alt = `Mound ${spotNumber(entry.mound, entry.observation.visit_id)}`;
+    img.alt = `${spotName(entry.mound, entry.observation.visit_id)}`;
     button.append(img);
   } else button.append(node('span', 'photo-empty', 'No photo'));
   const body = node('span');
-  body.append(node('strong', '', `Mound ${spotNumber(entry.mound, entry.observation.visit_id)}`));
+  body.append(node('strong', '', `${spotName(entry.mound, entry.observation.visit_id)}`));
   const place = placeText(entry);
   body.append(node('small', '', `${rowLabel(entry.mound.row_id)}${place ? ` · ${place}` : ''}`));
-  body.append(node('small', '', `${stateLabel(entry.mound, entry.observation)} · ${formatDate(entry.observation.visit_id, true)}`));
+  body.append(node('small', '', `${stateLabel(entry.mound, entry.observation)} · ${seenDate(entry.observation, true)}`));
   button.append(body, node('span', '', '›'));
   button.addEventListener('click', () => openSpotSheet([entry]));
   return button;
@@ -857,7 +921,9 @@ function spotsRail(entries, heading = 'Mounds') {
 function kpis(rowsChecked, rowMetres, spots, per100, word = 'mounds', spotsLabel = null) {
   const values = [
     [rowsChecked, 'Rows driven'], [distanceText(rowMetres), 'Of row'],
-    [spots, spotsLabel || (word === 'marks' ? 'Marks' : 'Mounds marked')], [Number(per100).toFixed(1), `${capitalWord(word)} per 100 m of row`],
+    [spots, spotsLabel || (word === 'marks' ? 'Marks' : 'Mounds marked')], // The rate counts only what is on a mapped row (independent review 2026-11-30: next to a total that includes off-row
+    // mounds it read as wrong), so the label says so.
+    [Number(per100).toFixed(1), `${capitalWord(word)} on rows per 100 m`],
   ];
   const grid = node('section', 'kpis');
   values.forEach(([value, label]) => {
@@ -900,7 +966,7 @@ function renderVisits() {
     const row = node(visit.kind === 'full' ? 'a' : 'div', 'card visit-row');
     if (visit.kind === 'full') row.href = `#/visit/${visit.id}`;
     const body = node('div');
-    body.append(node('h2', '', `${formatDate(visit.date, true)} · ${visit.label}`));
+    body.append(node('h2', '', `${visitDate(visit.id, true)} · ${keepTogether(visit.label)}`));
     body.append(node('p', '', visit.kind === 'pdf_only'
       ? COPY.pdfOnly
       : visit.calibrated ? `${visit.spots_marked} mounds checked in photos`
@@ -926,7 +992,7 @@ function renderVisit(visitId, home = false) {
   const page = pageShell(home ? 'farm' : 'visits');
   // Layout (Ryan 2026-11-25): headline, then the report drop-down; map with its legend, then the buttons; busiest
   // areas above the mound list (the 'Check Row X first' button is gone); metrics, crew list, this visit's rows.
-  const head = pageHead(home ? state.farm.farm.name : 'Visit record', `${formatDate(visitId, true)} · ${visitMeta.label}`);
+  const head = pageHead(home ? state.farm.farm.name : 'Visit record', `${visitDate(visitId, true)} · ${keepTogether(visitMeta.label)}`);
   head.append(node('p', 'lead', data.summary.headline), node('p', 'muted', data.summary.secondary));
   if (isLatest && state.farm.now?.stale) head.append(makeChip(COPY.stale, 'amber'));
   head.append(reportPicker(visitId));
@@ -947,7 +1013,7 @@ function renderVisit(visitId, home = false) {
   const overview = node('section', 'overview');
   const mapColumn = node('div', 'map-column');
   // The legend already explains the hatching; the extra strip said it twice (G20 review #17).
-  mapColumn.append(mapCard(entries, data, {label: formatDate(visitId)}), buttons);
+  mapColumn.append(mapCard(entries, data, {label: visitDate(visitId)}), buttons);
   const lists = node('div');
   lists.append(areasSection(visitId), spotsRail(entries, countWord(visitId) === 'marks' ? 'Marks' : 'Mounds marked'));
   overview.append(mapColumn, lists);
@@ -965,6 +1031,7 @@ function renderVisit(visitId, home = false) {
 
 function compareSelection(query) {
   const requested = (query.get('v') || '').split(',').filter(id => state.visits.has(id));
+  if (onlyOneVisit()) return [fullVisits()[0].id, fullVisits()[0].id];
   if (requested.length) return requested;
   return fullVisits().slice(-2).map(item => item.id);
 }
@@ -972,7 +1039,7 @@ function compareSelection(query) {
 function comparePicker(selected, mode, view) {
   const card = node('section', `card compare-picker${selected.length >= 2 ? ' can-fold' : ''}`);
   if (selected.length >= 2) {
-    const dates = selected.map(visitId => formatDate(visitId));
+    const dates = selected.map(visitId => visitDate(visitId));
     const folded = node('button', 'compare-picker-fold');
     // A drop-down arrow so it is clear the picker opens (Ryan 2026-11-25).
     folded.append(node('span', '', dates.join(' vs ')), node('span', 'fold-arrow', '▾'));
@@ -992,13 +1059,13 @@ function comparePicker(selected, mode, view) {
     const input = node('input');
     input.type = 'checkbox';
     input.checked = selected.includes(visit.id);
-    input.disabled = visit.kind === 'pdf_only';
+    input.disabled = visit.kind === 'pdf_only' || onlyOneVisit();
     input.addEventListener('change', () => {
       const next = new Set(selected);
       if (input.checked) next.add(visit.id); else next.delete(visit.id);
       location.hash = `#/compare?v=${[...next].join(',')}&mode=${mode}&view=${view}`;
     });
-    label.append(input, node('span', '', `${formatDate(visit.date, true)} · ${visit.label} · ${visit.kind === 'pdf_only' ? 'PDF only' : `${visit.spots_marked} ${visit.count_word || 'mounds'}`}`));
+    label.append(input, node('span', '', `${visitDate(visit.id, true)} · ${visit.label} · ${visit.kind === 'pdf_only' ? 'PDF only' : `${visit.spots_marked} ${visit.count_word || 'mounds'}`}`));
     if (visit.kind === 'pdf_only') label.append(makeChip('PDF only'));
     body.append(label);
   });
@@ -1016,7 +1083,8 @@ function comparePicker(selected, mode, view) {
     viewLink.href = `#/compare?v=${selected.join(',')}&mode=${mode}&view=${view === 'heat' ? 'pins' : 'heat'}`;
     tabs.append(viewLink);
   }
-  body.append(tabs, makeChip(selected.length < 2 ? COPY.pickAnother : `Compare ${selected.length} visits`, selected.length >= 2 ? 'mint' : 'amber'));
+  const chip = onlyOneVisit() ? COPY.oneVisitBoth : selected.length < 2 ? COPY.pickAnother : `Compare ${selected.length} visits`;
+  body.append(tabs, makeChip(chip, selected.length >= 2 ? 'mint' : 'amber'));
   card.append(body);
   return card;
 }
@@ -1032,7 +1100,7 @@ function compareMounds() {
 
 function photoPlaceholder(mound, visitId) {
   const observation = observationFor(mound, visitId);
-  const date = formatDate(visitId);
+  const date = moundDate(mound, visitId);
   const context = state.farm.features.context_photos ? contextFor(mound, visitId) : null;
   if (!reviewedImageFor(observation) && context?.status === 'no_nearby_frame') return COPY.cartDidntPassHere(date);
   if (observation?.coverage === 'not_observable') return COPY.notCheckedOn(date);
@@ -1041,7 +1109,7 @@ function photoPlaceholder(mound, visitId) {
 }
 
 function photoCaption(mound, visitId, media = photoMediaFor(mound, visitId)) {
-  const date = formatDate(visitId, true);
+  const date = moundDate(mound, visitId, true);
   // A calibrated pin that was only checked in a photo was not marked from the cart.
   if (media.kind === 'reviewed') return observationFor(mound, visitId)?.kind === 'checked' ? COPY.checkedCaption(date) : COPY.markedCaption(date);
   if (media.kind === 'context') return COPY.contextCaption(date);
@@ -1051,7 +1119,7 @@ function photoCaption(mound, visitId, media = photoMediaFor(mound, visitId)) {
 function visitStatusHeading(mound, selected) {
   return selected.map((visitId, index) => {
     const marked = Boolean(observationFor(mound, visitId)?.marks?.length);
-    const words = `${marked ? 'marked' : 'not marked'} ${formatDate(visitId)}`;
+    const words = `${marked ? 'marked' : 'not marked'} ${moundDate(mound, visitId)}`;
     return index === 0 ? `${words[0].toUpperCase()}${words.slice(1)}` : words;
   }).join(', ');
 }
@@ -1065,7 +1133,7 @@ function comparePhotoTile(mound, visitId, open) {
   if (media.image) {
     const img = node('img');
     img.src = media.image.thumb || media.image.src;
-    img.alt = `Mound ${mound.number} on ${formatDate(visitId, true)}`;
+    img.alt = `Mound ${mound.number} on ${visitDate(visitId, true)}`;
     button.append(img);
   } else {
     button.append(node('span', 'compare-photo-placeholder', photoPlaceholder(mound, visitId)));
@@ -1116,7 +1184,7 @@ function openCompareViewer(mounds, startIndex, selected) {
       if (media.image) {
         const img = node('img');
         img.src = media.image.src;
-        img.alt = `Mound ${mound.number} on ${formatDate(visitId, true)}`;
+        img.alt = `Mound ${mound.number} on ${visitDate(visitId, true)}`;
         figure.append(img);
       } else {
         figure.append(node('div', 'photo-placeholder', photoPlaceholder(mound, visitId)));
@@ -1196,7 +1264,7 @@ function compareGrid(selected) {
   const wrap = node('div', 'table-wrap');
   const table = node('table');
   const header = node('tr');
-  const labels = ['Mound', 'Row', ...selected.map(formatDate)];
+  const labels = ['Mound', 'Row', ...selected.map(id => visitDate(id))];
   labels.forEach(label => header.append(node('th', '', label)));
   const thead = node('thead'); thead.append(header); table.append(thead);
   const body = node('tbody');
@@ -1224,7 +1292,7 @@ function compareRowCounts(selected) {
   const head = node('div', 'section-head');
   head.append(node('h2', '', 'Marked by row'));
   section.append(head);
-  const labels = ['Row', ...selected.map(id => `${formatDate(id, true)} · ${countWord(id) === 'marks' ? 'Marks' : 'Mounds marked'}`)];
+  const labels = ['Row', ...selected.map(id => `${visitDate(id, true)} · ${countWord(id) === 'marks' ? 'Marks' : 'Mounds marked'}`)];
   const renderRow = farmRow => {
     const tr = node('tr');
     const name = node('td', '', farmRow.name); name.dataset.label = labels[0]; tr.append(name);
@@ -1284,7 +1352,7 @@ function renderCompare() {
     selected.forEach(id => {
       const wrap = node('div', 'compare-map');
       const card = mapCard(visitEntries(id), state.visits.get(id), {
-        label: formatDate(id, true), heatOn: view === 'heat', heatExtra: COPY.heatCompare,
+        label: visitDate(id, true), heatOn: view === 'heat', heatExtra: COPY.heatCompare,
         sharedHeatMax, fitCoordinates: sharedFitCoordinates, noLegend: true,
       });
       controls.push(card.mapControl.map);
@@ -1328,7 +1396,7 @@ function renderSpot(number, visit = null) {
   if (!mound) return emptyPage(COPY.unknownSpot);
   const page = pageShell('farm');
   const newest = [...mound.observations].sort((a, b) => b.visit_id.localeCompare(a.visit_id))[0];
-  const head = pageHead(rowLabel(mound.row_id), `Mound ${spotNumber(mound, newest.visit_id)}`);
+  const head = pageHead(rowLabel(mound.row_id), `${spotName(mound, newest.visit_id)}`);
   head.append(node('p', 'lead', newest.text), node('p', 'muted', COPY.caution));
   if (mound.treatments.length) head.append(makeChip(`Treated ${formatDate(mound.treatments.at(-1).date)}`, 'mint'));
   if (state.farm.features.condition_words && newest.condition !== 'unknown') {
@@ -1345,13 +1413,13 @@ function renderSpot(number, visit = null) {
     if (observation.images.length) {
       const image = observation.images[0];
       const img = node('img');
-      img.src = image.thumb; img.alt = `Mound ${spotNumber(mound, observation.visit_id)} on ${formatDate(observation.visit_id)}`;
+      img.src = image.thumb; img.alt = `${spotName(mound, observation.visit_id)} on ${seenDate(observation)}`;
       img.addEventListener('click', () => openPhoto(image, observation.visit_id));
       const camera = image.camera && image.camera !== 'unknown' ? ` · ${image.camera}` : '';
-      card.append(img, node('figcaption', '', `${formatDate(observation.visit_id, true)}${camera}`));
+      card.append(img, node('figcaption', '', `${seenDate(observation, true)}${camera}`));
     } else {
       card.append(node('div', 'photo-placeholder', observation.coverage === 'not_observable'
-        ? COPY.notCheckedOn(formatDate(observation.visit_id)) : COPY.noPhotoOn(formatDate(observation.visit_id))));
+        ? COPY.notCheckedOn(seenDate(observation)) : COPY.noPhotoOn(seenDate(observation))));
     }
     strip.append(card);
   });
@@ -1365,7 +1433,7 @@ function renderSpot(number, visit = null) {
   const rows = node('div', 'history');
   [...mound.observations].sort((a, b) => b.visit_id.localeCompare(a.visit_id)).forEach(observation => {
     const row = node('div', 'history-row');
-    row.append(node('time', '', formatDate(observation.visit_id)), node('span', '', observation.text));
+    row.append(node('time', '', seenDate(observation)), node('span', '', observation.text));
     rows.append(row);
   });
   history.append(rows);
@@ -1383,13 +1451,13 @@ function renderSpot(number, visit = null) {
 function rowTrendLine(item) {
   const latestIndex = state.trends.visits.length - 1;
   const latest = item.by_visit[latestIndex];
-  const latestDate = formatDate(state.trends.visits[latestIndex]);
+  const latestDate = visitDate(state.trends.visits[latestIndex]);
   if (!latest) return `Not driven on ${latestDate}`;
   let previousIndex = latestIndex - 1;
   while (previousIndex >= 0 && !item.by_visit[previousIndex]) previousIndex -= 1;
   if (previousIndex < 0) return `${latest.spots} ${latest.spots === 1 ? unit(state.trends.visits[latestIndex]) : `${unit(state.trends.visits[latestIndex])}s`} on ${latestDate}`;
   const previous = item.by_visit[previousIndex];
-  const previousDate = formatDate(state.trends.visits[previousIndex]);
+  const previousDate = visitDate(state.trends.visits[previousIndex]);
   const difference = latest.spots - previous.spots;
   if (!difference) return `${latest.spots} ${latest.spots === 1 ? unit(state.trends.visits[latestIndex]) : `${unit(state.trends.visits[latestIndex])}s`} on ${latestDate}. Same as ${previousDate}`;
   return `${latest.spots} ${latest.spots === 1 ? unit(state.trends.visits[latestIndex]) : `${unit(state.trends.visits[latestIndex])}s`} on ${latestDate}, ${Math.abs(difference)} ${difference > 0 ? 'more' : 'fewer'} than ${previousDate}`;
@@ -1403,7 +1471,7 @@ function rowBars(values) {
     item.append(node('span', 'row-bar-count', value ? String(value.spots) : '–'));
     const bar = node('i');
     if (value) bar.style.height = `${Math.max(4, value.spots / maximum * 54)}px`;
-    item.append(bar, node('span', 'row-bar-date', formatDate(state.trends.visits[index])));
+    item.append(bar, node('span', 'row-bar-date', visitDate(state.trends.visits[index])));
     chart.append(item);
   });
   return chart;
@@ -1486,10 +1554,10 @@ const visitRow = (visitId, rowId) => state.visits.get(visitId)?.rows.find(item =
 
 function rowCountLine(rowId, visitId) {
   const value = visitRow(visitId, rowId);
-  if (!value?.checked) return `Not driven on ${formatDate(visitId)}`;
+  if (!value?.checked) return `Not driven on ${visitDate(visitId)}`;
   // No rate on short rows: one mound in an 11 m row reads as a hot spot (G20 review #15).
   const rate = (frameFor(rowId)?.length || 0) >= SHORT_ROW_M ? ` · ${Number(value.per_100m).toFixed(1)} per 100 m` : '';
-  return `${plural(value.spots, countWord(visitId) === 'marks' ? 'mark' : 'mound')}${rate} on ${formatDate(visitId)}`;
+  return `${plural(value.spots, countWord(visitId) === 'marks' ? 'mark' : 'mound')}${rate} on ${visitDate(visitId)}`;
 }
 
 // Change against the newest earlier visit that checked the row. Arrow and words, never colour alone.
@@ -1500,7 +1568,7 @@ function rowChangeChip(rowId, visitId) {
     .find(visit => visitRow(visit.id, rowId)?.checked);
   if (!earlier) return null;
   const difference = current.spots - visitRow(earlier.id, rowId).spots;
-  const date = formatDate(earlier.id);
+  const date = visitDate(earlier.id);
   if (!difference) return makeChip(`= same as ${date}`, 'trend-same');
   return makeChip(`${difference > 0 ? '▲' : '▼'} ${Math.abs(difference)} ${difference > 0 ? 'more' : 'fewer'} than ${date}`,
     difference > 0 ? 'trend-up' : 'trend-down');
@@ -1550,7 +1618,7 @@ function rowStrip(rowId, visitIds, scale) {
   strip.append(ends);
   visitIds.forEach((visitId, index) => {
     const lane = node('div', `lane${index === 0 ? ' current' : ''}`);
-    lane.append(node('span', 'lane-date', formatDate(visitId)));
+    lane.append(node('span', 'lane-date', visitDate(visitId)));
     const area = node('div', 'lane-area');
     const track = node('div', 'lane-track');
     track.style.width = width;
@@ -1575,7 +1643,7 @@ function rowStrip(rowId, visitIds, scale) {
       tick.type = 'button';
       tick.style.left = pct(spot.along / frame.length);
       if (treatedFor(spot.mound, visitId) || spot.mound.treatments.length) tick.classList.add('treated');
-      tick.setAttribute('aria-label', `Mound ${spotNumber(spot.mound, visitId)}, ${positionText(frame, spot.along)}, ${formatDate(visitId)}`);
+      tick.setAttribute('aria-label', `${spotName(spot.mound, visitId)}, ${positionText(frame, spot.along)}, ${visitDate(visitId)}`);
       tick.addEventListener('click', () => {
         const tolerance = Math.max(3, 18 / Math.max(1, track.clientWidth) * frame.length);
         openSpotSheet(plainEntries(spots.filter(item => Math.abs(item.along - spot.along) <= tolerance)));
@@ -1616,10 +1684,10 @@ function quietRows(rowIds, visitId) {
     details.append(node('summary', '', summary), node('p', 'muted', ids.map(id => rowName(id)).join(', ')));
     wrap.append(details);
   };
-  list(none, `${plural(none.length, 'row')} driven on ${formatDate(visitId)} with no ${countWord(visitId)}`);
-  list(unchecked, `${plural(unchecked.length, 'row')} not driven on ${formatDate(visitId)}`);
+  list(none, `${plural(none.length, 'row')} driven on ${visitDate(visitId)} with no ${countWord(visitId)}`);
+  list(unchecked, `${plural(unchecked.length, 'row')} not driven on ${visitDate(visitId)}`);
   const offRows = visitEntries(visitId, false).filter(entry => !frameFor(entry.mound.row_id)).length;
-  if (offRows) wrap.append(node('p', 'muted', `${plural(offRows, unit(visitId))} not on a mapped row on ${formatDate(visitId)}. See the map.`));
+  if (offRows) wrap.append(node('p', 'muted', `${plural(offRows, unit(visitId))} not on a mapped row on ${visitDate(visitId)}. See the map.`));
   return wrap;
 }
 
@@ -1638,7 +1706,7 @@ function rowStripsSection(rowIds, visitIds, heading, {changeChips = false} = {})
     + `A dot is ${visitIds.some(id => state.visits.get(id)?.counts?.checked_in_photos !== undefined) ? 'a mound' : 'a mound marked'}; tap it for the photo. ${striped}`));
   const scale = Math.max(1, ...withSpots.map(id => frameFor(id).length));
   if (withSpots.length) section.append(itemPager(withSpots, id => rowStripCard(id, visitIds, scale, changeChips), heading));
-  else section.append(node('p', '', `No mounds marked in these rows on ${formatDate(visitIds[0])}.`));
+  else section.append(node('p', '', `No mounds marked in these rows on ${visitDate(visitIds[0])}.`));
   section.append(quietRows(rowIds, visitIds[0]));
   return section;
 }
@@ -1673,7 +1741,7 @@ function busiestAreas(visitId, rowIds = null) {
       const checked = memberRows.some(id => id && state.visits.get(earlierId).map.checked_rows.includes(id));
       const near = earlier.filter(item => group.some(index =>
         Math.hypot(points[index].x - item.point.x, points[index].y - item.point.y) <= ZONE_LINK_M)).length;
-      before = checked ? `${plural(near, unit(earlierId))} in this area on ${formatDate(earlierId)}` : `Not driven here on ${formatDate(earlierId)}`;
+      before = checked ? `${plural(near, unit(earlierId))} in this area on ${visitDate(earlierId)}` : `Not driven here on ${visitDate(earlierId)}`;
     }
     return {members, rows: areaRowsText(memberRows), range, before};
   });
@@ -1686,10 +1754,10 @@ function areasSection(visitId, rowIds = null) {
   section.append(head);
   const areas = busiestAreas(visitId, rowIds).slice(0, 3);
   if (!areas.length) {
-    section.append(node('p', 'muted', `No area with ${ZONE_MIN_SPOTS} or more mounds close together on ${formatDate(visitId)}.`));
+    section.append(node('p', 'muted', `No area with ${ZONE_MIN_SPOTS} or more mounds close together on ${visitDate(visitId)}.`));
     return section;
   }
-  section.append(node('p', 'muted', `${countWord(visitId) === 'marks' ? 'Marks' : 'Mounds marked'} within about ${ZONE_LINK_M} m of each other on ${formatDate(visitId)}, across rows too.`));
+  section.append(node('p', 'muted', `${countWord(visitId) === 'marks' ? 'Marks' : 'Mounds marked'} within about ${ZONE_LINK_M} m of each other on ${visitDate(visitId)}, across rows too.`));
   const list = node('div', 'area-list');
   areas.forEach((area, index) => {
     const card = node('button', 'area-card');
@@ -1757,9 +1825,9 @@ function treatmentSection() {
     const link = node('a');
     link.href = spotLink(item.mound, item.marked.visit_id);
     const outcome = !item.later ? 'not driven past since'
-      : item.near ? `${formatDate(item.later)}: ${plural(item.near, unit(item.later))} within about ${NEAR_M} m`
-        : `${formatDate(item.later)}: nothing marked within about ${NEAR_M} m`;
-    link.append(node('span', '', `Mound ${spotNumber(item.mound, item.marked.visit_id)} · ${rowLabel(item.mound.row_id)} · treated ${formatDate(item.date)} · ${outcome}`), node('span', '', '›'));
+      : item.near ? `${visitDate(item.later)}: ${plural(item.near, unit(item.later))} within about ${NEAR_M} m`
+        : `${visitDate(item.later)}: nothing marked within about ${NEAR_M} m`;
+    link.append(node('span', '', `${spotName(item.mound, item.marked.visit_id)} · ${rowLabel(item.mound.row_id)} · treated ${formatDate(item.date)} · ${outcome}`), node('span', '', '›'));
     list.append(link);
   });
   section.append(list);
@@ -1782,7 +1850,7 @@ function renderRowDetail(rowId) {
   const shown = lanes.find(visitId => spotsIn(visitId, rowId).length);
   if (shown) {
     const entries = plainEntries(spotsIn(shown, rowId));
-    page.append(spotsRail(entries, `${capitalWord(countWord(shown))} on ${formatDate(shown)}, from the ${frame.endName}`));
+    page.append(spotsRail(entries, `${capitalWord(countWord(shown))} on ${visitDate(shown)}, from the ${frame.endName}`));
     page.append(mapCard(entries, state.visits.get(shown), {label: rowLabel(rowId)}));
   }
 }
@@ -2464,7 +2532,7 @@ function renderTodo(page, head, list, all, print) {
   const counted = off.length
     ? `${plural(total, unit(visitId))}, ${onRows} in ${plural(groups.length, 'row')}`
     : `${plural(total, unit(visitId))} in ${plural(groups.length, 'row')}`;
-  head.append(node('p', 'lead', `${formatDate(visitId)} visit · ${counted}, in walk order.`));
+  head.append(node('p', 'lead', `${visitDate(visitId)} visit · ${counted}, in walk order.`));
   const buttons = node('div', 'button-row');
   const printButton = node('button', 'button', COPY.print);
   printButton.addEventListener('click', () => window.print());
@@ -2572,7 +2640,7 @@ function trapsOutSection(all, active) {
   const items = node('ol', 'crew-list');
   const sequence = out.map(({spot}) => ({mound: spot.entry.mound, observation: spot.entry.observation}));
   out.forEach(({visitId, spot}) => {
-    const place = `${formatDate(visitId)} visit · ${spot.rowId === NO_ROW_ID ? NO_ROW : rowLabel(spot.rowId)}`;
+    const place = `${visitDate(visitId)} visit · ${spot.rowId === NO_ROW_ID ? NO_ROW : rowLabel(spot.rowId)}`;
     items.append(crewItem(spot.entry, visitId, place, rerenderKeepingScroll, sequence));
   });
   section.append(items);
@@ -2596,7 +2664,7 @@ function planOpenList(page, head, list, all) {
   const card = node('section', 'card crew-open');
   const started = formatDate(localDay(list.at));
   card.append(node('p', 'eyebrow', 'Open list'), node('h2', '', list.name),
-    node('p', 'muted', `From the ${formatDate(visitId, true)} visit${started ? ` · started ${started}` : ''}`),
+    node('p', 'muted', `From the ${visitDate(visitId, true)} visit${started ? ` · started ${started}` : ''}`),
     node('p', '', progressText(summary)));
   const buttons = node('div', 'button-row');
   const todo = node('a', 'button-link crew-button', 'Open To do');
@@ -2623,7 +2691,7 @@ function planOpenList(page, head, list, all) {
   }
   const newest = latestVisit();
   if (newest && newest.id !== visitId) {
-    page.append(node('p', 'muted', `New visit ${formatDate(newest.id)}: make the next list from it after you finish this one.`));
+    page.append(node('p', 'muted', `New visit ${visitDate(newest.id)}: make the next list from it after you finish this one.`));
   }
   // Delete is a rare correction, kept away from Finish (crew-tab review fix 12); renderPlan puts it below Past lists.
   if (!list.mine) return null;
@@ -2661,7 +2729,7 @@ function renderPastList(list, all) {
   const page = pageShell('crew');
   page.classList.add('crew-page');
   const finished = list.finished?.at ? ` Finished ${formatDate(localDay(list.finished.at), true)}.` : '';
-  const head = pageHead('Past crew list', list.name, `From the ${formatDate(list.visitId, true)} visit.${finished}`);
+  const head = pageHead('Past crew list', list.name, `From the ${visitDate(list.visitId, true)} visit.${finished}`);
   const back = node('a', 'button-link', 'Back to Plan');
   back.href = '#/crew?view=plan';
   head.append(back);
@@ -2798,11 +2866,11 @@ function planBuilder(page, head, visitId) {
   const suggestionText = [plural(suggested.size, 'row'), hotAreas.length ? plural(hotAreas.length, 'hot area') : ''].filter(Boolean).join(' and ');
   const suggestedCount = listSpotNumbers({rows: [...suggested], polygons: hotAreas.map(area => area.polygon)}, spots).size;
   head.append(node('p', 'lead', suggestion.hot.size
-    ? `Suggested from ${formatDate(visitId)}: ${plural(suggestedCount, word)} in ${suggestionText}.`
-    : `No hot areas on ${formatDate(visitId)}. Suggested: the busiest row, ${plural(suggestedCount, word)}.`));
+    ? `Suggested from ${visitDate(visitId)}: ${plural(suggestedCount, word)} in ${suggestionText}.`
+    : `No hot areas on ${visitDate(visitId)}. Suggested: the busiest row, ${plural(suggestedCount, word)}.`));
   const areaPanel = node('div', 'crew-draw-area');
   const mapSection = mapCard(visitEntries(visitId, false), state.visits.get(visitId),
-    {heatOn: true, label: formatDate(visitId), noTreatedFilter: true});
+    {heatOn: true, label: visitDate(visitId), noTreatedFilter: true});
   // The list is drawn on the map (Ryan 2026-11-27: the recommendation and whatever is added must show on the map).
   const planKey = node('div', 'plan-key');
   const keyItem = (className, text) => {
@@ -3051,7 +3119,96 @@ function aboutCard(lines = state.farm.text.about) {
 function renderAbout() {
   cleanMaps();
   const page = pageShell('about');
-  page.append(pageHead('Your report', COPY.aboutHeading), aboutCard());
+  const head = pageHead('Your report', COPY.aboutHeading);
+  if (fullVisits().length) {
+    const again = node('button', 'button tour-again', COPY.tour.menu);
+    again.type = 'button';
+    again.addEventListener('click', () => tour.start());
+    head.append(again);
+  }
+  page.append(head, aboutCard());
+}
+
+// Grower tour (R3 G31, Ryan 2026-12-06): the stops in the report's order. Each names the part it rings; tour.js skips
+// a stop whose part is not on this farm's page. Only clicks the grower could make (Heat, a mound, a tab): no writes.
+function tourSteps() {
+  const words = COPY.tour;
+  const latest = latestVisit()?.id;
+  const formats = (state.visits.get(latest)?.downloads || []).map(item => item.format).filter(format => words.downloadParts[format]);
+  const marks = countWord(latest) === 'marks';
+  const reports = state.farm.visits.filter(visit => visit.kind === 'full' || visit.pdf).length;
+  const farmMap = () => document.querySelector('.map-column .map-section');
+  // Ryan 2026-12-06: the map first, then its key, for pins and for heat. The key stops open the key (without
+  // remembering it) and put it back as it was; Heat stays on between the two heat stops (leave gets the next stop).
+  const mapParts = () => ['.map-topline', '.map-host'].map(part => farmMap()?.querySelector(part)).filter(Boolean);
+  const legendPart = () => {
+    const wrap = farmMap()?.querySelector('.legend-wrap');
+    return wrap && !wrap.querySelector('.map-legend')?.hidden ? wrap : null;
+  };
+  const pinsOrHeat = heat => {
+    const control = farmMap()?.mapControl;
+    if (control && control.heatOn !== heat) [...(farmMap()?.querySelectorAll('.map-toggle button') || [])][heat ? 1 : 0]?.click();
+  };
+  const wasOpen = legendOpen;
+  const openKey = () => setLegendOpen(true, false);
+  const putKeyBack = next => { if (!next?.key) setLegendOpen(wasOpen, false); };
+  const backToPins = next => { if (!next?.heat) pinsOrHeat(false); };
+  return [
+    {id: 'headline', route: '#/', title: words.headlineTitle, text: words.headline(marks, reports > 1),
+      target: () => document.querySelector('.page-head')},
+    {id: 'map', route: '#/', title: words.mapTitle, text: words.map(marks), target: mapParts},
+    {id: 'legend', route: '#/', key: true, title: words.legendTitle, text: () => words.legend(farmHasAges(), onPhone()), target: legendPart,
+      enter: openKey, leave: putKeyBack},
+    {id: 'heat', route: '#/', heat: true, title: words.heatTitle, text: words.heat(marks), target: mapParts,
+      enter: () => pinsOrHeat(true), leave: backToPins},
+    {id: 'heatlegend', route: '#/', heat: true, key: true, title: words.heatLegendTitle, text: words.heatLegend, target: legendPart,
+      enter: () => { pinsOrHeat(true); openKey(); }, leave: next => { putKeyBack(next); backToPins(next); }},
+    {id: 'mound', route: '#/', title: words.moundTitle(marks), text: () => words.mound(marks, onPhone()), enter: openTourMound,
+      target: () => (sheet.open ? [sheet.querySelector('.sheet-photo'), sheet.querySelector('.mound-nav-bottom')].filter(Boolean) : null),
+      // Waits for the popup's close handler, which puts the page back where it was, before the next stop scrolls.
+      leave: () => new Promise(resolve => {
+        if (!sheet.open) { resolve(); return; }
+        sheet.addEventListener('close', () => requestAnimationFrame(() => resolve()), {once: true});
+        sheet.close();
+      })},
+    {id: 'list', route: '#/', title: words.listTitle, text: words.list(marks), target: () => document.querySelector('.overview .busy-areas')},
+    // The whole button row under the map ('Compare with…' wraps in with the downloads on a phone, so the card names it).
+    {id: 'downloads', route: '#/', title: words.downloadsTitle, text: words.downloads(formats.map(format => words.downloadParts[format])),
+      when: () => formats.length > 0, target: () => document.querySelector('.map-column > .button-row')},
+    {id: 'compare', route: '#/compare', title: words.compareTitle,
+      text: () => (onlyOneVisit() ? words.compareOne : extendedCompare() ? words.compareMany(onPhone()) : words.compareMaps(onPhone())),
+      target: () => document.querySelector('.compare-picker')},
+    // Crew works signed in only. An open list: its first mound and what the crew records there; no list: how to make one.
+    {id: 'crew', route: '#/crew', title: words.crewTitle, when: () => Boolean(viewNotes()),
+      text: () => (document.querySelector('.crew-page .crew-list > li') ? words.crewTodo(marks) : words.crewPlan(marks)),
+      target: () => document.querySelector('.crew-page .crew-list > li')
+        || [document.querySelector('.crew-page .add-suggested'), document.querySelector('.crew-page .draw-controls')].filter(Boolean)},
+    {id: 'visits', route: '#/visits', title: words.visitsTitle, text: () => words.visits(onPhone()), target: () => document.querySelector('.visit-list')},
+  ];
+}
+
+// The tour's mound: the first in the list with a checked photo (or the first mound), opened as a tap would.
+async function openTourMound() {
+  const cards = [...document.querySelectorAll('.overview .spot-card')];
+  const card = cards.find(item => item.querySelector('img')) || cards[0];
+  if (!card) return;
+  card.click();
+  const image = sheet.querySelector('.sheet-photo img');
+  if (image && !image.complete) {
+    await new Promise(resolve => {
+      image.addEventListener('load', resolve, {once: true});
+      image.addEventListener('error', resolve, {once: true});
+      setTimeout(resolve, 3000);
+    });
+  }
+}
+
+// Offered once per phone or computer, on the Farm page only (a link to a mound or a crew list opens straight to it);
+// never in print or in screenshots (window.ILR_TOUR_OFF, set by portal/shots_cdp.mjs).
+function offerTour() {
+  const path = (location.hash || '#/').slice(1).split('?')[0];
+  if (window.ILR_TOUR_OFF || !fullVisits().length || (path !== '/' && path !== '')) return;
+  tour.offer();
 }
 
 // The page before this one, for Activity's Back button.
@@ -3129,6 +3286,7 @@ async function load() {
   }
   document.documentElement.dataset.portalLoadState = 'ready';
   route();
+  offerTour();
   flushCrew();
   sweepPhotoStore();
 }
@@ -3143,6 +3301,11 @@ document.querySelector('#menu-button').addEventListener('click', event => {
   event.currentTarget.setAttribute('aria-expanded', String(!menu.hidden));
 });
 document.querySelector('#print-page').addEventListener('click', () => window.print());
+document.querySelector('#tour-start').addEventListener('click', () => {
+  document.querySelector('#page-menu').hidden = true;
+  document.querySelector('#menu-button').setAttribute('aria-expanded', 'false');
+  if (state.farm && fullVisits().length) tour.start();
+});
 document.querySelector('.sheet-close').addEventListener('click', () => sheet.close());
 window.addEventListener('hashchange', () => {
   if (sheet.open) sheet.close();
@@ -3352,8 +3515,8 @@ function renderActivity() {
     const crewList = item.kind === 'crew_list' ? allLists.get(item.write_id)
       : (item.kind === 'row_minutes' ? allLists.get(item.target) : null);
     const link = item.spot_no
-      ? node('a', '', `${itemName(item.visit_id, item.spot_no)} · ${formatDate(item.visit_id, true)}`)
-      : node('a', '', `Crew list: ${listName(crewList, item.visit_id)} · ${formatDate(item.visit_id, true)}`);
+      ? node('a', '', `${itemName(item.visit_id, item.spot_no)} · ${visitDate(item.visit_id, true)}`)
+      : node('a', '', `Crew list: ${listName(crewList, item.visit_id)} · ${visitDate(item.visit_id, true)}`);
     link.href = item.spot_no ? `#/spot/${encodeURIComponent(item.visit_id)}/${item.spot_no}` : crewHref(item.visit_id, crewList);
     card.append(link);
     if (item.kind !== 'reply') card.append(node('p', 'muted', `${item.mine ? 'You' : 'Farm team'}${item.pending ? ' · waiting to send' : ''}`));
@@ -3413,7 +3576,7 @@ async function renderReview() {
     const card = node('article', 'card review-card');
     const mound = activeMounds().find(candidate => observationFor(candidate, item.visit_id)
       && spotNumber(candidate, item.visit_id) === item.spot_no);
-    const link = node('a', '', `Mound ${item.spot_no} · ${formatDate(item.visit_id, true)}${mound ? ` · ${rowLabel(mound.row_id)}` : ''}`);
+    const link = node('a', '', `${countWord(item.visit_id) === 'marks' ? 'Mark' : 'Mound'} ${item.spot_no} · ${visitDate(item.visit_id, true)}${mound ? ` · ${rowLabel(mound.row_id)}` : ''}`);
     link.href = `#/spot/${encodeURIComponent(item.visit_id)}/${item.spot_no}`;
     card.append(link, node('p', 'muted', `Nothing found ${formatDate(item.date, true)}${item.text ? `: ${item.text}` : '.'}`));
     if (mound) card.append(photoWithBoxes({mound, observation: observationFor(mound, item.visit_id)}));

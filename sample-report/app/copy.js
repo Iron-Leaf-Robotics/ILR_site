@@ -26,6 +26,7 @@ export const COPY = Object.freeze({
   heatCompare: 'Same scale for the visits shown.',
   pdfOnly: 'This visit has a PDF report only.',
   pickAnother: 'Pick one more visit.',
+  oneVisitBoth: 'One visit so far, shown on both sides.',
   rowCount: 'Count is what we marked in that row.',
   marked: date => `Marked on ${date}.`,
   notVisible: date => `Not visible on ${date}. The cart's camera covered this spot.`,
@@ -73,6 +74,8 @@ export const COPY = Object.freeze({
   noPhotosOnDates: n => `${n} ${n === 1 ? 'mound' : 'mounds'} with no photo on these dates`,
   markedLabel: 'Marked',
   pinLegend: 'A pin is a mound we marked from the cart. Its photo shows when ILR has checked it.',
+  // Farms whose report counts marks (Ryan 2026-12-06: 'Fix the marks').
+  pinLegendMarks: 'A pin is a mark made from the cart. Its photo shows when ILR has checked it.',
   // Calibrated visits (Ryan 2026-11-25): pins at the mounds ILR checked in the cart's photos.
   pinLegendCalibrated: "A pin is a mound ILR checked in the cart's photos, or a mark from the cart. Tap one for its photo.",
   assessedLegend: 'About where the camera looked',
@@ -81,8 +84,66 @@ export const COPY = Object.freeze({
   perVisitCounts: 'Counts are shown separately for each visit.',
   spotsMarkedColumn: date => `${date} · Mounds marked`,
   dotsLegend: 'Small dots are mounds too close together to number. Zoom in, or tap one and use the arrows.',
+  dotsLegendMarks: 'Small dots are marks too close together to number. Zoom in, or tap one and use the arrows.',
   pins: 'Pins',
   heat: 'Heat',
   legend: 'Legend',
   checkedBy: 'Checked by ILR',
+  // Grower tour (R3 G31, Ryan 2026-12-06). One line per stop, in the report's own words.
+  tour: Object.freeze({
+    menu: 'Take the tour',
+    welcomeTitle: 'Welcome to your report',
+    welcomeText: 'A short tour shows what each part does. It takes about a minute.',
+    start: 'Start tour',
+    skip: 'Skip',
+    laterPhone: 'You can take it any time from the ⋮ menu.',
+    laterDesktop: 'You can take it any time from About.',
+    next: 'Next',
+    back: 'Back',
+    done: 'Done',
+    close: 'Skip tour',
+    of: (n, total) => `${n} of ${total}`,
+    // marks: the farm's report counts marks from the cart (a mound can be marked more than once), so every stop says
+    // 'marks' where the page does (independent review 2026-12-06).
+    headlineTitle: 'This visit at a glance',
+    headline: (marks, older) => `${marks
+      ? 'How many marks were made from the cart this visit, and how many have a photo checked by ILR.'
+      : 'How many mounds were marked this visit, and how many have a photo checked by ILR.'}${older ? ' Older reports are in the drop-down.' : ''}`,
+    mapTitle: 'Your farm map',
+    map: marks => (marks
+      ? 'Each pin is a mark made from the cart, on an aerial photo of your farm. Pins and Heat switch the view.'
+      : 'Each pin is a marked mound on an aerial photo of your farm. Pins and Heat switch the view.'),
+    // The key under the map, shown or hidden with its arrow (Ryan 2026-12-06: map first, then its key, for pins and heat).
+    legendTitle: 'Legend',
+    legend: (ages, phone) => `${ages
+      ? 'Pin colours show how old each mound looked to ILR.'
+      : 'What the pins and lines on the map mean.'} ${phone ? 'Tap' : 'Click'} Legend to show or hide this key.`,
+    heatTitle: 'Heat',
+    heat: marks => `Heat shows where the most ${marks ? 'marks were made' : 'mounds were marked'} along the rows.`,
+    heatLegendTitle: 'Heat scale',
+    heatLegend: 'The colours run from none to about 31 or more per 100 m of row.',
+    moundTitle: marks => (marks ? 'One mark up close' : 'One mound up close'),
+    // 'Tap' on a phone, 'Click' on a computer (independent review 2026-12-06).
+    mound: (marks, phone) => `${phone ? 'Tap' : 'Click'} ${marks
+      ? 'a pin, or a mark in the list, to see its photo. The arrows step to the next one.'
+      : 'a pin, or a mound in the list, to see its photo. The arrows step to the next mound.'}`,
+    listTitle: 'Busiest areas',
+    list: marks => (marks
+      ? 'Places with many marks close together, busiest first. Below them, every mark is listed five at a time.'
+      : 'Places with many mounds close together, busiest first. Below them, every marked mound is listed five at a time.'),
+    downloadsTitle: 'Print or download',
+    downloads: parts => `Print this report, or download it: ${parts.join(', ')}. Compare with… starts a comparison from this visit.`,
+    downloadParts: Object.freeze({CSV: 'CSV for a spreadsheet', KML: 'KML for Google Earth', GPX: 'GPX for a GPS', PDF: 'PDF of the report'}),
+    compareTitle: 'Compare',
+    compareOne: 'After your next visit, put the two side by side here to see what changed.',
+    compareMany: phone => `${phone ? 'Tap the dates to choose visits' : 'Tick the visits to compare'}, then see each mound's photos, a table or the maps.`,
+    compareMaps: phone => `${phone ? 'Tap the dates to choose visits' : 'Tick the visits to compare'}, then see their maps together.`,
+    crewTitle: 'Crew',
+    crewPlan: marks => `Make a list for your crew: add the suggested ${marks ? 'marks' : 'mounds'} or draw around an area, then start the list.`,
+    crewTodo: marks => `Your crew's list, in walk order. At each ${marks ? 'mark' : 'mound'} they record what they did: trap set, baited or nothing there. A set trap is checked later: caught, empty or removed.`,
+    visitsTitle: 'Visits',
+    visits: phone => `Every report for your farm, newest first. ${phone ? 'Tap' : 'Click'} one to open it.`,
+    endPhone: "That's the tour. Take it again any time from the ⋮ menu.",
+    endDesktop: "That's the tour. Take it again any time from About.",
+  }),
 });

@@ -1,0 +1,10 @@
+{
+  "name": "ILR Ground Scouting Report",
+  "short_name": "ILR report",
+  "start_url": "../",
+  "scope": "../",
+  "display": "browser",
+  "background_color": "#07100C",
+  "theme_color": "#07100C",
+  "icons": [{"src": "../assets/ilr-mark.png", "sizes": "180x180", "type": "image/png"}]
+}
