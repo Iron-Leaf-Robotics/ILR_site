@@ -213,6 +213,7 @@
   .sees-foot { margin-top: 2.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .sees-foot p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 46rem; }
   .sees-foot b { color: var(--text); font-weight: 600; }
+  .sees-copy .sees-cap { margin-top: 1rem; font-size: .85rem; color: var(--dim); }
   @media (max-width: 54rem) { .sees-panel { grid-template-columns: 1fr; gap: 1.5rem; } }
 
   /* ===== Report ===== */
@@ -760,20 +761,19 @@
       </div>
 
       <div class="sees-panel reveal" role="tabpanel" id="panel-gophers" aria-labelledby="tab-gophers">
-        <div class="sees-media" data-clip-cat="gophers">
-          <img src="/assets/media/mounds-cluster/mounds-cluster-poster.webp" width="1600" height="900" loading="lazy" alt="A cart ground camera frame with prototype model boxes on gopher mounds" style="width:100%;height:100%;object-fit:cover">
-          <div class="shade"></div>
-          <div class="chips" data-clip-chips><span class="chip prov model-reviewed">Model output, checked by a person</span></div>
+        <div class="sees-media">
+          <video data-inview muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/sees-drive/sees-drive-poster.webp" aria-label="Cart camera driving steadily down an orchard row; the gopher mounds carry boxes a person drew, coloured by age: about a week (amber) or old (blue)"><source src="/assets/media/sees-drive/sees-drive-720.webm" type="video/webm"><source src="/assets/media/sees-drive/sees-drive-720.mp4" type="video/mp4"></video>
         </div>
         <div class="sees-copy">
-          <span class="chip mint"><span class="dot"></span>Prototype in training</span>
+          <span class="chip mint"><span class="dot"></span>Reviewed by a person</span>
           <h3>Gopher mounds</h3>
-          <p>Grower reports stay human-confirmed. Gopher detection is still a prototype; field accuracy has not been validated.</p>
+          <p>One steady pass down an orchard row. Each box is a mound a person marked, coloured by age the way the sample report shows it. Gopher detection itself is still a prototype; field accuracy has not been validated.</p>
           <ul>
-            <li><span>Status</span><span>Prototype detection</span></li>
-            <li><span>Model</span><span>In training on our field data</span></li>
-            <li><span>In reports</span><span>Reviewer-confirmed frames</span></li>
+            <li><span>Boxes</span><span>Reviewed by a person</span></li>
+            <li><span>Ages</span><span>Fresh, about a week, old</span></li>
+            <li><span>Model</span><span>Prototype, in training on our field data</span></li>
           </ul>
+          <p class="sees-cap">Boxes set on one frame every half second, moved smoothly between those frames. One pass, Nov 2026.</p>
         </div>
       </div>
 
