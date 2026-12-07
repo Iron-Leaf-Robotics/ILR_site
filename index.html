@@ -485,7 +485,7 @@
         <ul class="proof">
           <li><span><b>Designed and built</b> in Kelowna, BC</span></li>
           <li><span><b>Field runs</b> in Okanagan orchards and vineyards</span></li>
-          <li><span><b>Every candidate finding</b> checked by a reviewer</span></li>
+          <li><span><b>Every candidate finding</b> checked by a person</span></li>
         </ul>
         <!-- Filled from the hero clip's own metadata; hidden until a real clip is playing -->
         <div class="hud mono" data-hud="field-hero" aria-hidden="true" hidden>
@@ -655,7 +655,7 @@
       <ul class="outcomes">
         <li class="reveal" style="--i:0">
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
-          <h3>Mark gopher activity</h3><p>Mounds are marked by the operator during the pass; a person reviews candidate findings before they go in a report.</p>
+          <h3>Mark gopher activity</h3><p>We mark mounds during the pass; a person reviews candidate findings before they go in a report.</p>
         </li>
         <li class="reveal" style="--i:1">
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
@@ -677,7 +677,7 @@
             <div class="pass-stage" id="pass-stage" role="region" aria-labelledby="pass-step-1">
               <div class="layer" data-step="0" aria-hidden="false">
                 <div class="media" data-clip="field-tracking" style="position:absolute;inset:0">
-                  <img src="/assets/media/field-tracking/field-tracking-poster.webp" width="1280" height="720" loading="lazy" alt="An operator pushes the cart through an autumn orchard row">
+                  <img src="/assets/media/field-tracking/field-tracking-poster.webp" width="1280" height="720" loading="lazy" alt="Pushing the cart through an autumn orchard row">
                 </div>
                 <div class="shade"></div>
               </div>
@@ -715,9 +715,9 @@
             <p class="pass-schematic-note">Workflow illustration</p>
           </div>
           <ol class="pass-steps" data-pass-steps aria-label="Pass stages">
-            <li class="on"><button class="pass-step" type="button" id="pass-step-1" data-pass-select="0" aria-controls="pass-stage" aria-pressed="true" disabled><span class="k">01</span><span class="pass-step-title">Walk or drive the row</span><span class="pass-step-copy">The operator pushes the cart through the block at walking pace, or the same kit rides on a tractor during its usual passes. The tractor mount is in development.</span></button></li>
-            <li><button class="pass-step" type="button" id="pass-step-2" data-pass-select="1" aria-controls="pass-stage" aria-pressed="false" disabled><span class="k">02</span><span class="pass-step-title">Capture</span><span class="pass-step-copy">The installed cameras, lidar and GPS record during the pass; capture quality is still being tuned. The operator marks anything worth a closer look.</span></button></li>
-            <li><button class="pass-step" type="button" id="pass-step-3" data-pass-select="2" aria-controls="pass-stage" aria-pressed="false" disabled><span class="k">03</span><span class="pass-step-title">Review</span><span class="pass-step-copy">An early model ranks camera frames for a person to review; the person confirms or rejects each mark before it counts.</span></button></li>
+            <li class="on"><button class="pass-step" type="button" id="pass-step-1" data-pass-select="0" aria-controls="pass-stage" aria-pressed="true" disabled><span class="k">01</span><span class="pass-step-title">Walk or drive the row</span><span class="pass-step-copy">We push the cart through the block at walking pace, or the same kit rides on a tractor during its usual passes. The tractor mount is in development.</span></button></li>
+            <li><button class="pass-step" type="button" id="pass-step-2" data-pass-select="1" aria-controls="pass-stage" aria-pressed="false" disabled><span class="k">02</span><span class="pass-step-title">Record</span><span class="pass-step-copy">The cameras, lidar and GPS record the row. We mark anything worth a closer look.</span></button></li>
+            <li><button class="pass-step" type="button" id="pass-step-3" data-pass-select="2" aria-controls="pass-stage" aria-pressed="false" disabled><span class="k">03</span><span class="pass-step-title">Review</span><span class="pass-step-copy">A person looks at each marked mound's photos and confirms or rejects it; an early model helps sort them.</span></button></li>
             <li><button class="pass-step" type="button" id="pass-step-4" data-pass-select="3" aria-controls="pass-stage" aria-pressed="false" disabled><span class="k">04</span><span class="pass-step-title">Report</span><span class="pass-step-copy">Reviewed findings go back to the grower by row and location, as leads to check on the ground.</span></button></li>
           </ol>
         </div>
@@ -728,7 +728,6 @@
       <div class="specs" data-specs-fold>
         <div class="reveal">
           <h3><button type="button" class="specs-toggle" aria-expanded="true" aria-controls="specs-list">Technical details</button></h3>
-          <p>We aim to add capabilities to the same platform over time.</p>
         </div>
         <dl class="reveal" style="--i:1" id="specs-list">
           <div><dt>Platform</dt><dd>Human-pushed cart, about 0.9 × 1.2 m and 30 kg</dd></div>
@@ -736,7 +735,7 @@
           <div><dt>Cameras</dt><dd>Colour ground cameras and monochrome navigation cameras. Near-infrared cameras are planned.</dd></div>
           <div><dt>Lidar, GPS, IMU</dt><dd>Shape and location data so each finding maps back to a row and position</dd></div>
           <div><dt>Power</dt><dd>LiPo battery pack today; a LiFePO4 pack is planned</dd></div>
-          <div><dt>In the block</dt><dd>The operator's phone provides the data link; no Wi-Fi or external power needed in the block</dd></div>
+          <div><dt>In the block</dt><dd>A phone provides the data link; no Wi-Fi or external power needed in the block</dd></div>
         </dl>
       </div>
     </div>
@@ -752,7 +751,7 @@
           <p class="eyebrow"><span class="num">04</span>What the cart sees</p>
           <h2>What the cameras are learning to find.</h2>
         </div>
-        <p class="lead reveal" style="--i:1">Our first models rank gopher-mound frames and test box detection. Grower reports stay human-confirmed. Under-row weeder vision is in development; canopy work is on the roadmap.</p>
+        <p class="lead reveal" style="--i:1">Our first models rank gopher-mound frames and test box detection. Under-row weeder vision is in development; canopy work is on the roadmap.</p>
       </div>
 
       <div class="tabs reveal" role="tablist" aria-label="Finding types">
@@ -773,7 +772,7 @@
             <li><span>Ages</span><span>Fresh, about a week, old</span></li>
             <li><span>Model</span><span>Prototype, in training on our field data</span></li>
           </ul>
-          <p class="sees-cap">Boxes set on one frame every half second, moved smoothly between those frames. One pass, Nov 2026.</p>
+          <p class="sees-cap">Boxes drawn by a person on one frame every half second, and moved smoothly between those frames. One pass, Nov 2026.</p>
         </div>
       </div>
 
@@ -806,7 +805,7 @@
     <div class="wrap">
       <div class="section-head">
         <div><p class="eyebrow"><span class="num">05</span>What you get back</p><h2>From a field visit to a report you can use.</h2></div>
-        <p class="lead">Explore a ground scouting report from two visits: row maps, operator marks and camera photos, brought together in one view.</p>
+        <p class="lead">Explore a ground scouting report from two visits: row maps, marked mounds and camera photos, brought together in one view.</p>
       </div>
       <div class="sample-grid one">
         <a class="sample-card" href="/sample-report/">
@@ -860,13 +859,13 @@
       <div class="actions pilot-actions reveal">
         <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe5dzY7OfdAvxtrpBQ2OQt7nHWoGa4omEySV5xiUur_IMOnBg/viewform" target="_blank" rel="noopener">Book a free field demo
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost" href="/sample-report/">See a sample report</a>
+        <a class="btn ghost" href="/sample-report/">Open the sample report</a>
       </div>
 
       <div class="terms reveal">
         <div><h3>Cost</h3><p>Field demos are free. If a pilot follows, we agree its terms with you in writing first.</p></div>
         <div><h3>Your data</h3><p>You own the raw data collected on your land. We keep a copy to train our detection models, and delete it after training if you ask.</p></div>
-        <div><h3>Disruption</h3><p>The cart is pushed by hand down existing rows with at least 1.5 m clear and doesn't need to touch the trees or vines.</p></div>
+        <div><h3>Disruption</h3><p>On a tractor, the kit rides along on passes you already make. With the cart, we walk the rows you choose, and the cart doesn't touch trees or vines.</p></div>
       </div>
     </div>
   </section>
@@ -879,16 +878,16 @@
           <p class="eyebrow"><span class="num">07</span>Roadmap</p>
           <h2>From recording rows to working them.</h2>
         </div>
-        <p class="lead reveal" style="--i:1">We aim to add capabilities to the same platform over time.</p>
+        <p class="lead reveal" style="--i:1">Each step adds a job to the same platform.</p>
       </div>
       <div class="rm-row reveal">
         <p class="rm-hint">Swipe along the row &rarr;</p>
         <div class="rm-track">
           <div class="rm-band"><img src="/assets/media/roadmap-row/roadmap-row-1600.webp" srcset="/assets/media/roadmap-row/roadmap-row-1600.webp 1600w, /assets/media/roadmap-row/roadmap-row-2400.webp 2400w" sizes="(max-width: 54rem) 312vw, 1200px" width="2400" height="400" loading="lazy" alt="A vineyard row on its trellis"><span class="rm-now" aria-hidden="true"></span><span class="rm-run" aria-hidden="true"></span></div>
           <ol class="roadmap">
-        <li class="now reveal" style="--i:0"><time>Fall 2026 · Now</time><h3>Record gopher activity for review</h3><p>Free field demos with Okanagan growers, with each finding checked by a reviewer.</p></li>
+        <li class="now reveal" style="--i:0"><time>Fall 2026 · Now</time><h3>Record gopher activity for review</h3><p>Free field demos with Okanagan growers, with each finding checked by a person.</p></li>
         <li class="reveal" style="--i:1"><time>Spring 2027</time><h3>Under-row weeder pilots</h3><p>A tractor-mounted, vision-guided under-row weeding kit is in development; first grower pilots are planned for spring 2027.</p></li>
-        <li class="reveal" style="--i:2"><time>2027</time><h3>Leaf scanner</h3><p>A bench prototype reads relative leaf reflectance. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027. Soil-probe timing depends on scanner progress and funding.</p></li>
+        <li class="reveal" style="--i:2"><time>2027</time><h3>Leaf scanner</h3><p>A bench prototype reads relative leaf reflectance. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027.</p></li>
         <li class="reveal" style="--i:3"><time>Beyond</time><h3>Less walking, more doing</h3><p>Pruning follows on a robot of its own, with no date set.</p></li>
       </ol>
         </div>
@@ -956,13 +955,12 @@
           <div>
             <p class="eyebrow">Free field demo</p>
             <h2>See it on your rows.</h2>
-            <p class="lead">Tell us a little about your operation and we'll get back to you to set up an intro call.</p>
+            <p class="lead">Fill in a short form about your block. We'll reply to set up a call and pick a day for the demo.</p>
           </div>
           <div class="cta-side">
-            <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe5dzY7OfdAvxtrpBQ2OQt7nHWoGa4omEySV5xiUur_IMOnBg/viewform" target="_blank" rel="noopener">Book a free field demo
+            <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe5dzY7OfdAvxtrpBQ2OQt7nHWoGa4omEySV5xiUur_IMOnBg/viewform" target="_blank" rel="noopener">Book a free field demo (opens a form)
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn ghost" href="mailto:rcollins@ironleafrobotics.ca?subject=Field%20demo">rcollins@ironleafrobotics.ca</a>
-            <a class="btn ghost" href="/sample-report/">View the sample report</a>
+            <p class="fine">Or email <a href="mailto:rcollins@ironleafrobotics.ca?subject=Field%20demo">rcollins@ironleafrobotics.ca</a></p>
             <p class="fine">See our <a href="/privacy.html">privacy policy</a> for how we handle your information.</p>
           </div>
         </div>
