@@ -33,27 +33,6 @@
       "alt": "The cart's camera bar and GPS antenna in an orchard in fall"
     },
     {
-      "id": "field-hero",
-      "status": "ready",
-      "public": true,
-      "category": "cart",
-      "labels": "none",
-      "title": "The cart, out in the rows",
-      "caption": "October field footage from Okanagan rows. Camera footage; no model detections.",
-      "site": "Okanagan",
-      "date": "2026-10",
-      "camera": null,
-      "sources": {
-        "mp4": "/assets/media/field-hero/field-hero-1080.mp4",
-        "mp4_720": "/assets/media/field-hero/field-hero-720.mp4",
-        "poster": "/assets/media/field-hero/field-hero-poster.webp",
-        "mp4_portrait": "/assets/media/field-hero/field-hero-portrait.mp4"
-      },
-      "fps": 24,
-      "duration": 12.0,
-      "in_log": false
-    },
-    {
       "id": "field-tracking",
       "status": "ready",
       "public": true,

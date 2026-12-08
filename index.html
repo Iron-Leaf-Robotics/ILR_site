@@ -41,6 +41,7 @@
   .hero { min-height: 100svh; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; isolation: isolate; }
   .hero-media { position: absolute; inset: 0; z-index: -2; }
   .hero-media img, .hero-media video { width: 100%; height: 100%; object-fit: cover; }
+  .hero-media .hero-photo { object-position: 50% 70%; }
   .hero-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
       linear-gradient(180deg, rgba(7,16,12,.72) 0%, rgba(7,16,12,0) 22%),
@@ -120,7 +121,7 @@
   #platform .opener .media { position: relative; inset: auto; z-index: 0; aspect-ratio: 20 / 9; overflow: hidden; }
   #platform .opener .media > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
   #platform .opener .media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 28%; background: linear-gradient(0deg, var(--bg), rgba(10,21,16,0)); pointer-events: none; }
-  #platform .opener .wrap { position: relative; z-index: 1; margin-top: clamp(-3.5rem, -4vw, -1.5rem); padding-bottom: 0; }
+  #platform .opener .wrap { position: relative; z-index: 1; margin-top: 0; padding-bottom: 0; }
   #platform .opener > .vf { bottom: auto; aspect-ratio: 20 / 9; }
   @media (max-width: 54rem) { #platform .opener .media, #platform .opener > .vf { aspect-ratio: 4 / 3; } }
   .outcomes { list-style: none; margin: 0 0 clamp(4rem, 8vw, 7rem); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
@@ -456,11 +457,10 @@
 <main id="main">
 
   <!-- ========== Hero ==========
-       Background is the clip "field-hero" from /assets/media/clips.json.
-       Until that clip is encoded, the still below shows with a slow push-in. -->
+       Background is a photo, no clip (Ryan 2026-12-07: "a still image for the hero. No clips"). -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="hero-media media grain" data-clip="field-hero" data-autoplay="eager">
-      <img class="still-drift" src="/assets/media/field-hero/field-hero-poster.webp" width="1280" height="720" alt="" fetchpriority="high">
+    <div class="hero-media media grain">
+      <img class="still-drift hero-photo" src="/assets/cart-vineyard-view-2026-10.webp" width="1920" height="864" alt="The sensor cart at the head of a vineyard row in fall, Okanagan, October 2026" fetchpriority="high">
     </div>
     <div class="hero-shade"></div>
     <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -487,10 +487,6 @@
           <li><span><b>Field runs</b> in Okanagan orchards and vineyards</span></li>
           <li><span><b>Every candidate finding</b> checked by a person</span></li>
         </ul>
-        <!-- Filled from the hero clip's own metadata; hidden until a real clip is playing -->
-        <div class="hud mono" data-hud="field-hero" aria-hidden="true" hidden>
-          <span class="rec">Footage</span><span data-hud-label></span><span class="tc" data-hud-tc>00:00:00</span>
-        </div>
       </div>
     </div>
   </section>
@@ -621,10 +617,6 @@
   <!-- ========== Platform ========== -->
   <section id="platform">
     <div class="opener" data-zoom>
-      <div class="media">
-        <img class="still-drift" src="/assets/cart-vineyard-view-2026-10.webp" width="1920" height="864" loading="lazy" alt="The sensor cart at the head of a vineyard row in fall, Okanagan, October 2026">
-      </div>
-      <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="wrap">
         <div class="reveal">
           <p class="eyebrow"><span class="num">03</span>The platform</p>
