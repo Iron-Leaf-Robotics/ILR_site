@@ -67,6 +67,22 @@
   .hud .rec::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
   .hud[hidden] { display: none; }
   @media (max-width: 54rem) { .hud { display: none; } .proof { gap: .35rem 1.25rem; font-size: .84rem; } }
+  /* R83 2026-12-08 hero (Ryan): text in front of the photo; photo under the nav and raised on phones so the cart shows */
+  .hero-media { inset: var(--nav-h) 0 0 0; }
+  .hero-media .hero-photo { object-position: 0% 50%; }
+  .hero-shade { background: linear-gradient(90deg, rgba(7,16,12,.8) 0%, rgba(7,16,12,.5) 38%, rgba(7,16,12,0) 60%),
+      linear-gradient(0deg, rgba(7,16,12,.95) 0%, rgba(7,16,12,.35) 22%, rgba(7,16,12,0) 42%); }
+  @media (max-width: 54rem) {
+    .hero-media { inset: var(--nav-h) 0 auto 0; aspect-ratio: 1 / 1; }
+    .hero-media .hero-photo { object-position: 50% 50%; }
+    .hero-media::before { z-index: 1; content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(0deg, var(--bg) 0%, rgba(10,21,16,.75) 22%, rgba(10,21,16,.25) 42%, rgba(10,21,16,0) 55%); }
+    .hero-shade { display: none; }
+    .hero-inner { padding-top: calc(var(--nav-h) + 62vw); }
+    .hero .actions { flex-wrap: nowrap; gap: .5rem; }
+    .hero .actions .btn { flex: 1 1 0; min-width: 0; padding: .85rem .7rem; font-size: .9rem; line-height: 1.2; text-align: center; }
+    .hero .actions .btn svg { display: none; }
+  }
 
   /* ===== Problem ===== */
   .problems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
