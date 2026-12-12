@@ -44,37 +44,58 @@
 <main id="main" class="page-top">
   <section class="wd-sec" id="weeder">
     <div class="wrap">
-      <div class="wd-side">
-      <div class="wd-text">
-        <p class="eyebrow">What we do</p>
-        <span class="chip amber"><span class="dot"></span>In development</span>
-        <h1 class="wd-h1">Under-row weeder</h1>
-        <p>A tractor-mounted, vision-guided under-row weeding kit, in development. First grower pilots are planned for spring 2027.</p>
-        <ul class="wd-avoid"><li>Trunks</li><li>Posts</li><li>Irrigation lines</li><li>Emitters</li></ul>
-      </div>
-      <figure class="wd-fig reveal">
-        <video class="wd-video" muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-hero/weeder-hero-poster.webp" aria-label="Cart camera driving down a vineyard row with the prototype model&#39;s outlines on trunks, posts and drip line">
-          <source src="/assets/media/weeder-hero/weeder-hero-720.webm" type="video/webm">
-          <source src="/assets/media/weeder-hero/weeder-hero-720.mp4" type="video/mp4">
-        </video>
-        <figcaption>Prototype weeder model in training on an Okanagan vineyard row from a farm in its training footage, Nov 2026: yellow = trunk, green = post, blue = drip line. Not validated.</figcaption>
-      </figure>
+      <div class="wd-side wd-hero">
+        <div class="wd-text">
+          <div class="wd-status">
+            <p class="eyebrow">What we do</p>
+            <span class="chip amber"><span class="dot"></span>In development</span>
+          </div>
+          <h1 class="wd-h1">Under-row <em>weeder</em></h1>
+          <p class="lead">A tractor-mounted, vision-guided under-row weeding kit, in development.</p>
+          <p class="wd-season">First grower pilots are planned for spring 2027.</p>
+        </div>
+        <figure class="wd-fig reveal">
+          <video class="wd-video" muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-hero/weeder-hero-poster.webp" aria-label="Cart camera driving down a vineyard row with the prototype model&#39;s outlines on trunks, posts and drip line">
+            <source src="/assets/media/weeder-hero/weeder-hero-720.webm" type="video/webm">
+            <source src="/assets/media/weeder-hero/weeder-hero-720.mp4" type="video/mp4">
+          </video>
+          <figcaption>Prototype weeder model in training on an Okanagan vineyard row from a farm in its training footage, Nov&nbsp;2026: <span class="wd-key">yellow = trunk, green = post, blue = drip line.</span> <strong>Not validated.</strong></figcaption>
+        </figure>
       </div>
       <section class="wd-block" id="how">
-        <p class="eyebrow">Planned &middot; not built yet</p>
-        <h2 class="wd-h2">How it will work</h2>
-        <div class="wd-side wd-how">
-          <figure class="wd-fig wd-render reveal"><div class="wd-vwrap"><video class="wd-video wd-renderv" muted loop playsinline preload="none" width="1280" height="800" poster="/assets/media/weeder-render/weeder-render-poster.jpg" aria-label="Computer-drawn vineyard row seen from a camera on the tractor; a faint green line weaves out around each trunk and post"><source src="/assets/media/weeder-render/weeder-render-800.webm" type="video/webm"><source src="/assets/media/weeder-render/weeder-render-800.mp4" type="video/mp4"></video><button class="wcv-play wd-play" type="button" hidden>Play the render</button><span class="wd-concept">Concept render: planned, not built</span></div><figcaption>Concept render: planned, not built. A computer-drawn vineyard row, seen from a camera on the right side of the tractor. The faint green line is the path the weeding tool would take: out around each trunk and post, then back in between.</figcaption></figure>
-          <ol class="wd-steps"><li><span class="k">01</span><b>Look ahead</b><p>A camera on the tractor spots trunks, posts and stakes, sprinkler risers and drip line before the tiller reaches them, and keeps track of each one as the tractor moves.</p></li><li><span class="k">02</span><b>Avoid obstacles</b><p>As each one reaches the tiller's path, the kit retracts the tiller or shifts it sideways around it, then brings it back in to weed between them.</p></li><li><span class="k">03</span><b>Fail safe</b><p>If the kit fails, the tiller stays out of the tree line.</p></li></ol>
+        <div class="wd-intro">
+          <div>
+            <p class="eyebrow">Planned &middot; not built yet</p>
+            <h2 class="wd-h2">How it <em>will work</em></h2>
+          </div>
+          <p class="lead"><strong>Mechanical weeding only: nothing is sprayed.</strong> The same pass can also record gopher activity for the block's map.</p>
         </div>
-        <p class="wd-note">Mechanical weeding only: nothing is sprayed. The same pass can also record gopher activity for the block's map.</p>
+        <div class="wd-side wd-how">
+          <figure class="wd-fig wd-render reveal"><div class="wd-vwrap"><video class="wd-video wd-renderv" muted loop playsinline preload="none" width="1280" height="800" poster="/assets/media/weeder-render/weeder-render-poster.jpg" aria-label="Computer-drawn vineyard row seen from a camera on the tractor; a faint green line weaves out around each trunk and post"><source src="/assets/media/weeder-render/weeder-render-800.webm" type="video/webm"><source src="/assets/media/weeder-render/weeder-render-800.mp4" type="video/mp4"></video><button class="wcv-play wd-play" type="button" hidden>Play the render</button><span class="wd-concept">Concept render: planned, not built</span></div><figcaption>Concept render: planned, not built. A computer-drawn vineyard row, seen from a camera on the right side of the tractor. <strong>The faint green line</strong> is the path the weeding tool would take: out around each trunk and post, then back in between.</figcaption></figure>
+          <ol class="wd-steps">
+            <li><span class="k">01</span><h3>Look ahead</h3><p>A camera on the tractor spots trunks, posts and stakes, sprinkler risers and drip line before the tiller reaches them, and keeps track of each one as the tractor moves.</p></li>
+            <li><span class="k">02</span><h3>Avoid obstacles</h3><p>As each one reaches the tiller's path, the kit retracts the tiller or shifts it sideways around it, then brings it back in to weed between them.</p></li>
+            <li><span class="k">03</span><h3>Fail safe</h3><p>If the kit fails, the tiller stays out of the tree line.</p></li>
+          </ol>
+        </div>
       </section>
       <section class="wd-block" id="cameras">
-        <p class="eyebrow">Concept render &middot; planned, not built</p>
-        <h2 class="wd-h2">See what the cameras see</h2>
-        <div class="wd-text"><p>In this concept render, two cameras, one on each side of the tractor, are stitched into one view of a computer-drawn vineyard row. Swipe sideways to look along the row, or switch to 3D and move your phone (or drag) to look around.</p></div>
+        <div class="wd-intro">
+          <div>
+            <p class="eyebrow">Concept render &middot; planned, not built</p>
+            <h2 class="wd-h2">See what the <em>cameras see</em></h2>
+          </div>
+          <p class="lead">In this concept render, two cameras, one on each side of the tractor, are stitched into one view of a computer-drawn vineyard row.</p>
+        </div>
         <div class="wcv wcv-ov" data-wcv="overlay">
-          <button class="wcv-card reveal" type="button" data-wcv-open aria-haspopup="dialog"><img src="/assets/media/weeder-cameras/weeder-cameras-poster.jpg" width="3072" height="726" loading="lazy" alt="Preview of the stitched camera view of the concept render"><span class="wd-concept">Concept render: planned, not built</span><span class="btn primary wcv-open">Open the camera view</span></button>
+          <button class="wcv-card reveal" type="button" data-wcv-open aria-haspopup="dialog" aria-labelledby="wcv-open-label" aria-describedby="wcv-status wcv-instructions">
+            <span class="wd-concept" id="wcv-status">Concept render: planned, not built</span>
+            <img src="/assets/media/weeder-cameras/weeder-cameras-poster.jpg" width="3072" height="726" loading="lazy" alt="Preview of the stitched camera view of the concept render">
+            <span class="wcv-actions">
+              <span id="wcv-instructions">Swipe sideways to look along the row, or switch to 3D and move your phone (or drag) to look around.</span>
+              <span class="btn primary wcv-open" id="wcv-open-label">Open the camera view</span>
+            </span>
+          </button>
           <div class="wcv-dialog" role="dialog" aria-modal="true" aria-labelledby="wcv-title" hidden>
             <div class="wcv-top"><p class="wcv-title" id="wcv-title">See what the cameras see</p><button class="btn ghost wcv-close" type="button" data-wcv-close>Close</button></div>
             <div class="wcv-stage">
@@ -92,29 +113,36 @@
           <p class="wcv-live" aria-live="polite"></p>
           </div>
         </div>
-        <p class="wd-note">Render setup: cameras 1.5 m up, angled 65&deg; out and 60&deg; down. The light border marks the edge of what the cameras see; black is where neither camera sees.</p>
+        <p class="wd-note"><strong>Render setup:</strong> cameras 1.5 m up, angled 65&deg; out and 60&deg; down. The light border marks the edge of what the cameras see; black is where neither camera sees.</p>
       </section>
       <section class="wd-block" id="model">
-        <p class="eyebrow">Vision</p>
-        <h2 class="wd-h2">The model we're training</h2>
         <div class="wd-side">
-          <div class="wd-text"><p>A segmentation model that outlines trunks, posts and drip line in the camera view. It is in training on labelled footage from orchard and vineyard visits.</p></div>
-          <figure class="wd-fig reveal"><video class="wd-video" muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-model/weeder-model-poster.webp" aria-label="Vineyard row with the prototype model's outlines: trunks in yellow, posts in green"><source src="/assets/media/weeder-model/weeder-model-720.webm" type="video/webm"><source src="/assets/media/weeder-model/weeder-model-720.mp4" type="video/mp4"></video><figcaption>Prototype model in training, run on a vineyard row from a farm in its training footage, Nov 2026: yellow = trunk, green = post. Not validated: it still misses many trunks, especially close to the cart, and marks things that aren't there.</figcaption></figure>
+          <div class="wd-text">
+            <p class="eyebrow">Vision</p>
+            <h2 class="wd-h2">The model <em>we're training</em></h2>
+            <p class="lead">A segmentation model that outlines trunks, posts and drip line in the camera view. It is in training on labelled footage from orchard and vineyard visits.</p>
+          </div>
+          <figure class="wd-fig reveal"><video class="wd-video" muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-model/weeder-model-poster.webp" aria-label="Vineyard row with the prototype model's outlines: trunks in yellow, posts in green"><source src="/assets/media/weeder-model/weeder-model-720.webm" type="video/webm"><source src="/assets/media/weeder-model/weeder-model-720.mp4" type="video/mp4"></video><figcaption>Prototype model in training, run on a vineyard row from a farm in its training footage, Nov&nbsp;2026: <span class="wd-key">yellow = trunk, green = post.</span> <strong>Not validated:</strong> it still misses many trunks, especially close to the cart, and marks things that aren't there.</figcaption></figure>
         </div>
-        <div class="wd-side" style="margin-top:clamp(2rem,4vw,3rem)">
-          <div class="wd-text"><h3 class="wd-h3">Stereo depth</h3><p>The camera's two lenses measure how far away things are. We are testing whether adding depth helps the model tell a trunk or post from the leaves and grass in front of it.</p></div>
-          <figure class="wd-fig reveal"><video class="wd-video wd-depthv" muted loop playsinline preload="none" width="1280" height="400" poster="/assets/media/weeder-depth/weeder-depth-poster.webp" aria-label="A vineyard row in colour beside its stereo depth view; raw sensor output"><source src="/assets/media/weeder-depth/weeder-depth-720.webm" type="video/webm"><source src="/assets/media/weeder-depth/weeder-depth-720.mp4" type="video/mp4"></video><figcaption>Colour (left) and stereo depth (right) from the same vineyard visit, Nov 2026: warmer = closer, black = no reading. Raw sensor output, no model.</figcaption></figure>
+        <div class="wd-side">
+          <div class="wd-text"><h3 class="wd-h3">Stereo depth</h3><p class="lead">The camera's two lenses measure how far away things are. We are testing whether adding depth helps the model tell a trunk or post from the leaves and grass in front of it.</p></div>
+          <figure class="wd-fig reveal"><video class="wd-video wd-depthv" muted loop playsinline preload="none" width="1280" height="400" poster="/assets/media/weeder-depth/weeder-depth-poster.webp" aria-label="A vineyard row in colour beside its stereo depth view; raw sensor output"><source src="/assets/media/weeder-depth/weeder-depth-720.webm" type="video/webm"><source src="/assets/media/weeder-depth/weeder-depth-720.mp4" type="video/mp4"></video><figcaption>Colour (left) and stereo depth (right) from the same vineyard visit, Nov&nbsp;2026: <span class="wd-key">warmer = closer, black = no reading.</span> <strong>Raw sensor output, no model.</strong></figcaption></figure>
         </div>
       </section>
       <section class="wd-block" id="why">
-        <p class="eyebrow">Why</p>
-        <h2 class="wd-h2">Why growers asked for it</h2>
-        <ul class="wd-stats">
-          <li><b>5 of 5</b><span>growers we interviewed said they would be very interested in an under-row weeder that avoids irrigation lines, emitters, trunks and posts.</span></li>
-          <li><b>42%</b><span>of BC agriculture employers could not find all the workers they needed in 2022 (CAHRC, 2024 factsheet).</span></li>
-          <li><b>Two thirds</b><span>of direct expenses are labour in the BC Ministry of Agriculture's 2023 model budget for an Okanagan vineyard.</span></li>
-        </ul>
-        <div class="wd-text"><p>Under the trees today, one grower we interviewed sprays herbicide when weeds appear; another avoids chemicals where it can.</p><p>In French vineyards, an IFV engineer put robotized soil work at about &euro;1,000 per hectare a year, against &euro;450&ndash;650 for mechanical work by tractor and &euro;250 for chemical weeding (2023). We are fitting vision to a tractor and a commercial under-row tiller, not building a separate robot.</p></div>
+        <div class="wd-interviews">
+          <h2 class="wd-h2">Why growers <em>asked for it</em></h2>
+          <p class="wd-result"><b>5 of 5</b> <span>growers we interviewed said they would be very interested in an under-row weeder that avoids irrigation lines, emitters, trunks and posts.</span></p>
+          <p>Under the trees today, one grower we interviewed sprays herbicide when weeds appear; another avoids chemicals where it can.</p>
+          <p class="wd-decision">We are fitting vision to a tractor and a commercial under-row tiller, not building a separate robot.</p>
+        </div>
+        <div class="wd-context">
+          <ul class="wd-stats">
+            <li><b>42%</b><span>of BC agriculture employers could not find all the workers they needed in 2022 (CAHRC, 2024 factsheet).</span></li>
+            <li><b>Two thirds</b><span>of direct expenses are labour in the BC Ministry of Agriculture's 2023 model budget for an Okanagan vineyard.</span></li>
+          </ul>
+          <p>In French vineyards, an IFV engineer put robotized soil work at about &euro;1,000 per hectare a year, against &euro;450&ndash;650 for mechanical work by tractor and &euro;250 for chemical weeding (2023).</p>
+        </div>
       </section>
       <div class="wd-links"><a class="btn ghost" href="/#pilots">How the spring 2027 pilots work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="/#what">Back to what we do</a></div>
     </div>
