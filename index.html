@@ -123,23 +123,6 @@
   #problem .prob-views { grid-template-rows: 1fr; }
   @media (max-width: 54rem) { #problem .pass-grid { grid-template-columns: 1fr; } #problem .pass-stage { aspect-ratio: 4 / 3; } }
 
-  /* ===== Platform opener (full-bleed footage) ===== */
-  #platform { padding-top: 0; }
-  .opener { position: relative; min-height: min(88svh, 52rem); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; margin-bottom: clamp(3.5rem, 7vw, 6rem); }
-  .opener .media { position: absolute; inset: 0; z-index: -2; }
-  .opener .media > img, .opener .media > video { transform: scale(var(--zoom, 1.08)); transition: transform .1s linear; }
-  .opener::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--bg) 2%, rgba(10,21,16,.6) 38%, rgba(10,21,16,.1) 70%, rgba(10,21,16,.5) 100%); }
-  .opener .wrap { width: 100%; padding-bottom: 2rem; }
-  .opener .caption { position: absolute; top: calc(1.25rem); left: var(--gutter); z-index: 3; }
-  /* #platform: photo first, text below it (Ryan 2026-11-01: text must not cover the cart) */
-  #platform .opener { display: block; min-height: 0; }
-  #platform .opener::before { display: none; }
-  #platform .opener .media { position: relative; inset: auto; z-index: 0; aspect-ratio: 20 / 9; overflow: hidden; }
-  #platform .opener .media > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
-  #platform .opener .media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 28%; background: linear-gradient(0deg, var(--bg), rgba(10,21,16,0)); pointer-events: none; }
-  #platform .opener .wrap { position: relative; z-index: 1; margin-top: 0; padding-bottom: 0; }
-  #platform .opener > .vf { bottom: auto; aspect-ratio: 20 / 9; }
-  @media (max-width: 54rem) { #platform .opener .media, #platform .opener > .vf { aspect-ratio: 4 / 3; } }
   .outcomes { list-style: none; margin: 0 0 clamp(4rem, 8vw, 7rem); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
   .outcomes li { border-top: 1px solid var(--border); padding-top: 1.5rem; }
   .outcomes .ico { width: 2.6rem; height: 2.6rem; border-radius: 12px; display: grid; place-items: center; background: var(--mint-soft); color: var(--mint); margin-bottom: 1.25rem; }
@@ -170,18 +153,6 @@
   .pass-actions button:disabled { opacity: .4; cursor: default; }
   .pass-hint { color: var(--dim); font: .72rem var(--mono); text-align: center; }
 
-  /* Workflow illustration: schematic, not field data. */
-  .row-diagram { margin-top: 1rem; padding: .8rem 1.1rem .55rem; border-radius: 14px; background: var(--bg-deep); }
-  .row-diagram svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .row-diagram .tree { fill: #1E4A33; }
-  .row-diagram .lane { stroke: var(--border-hi); stroke-dasharray: 2 5; }
-  .row-diagram .trail { stroke: var(--mint); stroke-width: 2; transform-origin: 20px 28px; transform: scaleX(0); transition: transform .3s var(--ease-out); }
-  .row-diagram .cart { fill: var(--mint); transition: transform .3s var(--ease-out); }
-  .row-diagram .mk { fill: var(--amber); opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: opacity .3s, transform .3s var(--ease-out), fill .3s; }
-  .row-diagram .mk.on { opacity: 1; transform: scale(1); }
-  .row-diagram .ring { fill: none; stroke: var(--mint); stroke-width: 1.5; opacity: 0; transition: opacity .3s; }
-  .pass[data-step="2"] .row-diagram .ring.on, .pass[data-step="3"] .row-diagram .ring.on { opacity: 1; }
-  .row-diagram .lbl { font-family: var(--mono); font-size: 9px; fill: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
   .pass-schematic-note { margin: .4rem 0 0; color: var(--dim); font: .65rem var(--mono); text-align: center; }
   .pass-steps { list-style: none; display: grid; gap: .65rem; margin: 0; padding: 0; }
   .pass-step { display: block; width: 100%; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: border-color .3s, background .3s; }
@@ -200,15 +171,94 @@
     .pass-stage .layer, .pass-step, .row-diagram .trail, .row-diagram .cart, .row-diagram .mk, .row-diagram .ring { transition: none; }
   }
 
-  /* Spec sheet */
-  .specs { margin-top: clamp(4rem, 8vw, 7rem); display: grid; grid-template-columns: .7fr 1.3fr; gap: 3rem; }
-  .specs h3 { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 1.6rem; }
-  .specs h3 + p { color: var(--muted); margin-top: .75rem; font-size: .95rem; }
-  .specs dl { margin: 0; border-top: 1px solid var(--border); }
-  .specs dl > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
-  .specs dt { font-family: var(--mono); font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding-top: .2rem; }
-  .specs dd { margin: 0; }
-  @media (max-width: 54rem) { .specs { grid-template-columns: 1fr; gap: 1.5rem; } .specs dl > div { grid-template-columns: 1fr; gap: .25rem; } }
+  /* Platform: field pass */
+  #platform {
+    --pass-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    --platform-gap: clamp(1.5rem, 3.5vw, 3rem);
+    padding-block: clamp(3.25rem, 6vw, 5.5rem);
+  }
+  #platform .platform-intro, #platform .pass-grid {
+    display: grid;
+    grid-template-columns: var(--pass-columns);
+    column-gap: var(--platform-gap);
+  }
+  #platform .platform-intro { align-items: end; row-gap: 1rem; }
+  #platform h2 { max-width: none; font-size: min(3.85vw, 3rem); }
+  #platform h2 em { display: block; }
+  #platform .lead { margin: 0; line-height: 1.5; text-wrap: pretty; }
+  #platform h3 { font: 800 clamp(1.25rem, 2vw, 1.6rem)/1.2 var(--display); font-stretch: 118%; letter-spacing: -.02em; }
+
+  #platform .pass { padding: clamp(2rem, 4vw, 3.5rem) 0 0; }
+  #platform .pass-grid { row-gap: 1.25rem; align-items: stretch; }
+  #platform .pass-title { align-items: center; margin: 0; color: var(--text); text-transform: none; }
+  #platform .count, #platform .pass-hint { font: 500 .78rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+  #platform .count { color: var(--mint); }
+  #platform .pass-hint { align-self: center; text-align: left; color: var(--muted); }
+
+  /* The layer owns its control. Clip just the media so the control can sit between Previous and Next. */
+  #platform .pass-viewer { --bar-gap: 1rem; --button-width: 6rem; display: flex; flex-direction: column; }
+  #platform .pass-stage { flex-grow: 1; aspect-ratio: 8 / 5; overflow: visible; border: 0; border-radius: var(--radius-md); }
+  #platform .layer > .media, #platform .layer > img { border-radius: var(--radius-md); }
+  #platform .pass-actions { margin-top: var(--bar-gap); }
+  #platform .pass-actions button { width: var(--button-width); min-height: 44px; padding-inline: .25rem; }
+  #platform .pass-actions button:disabled { opacity: .6; background: transparent; }
+  #platform .pass-actions button:enabled:hover { background: var(--mint-soft); }
+  #platform .layer > .video-toggle, #platform .layer > .layer-tag {
+    inset: calc(100% + var(--bar-gap)) auto auto 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 2 * var(--button-width) - 1rem);
+    min-height: 44px;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+    text-transform: none;
+    letter-spacing: 0;
+    font: 500 .8rem/1.25 var(--mono);
+  }
+  #platform .layer[aria-hidden="true"] > .layer-tag { visibility: hidden; }
+  #platform .video-toggle { background: var(--mint); color: var(--bg-deep); border: 0; padding: .35rem 1.15rem; }
+  #platform .video-toggle:hover { background: var(--mint-hi); }
+  #platform .layer > .layer-tag { border: 0; background: none; padding: 0; }
+  #platform a.layer-tag { text-decoration: underline; text-underline-offset: .22em; }
+
+  #platform .pass-steps { gap: .5rem; }
+  #platform .pass-step {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    align-content: center;
+    align-items: baseline;
+    height: 100%;
+    padding: .85rem 1.1rem;
+    line-height: 1.25;
+  }
+  #platform .pass-step .k { font-size: .88rem; font-weight: 500; margin: 0; color: var(--muted); }
+  #platform .pass-step-title { font-size: 1.25rem; margin-bottom: .3rem; }
+  #platform .pass-step-copy { grid-column: 2; font-size: .98rem; line-height: 1.45; }
+  #platform .pass-step[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); }
+  #platform .pass-step[aria-pressed="true"] .k, #platform .pass-step[aria-pressed="true"] .pass-step-title { color: var(--mint); }
+  #platform .pass-step[aria-pressed="true"] .pass-step-copy { color: var(--text); }
+
+  @media (max-width: 64rem) {
+    #platform { --pass-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+    #platform h2 { font-size: 3.4vw; }
+    #platform .pass-step { padding: .7rem .85rem; grid-template-columns: 2rem 1fr; }
+    #platform .pass-step-title { font-size: 1.125rem; }
+    #platform .pass-step-copy { font-size: .95rem; }
+  }
+  @media (max-width: 54rem) {
+    #platform { --pass-columns: minmax(0, 1fr); }
+    #platform h2 { font-size: clamp(1.5rem, 7vw, 3rem); font-stretch: 110%; }
+    #platform .eyebrow { margin-bottom: 1rem; }
+    #platform .pass-grid { row-gap: 1rem; }
+    #platform .pass-hint { display: none; }
+    #platform .pass-viewer { --bar-gap: .75rem; --button-width: 5.25rem; }
+    #platform .video-toggle { padding-inline: .6rem; }
+  }
+  @media (max-width: 23rem) {
+    #platform .pass-viewer { --button-width: 4.75rem; }
+    #platform .layer > .layer-tag, #platform .layer > .video-toggle { font-size: .72rem; }
+  }
 
   /* ===== What the cart sees ===== */
   .tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
@@ -406,38 +456,59 @@
   .pilot-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
   @media (max-width: 54rem) { .paths { grid-template-columns: 1fr; } }
 
-  /* ===== R83 2026-12-05 G35 platform: one sensor kit, two mounts (kit render, thin mint lines to tractor and cart) ===== */
-  .kity { margin: 0 0 clamp(4rem, 8vw, 7rem); text-align: center; }
-  .kity img { display: block; width: 100%; height: auto; }
-  .kity-eyebrow { font-family: var(--mono); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); margin: 0 0 1rem; }
-  .kity-kit { width: min(620px, 52%); margin: 0 auto; }
-  .kity-fork { position: relative; width: 50%; margin: .25rem auto 0; height: clamp(3rem, 7vw, 5.5rem); }
-  .kity-fork svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .kity-fork path { fill: none; stroke: var(--mint); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-  .kity-fork i { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--mint); }
-  .kity-fork .d0 { left: 50%; top: 0; }
-  .kity-fork .d1 { left: 0; top: 100%; }
-  .kity-fork .d2 { left: 100%; top: 100%; }
-  .kity-mounts { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: .5rem; }
-  .kity-label { font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text); margin: .6rem 0 .25rem; }
-  .kity figcaption { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--dim); margin-top: 1.25rem; text-align: right; }
-  @media (max-width: 54rem) {
-    .kity-c .kity-kit { width: 86%; }
-    .kity-c .kity-fork { height: 2.75rem; }
-    .kity-c .kity-mounts { gap: 1rem; }
-    .kity-c .kity-label { font-size: .68rem; letter-spacing: .08em; }
+  /* Platform: the two mounts and the specifications */
+  #platform .hardware {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--platform-gap);
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--border-hi);
   }
+  #platform .kity { margin: 0; text-align: center; }
+  #platform .kity h3 { text-align: left; text-wrap: balance; }
+  #platform .kity img { display: block; width: 100%; height: auto; }
+  #platform .kity-kit { width: min(64%, 22.5rem); margin: 1rem auto 0; }
+  #platform .kity-fork { position: relative; width: 50%; margin: .25rem auto 0; height: 2.5rem; }
+  #platform .kity-fork svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #platform .kity-fork path { fill: none; stroke: var(--mint); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  #platform .kity-fork i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--mint); }
+  #platform .kity-fork .d0 { left: 50%; top: 0; }
+  #platform .kity-fork .d1 { left: 0; top: 100%; }
+  #platform .kity-fork .d2 { left: 100%; top: 100%; }
+  #platform .kity-mounts { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+  #platform .kity-label { font: 500 .78rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .5rem; }
+  #platform .kity-mount img { aspect-ratio: 1; object-fit: contain; }
+  #platform .kity figcaption { color: var(--muted); margin-top: .75rem; font-size: .93rem; line-height: 1.45; text-wrap: balance; }
 
-  /* ===== R83 2026-12-05 review: Technical details folds on phones (Ryan: "Yes to technical description") ===== */
-  .specs-toggle { all: unset; font: inherit; color: inherit; }
-  .specs-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+  #platform .specs dl { margin: 1.5rem 0 0; border-top: 1px solid var(--border); }
+  #platform .specs dl > div {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1rem;
+    padding: 1.125rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  #platform .specs dt { font: 500 .76rem/1.55 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mint); padding-top: .2rem; }
+  #platform .specs dd { margin: 0; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+  #platform .specs-toggle { all: unset; font: inherit; color: inherit; letter-spacing: inherit; }
+  #platform .specs-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+  @media (max-width: 64rem) {
+    #platform .specs dl > div { grid-template-columns: 7.5rem 1fr; gap: .75rem; padding: .8rem 0; }
+  }
   @media (max-width: 54rem) {
-    .specs-toggle { display: block; width: 100%; box-sizing: border-box; position: relative; cursor: pointer; padding: 1.1rem 2.5rem 1.1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .specs-toggle::after { content: ""; position: absolute; right: .25rem; top: 50%; width: .8rem; height: .8rem; margin-top: -.4rem;
+    #platform .hardware { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    #platform .kity-mounts { max-width: 37.5rem; margin-inline: auto; }
+    #platform .kity-fork { max-width: 18.75rem; height: 2rem; }
+    #platform .kity-kit { width: min(80%, 22.5rem); }
+    #platform .kity-label { font-size: .72rem; }
+    #platform .specs dl { margin: 0; border-top: 0; }
+    #platform .specs dl > div { grid-template-columns: 1fr; gap: .25rem; padding: 1rem 0; }
+    #platform .specs-toggle { display: block; width: 100%; box-sizing: border-box; position: relative; cursor: pointer; padding: 1.1rem 2.5rem 1.1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    #platform .specs-toggle::after { content: ""; position: absolute; right: .25rem; top: 50%; width: .8rem; height: .8rem; margin-top: -.4rem;
       background: linear-gradient(var(--mint), var(--mint)) center / 100% 1.5px no-repeat, linear-gradient(var(--mint), var(--mint)) center / 1.5px 100% no-repeat; transition: transform .35s var(--ease-out); }
-    .specs:not(.is-folded) .specs-toggle::after { transform: rotate(135deg); }
-    .specs.is-folded dl, .specs.is-folded h3 + p { display: none; }
-    .kity figcaption { text-align: center; }
+    #platform .specs:not(.is-folded) .specs-toggle::after { transform: rotate(135deg); }
+    #platform .specs.is-folded dl { display: none; }
   }
 
 </style>
@@ -631,53 +702,34 @@
   </section>
 
   <!-- ========== Platform ========== -->
-  <section id="platform">
-    <div class="opener" data-zoom>
-      <div class="wrap">
-        <div class="reveal">
-          <p class="eyebrow"><span class="num">03</span>The platform</p>
-          <h2>One pass down the row. Know what's in it.</h2>
-          <p class="lead">The same sensor kit records the ground along the row: on a push cart at walking pace today, and on a tractor next (the mount is in development). Every finding comes back tied to a place in the block.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- R83 G35 one sensor kit, two mounts (concept renders; Ryan's idea 1) -->
+  <section id="platform" aria-labelledby="platform-title">
     <div class="wrap">
-      <figure class="kity kity-c reveal">
-        <p class="kity-eyebrow">One sensor kit, two mounts</p>
-        <div class="kity-kit"><img src="/assets/media/platform/platform-kit-900.webp" srcset="/assets/media/platform/platform-kit-900.webp 900w, /assets/media/platform/platform-kit-1400.webp 1400w" sizes="(max-width: 54rem) 92vw, 620px" width="1400" height="733" loading="lazy" alt="Concept render of the sensor kit: two cameras under sun covers on a bar, with a compute box and a GPS antenna in the middle"></div>
-        <div class="kity-fork" aria-hidden="true">
-          <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M50 0V14M50 14L0 40M50 14L100 40"/></svg>
-          <i class="d0"></i><i class="d1"></i><i class="d2"></i>
+      <header class="platform-intro reveal">
+        <div>
+          <p class="eyebrow"><span class="num">03</span>The platform</p>
+          <h2 id="platform-title">One pass down the row. <em>Know what's in it.</em></h2>
         </div>
-        <div class="kity-mounts">
-          <div class="kity-mount"><p class="kity-label">On a tractor</p><img src="/assets/media/platform/platform-tractor-900.webp" srcset="/assets/media/platform/platform-tractor-900.webp 900w, /assets/media/platform/platform-tractor-1400.webp 1400w" sizes="(max-width: 54rem) 46vw, 560px" width="1400" height="1271" loading="lazy" alt="Concept render of the same sensor kit clamped to a post on the front of a tractor"></div>
-          <div class="kity-mount"><p class="kity-label">On the push cart</p><img src="/assets/media/platform/platform-cart-800.webp" srcset="/assets/media/platform/platform-cart-800.webp 800w, /assets/media/platform/platform-cart-1200.webp 1200w" sizes="(max-width: 54rem) 46vw, 560px" width="1200" height="1223" loading="lazy" alt="Concept render of the same sensor kit on a smaller push cart"></div>
-        </div>
-        <figcaption>Concept renders. The tractor mount is in development.</figcaption>
-      </figure>
-    </div>
+        <p class="lead">The sensor kit records the ground along the row. Every finding comes back tied to a place in the block.</p>
+      </header>
 
-
-    <!-- How a pass works: choose a stage; page scrolling stays normal. -->
-    <div class="pass" data-pass data-step="0">
-      <div class="pass-viewer">
-        <div class="wrap pass-grid">
-          <div>
-            <div class="pass-title"><span>How a pass works</span><span class="count" data-pass-count aria-live="polite" aria-atomic="true">1 of 4</span></div>
+      <div class="pass" data-pass data-step="0">
+        <div class="pass-grid">
+          <div class="pass-title">
+            <h3>How a pass works</h3>
+            <span class="count" data-pass-count aria-live="polite" aria-atomic="true">1 of 4</span>
+          </div>
+          <span class="pass-hint">Choose any step</span>
+          <div class="pass-viewer">
             <div class="pass-stage" id="pass-stage" role="region" aria-labelledby="pass-step-1">
               <div class="layer" data-step="0" aria-hidden="false">
                 <div class="media" data-clip="field-tracking" style="position:absolute;inset:0">
                   <img src="/assets/media/field-tracking/field-tracking-poster.webp" width="1280" height="720" loading="lazy" alt="Pushing the cart through an autumn orchard row">
                 </div>
-                <div class="shade"></div>
               </div>
               <div class="layer" data-step="1" aria-hidden="true" inert>
                 <div class="media" data-clip="oak-vineyard-row" style="position:absolute;inset:0">
                   <img src="/assets/media/oak-vineyard-row/oak-vineyard-row-poster.webp" width="1280" height="720" loading="lazy" alt="The cart's OAK-D wide camera view between vineyard rows">
                 </div>
-                <div class="shade"></div>
               </div>
               <div class="layer review" data-step="2" aria-hidden="true" inert>
                 <img src="/assets/media/report-stills/pass-review.webp" loading="lazy" alt="Camera photo with annotations from an anonymous field report">
@@ -690,45 +742,70 @@
             </div>
             <div class="pass-actions" data-pass-actions hidden>
               <button type="button" data-pass-prev disabled aria-controls="pass-stage">Previous</button>
-              <span class="pass-hint">Choose any step</span>
               <button type="button" data-pass-next aria-controls="pass-stage">Next</button>
             </div>
-            <div class="row-diagram" aria-hidden="true">
-              <svg viewBox="0 0 600 74" data-row>
-                <g class="trees"></g>
-                <line class="lane" x1="20" y1="28" x2="580" y2="28"/>
-                <line class="trail" x1="20" y1="28" x2="580" y2="28" data-trail/>
-                <g data-marks></g>
-                <rect class="cart" x="14" y="21" width="12" height="14" rx="2" data-cart/>
-                <text class="lbl" x="20" y="70">Row start</text>
-                <text class="lbl" x="580" y="70" text-anchor="end">Row end</text>
-              </svg>
-            </div>
-            <p class="pass-schematic-note">Workflow illustration</p>
           </div>
           <ol class="pass-steps" data-pass-steps aria-label="Pass stages">
-            <li class="on"><button class="pass-step" type="button" id="pass-step-1" data-pass-select="0" aria-controls="pass-stage" aria-pressed="true" disabled><span class="k">01</span><span class="pass-step-title">Walk or drive the row</span><span class="pass-step-copy">We push the cart through the block at walking pace, or the same kit rides on a tractor during its usual passes. The tractor mount is in development.</span></button></li>
-            <li><button class="pass-step" type="button" id="pass-step-2" data-pass-select="1" aria-controls="pass-stage" aria-pressed="false" disabled><span class="k">02</span><span class="pass-step-title">Record</span><span class="pass-step-copy">The cameras, lidar and GPS record the row. We mark anything worth a closer look.</span></button></li>
-            <li><button class="pass-step" type="button" id="pass-step-3" data-pass-select="2" aria-controls="pass-stage" aria-pressed="false" disabled><span class="k">03</span><span class="pass-step-title">Review</span><span class="pass-step-copy">A person looks at each marked mound's photos and confirms or rejects it; an early model helps sort them.</span></button></li>
-            <li><button class="pass-step" type="button" id="pass-step-4" data-pass-select="3" aria-controls="pass-stage" aria-pressed="false" disabled><span class="k">04</span><span class="pass-step-title">Report</span><span class="pass-step-copy">Reviewed findings go back to the grower by row and location, as leads to check on the ground.</span></button></li>
+            <li class="on">
+              <button class="pass-step" type="button" id="pass-step-1" data-pass-select="0" aria-controls="pass-stage" aria-pressed="true" disabled>
+                <span class="k">01</span>
+                <span class="pass-step-title">Walk the row</span>
+                <span class="pass-step-copy">We push the cart through the block at walking pace.</span>
+              </button>
+            </li>
+            <li>
+              <button class="pass-step" type="button" id="pass-step-2" data-pass-select="1" aria-controls="pass-stage" aria-pressed="false" disabled>
+                <span class="k">02</span>
+                <span class="pass-step-title">Record</span>
+                <span class="pass-step-copy">The cameras, lidar and GPS record the row. We mark anything worth a closer look.</span>
+              </button>
+            </li>
+            <li>
+              <button class="pass-step" type="button" id="pass-step-3" data-pass-select="2" aria-controls="pass-stage" aria-pressed="false" disabled>
+                <span class="k">03</span>
+                <span class="pass-step-title">Review</span>
+                <span class="pass-step-copy">A person looks at each marked mound's photos and confirms or rejects it; an early model helps sort them.</span>
+              </button>
+            </li>
+            <li>
+              <button class="pass-step" type="button" id="pass-step-4" data-pass-select="3" aria-controls="pass-stage" aria-pressed="false" disabled>
+                <span class="k">04</span>
+                <span class="pass-step-title">Report</span>
+                <span class="pass-step-copy">Reviewed findings go back to the grower by row and location, as leads to check on the ground.</span>
+              </button>
+            </li>
           </ol>
         </div>
       </div>
-    </div>
 
-    <div class="wrap">
-      <div class="specs" data-specs-fold>
-        <div class="reveal">
-          <h3><button type="button" class="specs-toggle" aria-expanded="true" aria-controls="specs-list">Technical details</button></h3>
+      <div class="hardware">
+        <figure class="kity reveal">
+          <h3>One sensor kit, two mounts</h3>
+          <div class="kity-kit"><img src="/assets/media/platform/platform-kit-900.webp" srcset="/assets/media/platform/platform-kit-900.webp 900w, /assets/media/platform/platform-kit-1400.webp 1400w" sizes="(max-width: 30rem) 74vw, 360px" width="1400" height="733" loading="lazy" alt="Concept render of the sensor kit: two cameras under sun covers on a bar, with a compute box and a GPS antenna in the middle"></div>
+          <div class="kity-fork" aria-hidden="true">
+            <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M50 0V14M50 14L0 40M50 14L100 40"/></svg>
+            <i class="d0"></i><i class="d1"></i><i class="d2"></i>
+          </div>
+          <div class="kity-mounts">
+            <div class="kity-mount"><p class="kity-label">On the push cart</p><img src="/assets/media/platform/platform-cart-800.webp" srcset="/assets/media/platform/platform-cart-800.webp 800w, /assets/media/platform/platform-cart-1200.webp 1200w" sizes="(max-width: 40rem) 46vw, 300px" width="1200" height="1223" loading="lazy" alt="Concept render of the same sensor kit on a smaller push cart"></div>
+            <div class="kity-mount"><p class="kity-label">On a tractor</p><img src="/assets/media/platform/platform-tractor-900.webp" srcset="/assets/media/platform/platform-tractor-900.webp 900w, /assets/media/platform/platform-tractor-1400.webp 1400w" sizes="(max-width: 40rem) 46vw, 300px" width="1400" height="1271" loading="lazy" alt="Concept render of the same sensor kit clamped to a post on the front of a tractor"></div>
+          </div>
+          <figcaption>Concept renders. The tractor mount is in development.</figcaption>
+        </figure>
+
+        <div class="specs" data-specs-fold>
+          <div class="reveal">
+            <h3><button type="button" class="specs-toggle" aria-expanded="true" aria-controls="specs-list">Technical details</button></h3>
+          </div>
+          <dl class="reveal" style="--i:1" id="specs-list">
+            <div><dt>Platform</dt><dd>Human-pushed cart, about 0.9 × 1.2 m and 30 kg</dd></div>
+            <div><dt>Row width</dt><dd>At least 1.5 m clear between canopy</dd></div>
+            <div><dt>Cameras</dt><dd>Colour ground cameras and monochrome navigation cameras. Near-infrared cameras are planned.</dd></div>
+            <div><dt>Lidar, GPS, IMU</dt><dd>Shape and location data so each finding maps back to a row and position</dd></div>
+            <div><dt>Power</dt><dd>LiPo battery pack today; a LiFePO4 pack is planned</dd></div>
+            <div><dt>In the block</dt><dd>A phone provides the data link; no Wi-Fi or external power needed in the block</dd></div>
+          </dl>
         </div>
-        <dl class="reveal" style="--i:1" id="specs-list">
-          <div><dt>Platform</dt><dd>Human-pushed cart, about 0.9 × 1.2 m and 30 kg</dd></div>
-          <div><dt>Row width</dt><dd>At least 1.5 m clear between canopy</dd></div>
-          <div><dt>Cameras</dt><dd>Colour ground cameras and monochrome navigation cameras. Near-infrared cameras are planned.</dd></div>
-          <div><dt>Lidar, GPS, IMU</dt><dd>Shape and location data so each finding maps back to a row and position</dd></div>
-          <div><dt>Power</dt><dd>LiPo battery pack today; a LiFePO4 pack is planned</dd></div>
-          <div><dt>In the block</dt><dd>A phone provides the data link; no Wi-Fi or external power needed in the block</dd></div>
-        </dl>
       </div>
     </div>
   </section>
