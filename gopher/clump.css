@@ -1,7 +1,27 @@
-/* R83 G2 clump clip (Ryan's pick: candidate 1). */
-.clump-sec { padding-top: clamp(1rem, 4vw, 3rem); }
-.clump-h { font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.08; letter-spacing: -.015em; margin: 0 0 1.5rem; max-width: 24ch; }
-.clump-fig { margin: 0; max-width: 60rem; }
-.clump-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-md); border: 1px solid var(--border); background: #000; }
-.clump-fig figcaption { color: var(--muted); margin: .9rem 0 0; line-height: 1.5; max-width: 44rem; }
-.clump-sec .btn { margin-top: 1.4rem; }
+/* Astra C: #intro */
+#intro { padding: 0 0 clamp(2.75rem, 5vw, 4.5rem); }
+#intro .gp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  gap: 1.35rem clamp(2rem, 4vw, 3.5rem);
+}
+#intro .gp-heading { align-self: end; }
+#intro h1 { font-size: min(4.2vw, 3.4rem); font-stretch: 115%; line-height: 1.04; }
+#intro h1 em { display: block; }
+#intro .btn { margin-top: 1.65rem; border-radius: 999px; }
+#intro .clump-fig { margin: 0; grid-area: 1 / 2 / 3; align-self: center; }
+#intro .clump-video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  background: var(--bg-deep);
+}
+#intro figcaption { color: var(--muted); margin-top: .8rem; font-size: .95rem; line-height: 1.5; text-wrap: pretty; }
+#intro figcaption span { color: var(--text); font-weight: 600; }
+@media (max-width: 55rem) {
+  #intro .gp-hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  #intro .clump-fig { grid-area: auto; }
+  #intro h1 { font-size: clamp(1.8rem, 9.5vw, 3.4rem); }
+  #intro .btn { margin-top: 1.25rem; }
+}

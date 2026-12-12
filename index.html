@@ -84,52 +84,141 @@
     .hero .actions .btn svg { display: none; }
   }
 
-  /* ===== Problem ===== */
-  .problems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
-  .problems article { background: var(--bg); padding: 2.25rem 2rem 2.5rem; position: relative; }
-  .problems .n { display: block; font-family: var(--mono); font-size: .78rem; color: var(--dim); margin-bottom: 4.5rem; }
-  .problems h3 { font-size: 1.45rem; margin-bottom: .75rem; font-family: var(--display); font-stretch: 112%; font-weight: 700; }
-  .problems p { color: var(--muted); margin: 0; }
-  .problems article::after { content: ""; position: absolute; left: 2rem; right: 2rem; top: 3.75rem; height: 1px; background: linear-gradient(90deg, var(--mint), transparent); transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease-out) .2s; }
-  .problems article.in::after { transform: scaleX(1); }
-  @media (max-width: 54rem) { .problems { grid-template-columns: 1fr; } .problems .n { margin-bottom: 2.5rem; } .problems article::after { top: 3.4rem; } }
+  /* Astra C: page-wide */
+  .home-section {
+    padding-block: clamp(3.25rem, 6vw, 5.5rem);
+    --section-gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  .home-section .section-head {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 1rem clamp(1.5rem, 3.5vw, 3rem);
+    margin-bottom: var(--section-gap);
+  }
+  .home-section h2 { max-width: none; font-size: clamp(2rem, 3.7vw, 3rem); text-wrap: balance; }
+  .home-section h2 em { display: block; }
+  .home-section .lead { margin: 0; line-height: 1.5; text-wrap: pretty; }
+  @media (max-width: 54rem) {
+    .home-section .section-head { grid-template-columns: minmax(0, 1fr); }
+    .home-section h2 { font-size: clamp(1.5rem, 7vw, 3rem); font-stretch: 110%; }
+    .home-section .eyebrow { margin-bottom: 1rem; }
+  }
 
-  /* ===== Problem stepper (R83): reuses .pass; two views per stage ===== */
-  #problem .pass { padding: clamp(1.5rem, 4vw, 3rem) 0 0; }
-  #problem .prob-views { position: absolute; inset: 0; display: grid; gap: 1px; background: var(--border); }
-  #problem .prob-views figure { margin: 0; position: relative; background: var(--bg-deep); overflow: hidden; }
-  #problem .prob-views img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  #problem .prob-views figcaption { position: absolute; left: .7rem; top: .6rem; font: .62rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: rgba(7,16,12,.7); padding: .2rem .45rem; border-radius: 6px; }
-  #problem .prob-close { margin: 1.25rem 0 0; color: var(--muted); max-width: 46rem; }
+  /* Astra C: #problem */
+  #problem h2 { font-size: clamp(1.8rem, 3.45vw, 2.8rem); }
+  #problem .pass { padding: 0; }
+  #problem .pass-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem clamp(1.5rem, 3.5vw, 3rem); align-items: stretch; }
+  #problem .pass-title { margin: 0; align-items: center; color: var(--text); letter-spacing: normal; text-transform: none; }
+  #problem .pass-title h3 { font: 800 clamp(1.125rem, 2vw, 1.6rem)/1.2 var(--display); font-stretch: 118%; letter-spacing: -.02em; }
+  #problem .count, #problem .pass-hint { font: 500 .78rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  #problem .count { color: var(--mint); }
+  #problem .pass-hint { color: var(--muted); text-align: left; align-self: center; }
+  #problem .pass-stage { aspect-ratio: 4 / 3; border-radius: var(--radius-md); }
+  #problem .prob-views, #problem .prob-views figure { margin: 0; height: 100%; }
+  #problem .prob-voices > div, #problem .prob-q { display: flex; flex-direction: column; }
+  #problem .prob-q { flex: 1; margin: 0; }
+  #problem blockquote { flex: 1; }
+  #problem .pass-step-copy { text-wrap: pretty; }
+  #problem .prob-views img { width: 100%; height: 100%; object-fit: contain; }
+  #problem .prob-views figcaption {
+    position: absolute; left: .75rem; top: .75rem;
+    font: .75rem/1.4 var(--mono); color: var(--text);
+    background: rgba(7,16,12,.85); padding: .3rem .55rem; border-radius: var(--radius-sm);
+  }
+  #problem .pass-actions { margin-top: .75rem; gap: .5rem; }
+  #problem .pass-actions button { width: 6rem; padding-inline: .25rem; }
+  #problem .pass-actions button:disabled { opacity: .6; background: transparent; }
+  #problem .pass-schematic-note { color: var(--muted); font-size: .91rem; text-align: center; line-height: 1.3; }
+  #problem .pass-steps { gap: .5rem; }
+  #problem .pass-step {
+    display: grid; grid-template-columns: 2.25rem 1fr; height: 100%; align-items: baseline; align-content: center;
+    padding: 1.15rem 1.4rem; line-height: 1.25;
+  }
+  #problem .pass-step .k { font-size: .88rem; color: var(--muted); margin: 0; }
+  #problem .pass-step-title { font-size: 1.3rem; }
+  #problem .pass-step-copy { grid-column: 2; font-size: 1.05rem; }
+  #problem .pass-step[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); }
+  #problem .pass-step[aria-pressed="true"] :is(.k, .pass-step-title) { color: var(--mint); }
+  #problem .pass-step[aria-pressed="true"] .pass-step-copy { color: var(--text); }
 
-  /* Problem numbers (R83): the site's .stats strip, four across, sources under each */
-  #problem .prob-stats { grid-template-columns: repeat(4, 1fr); margin: clamp(2rem, 4vw, 3rem) 0 0; }
-  #problem .prob-stats .src { display: block; margin-top: .6rem; font: .62rem var(--mono); letter-spacing: .06em; color: var(--dim); }
-  #problem .prob-stats .src a { color: var(--dim); text-decoration: underline; text-underline-offset: 2px; }
-  @media (max-width: 64rem) { #problem .prob-stats { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 40rem) { #problem .prob-stats { grid-template-columns: 1fr; } }
+  #problem .prob-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: var(--section-gap);
+    background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
+  }
+  #problem .prob-stats > div { display: flex; flex-direction: column; background: var(--card); padding: 1.4rem 1.2rem .5rem; }
+  #problem .prob-stats b { font: 800 clamp(1.35rem, 2vw, 1.8rem)/1.1 var(--display); font-stretch: 118%; letter-spacing: -.02em; }
+  #problem .prob-stats small { font-size: .94rem; margin: .55rem 0 .25rem; line-height: 1.4; text-wrap: pretty; }
+  #problem .src { margin-top: auto; }
+  #problem .src a { display: flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .82rem; line-height: 1.4; text-underline-offset: .2em; }
+  #problem .src a:hover { color: var(--mint); }
+  #problem .prob-voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: var(--section-gap); }
+  #problem .prob-voices h3 { color: var(--mint); margin-bottom: .65rem; font-size: 1.18rem; }
+  #problem blockquote { margin: 0; font-size: 1.12rem; line-height: 1.45; text-wrap: pretty; }
+  #problem .prob-q figcaption { margin-top: .7rem; font: .78rem var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  @media (max-width: 64rem) {
+    #problem .pass-step { padding: .7rem .85rem; grid-template-columns: 2rem 1fr; }
+    #problem .pass-step-title { font-size: 1.125rem; }
+    #problem .pass-step-copy { font-size: .95rem; line-height: 1.45; }
+    #problem .prob-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 54rem) {
+    #problem h2 { font-size: clamp(1.375rem, 6.45vw, 2.8rem); }
+    #problem .pass-grid { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
+    #problem .pass-hint { display: none; }
+    #problem .pass-title { gap: .5rem; }
+    #problem .pass-title h3 { font-stretch: 105%; }
+    #problem .pass-actions button { width: 5.25rem; flex: none; }
+    #problem .pass-schematic-note { font-size: .825rem; text-wrap: balance; }
+    #problem .prob-voices { grid-template-columns: 1fr; gap: 1.5rem; }
+    #problem blockquote { font-size: 1.02rem; }
+    #problem .prob-q figcaption, #problem .prob-voices h3 { margin-block: .35rem; }
+  }
+  @media (max-width: 32rem) {
+    #problem .prob-stats > div { padding: 1rem .7rem .5rem; }
+    #problem .prob-stats b { font-stretch: 104%; font-size: 5vw; }
+    #problem .prob-stats small { font-size: .875rem; }
+    #problem .src a { font-size: .765rem; }
+  }
 
-  /* Problem grower quotes (R83) */
-  #problem .prob-q { margin: 0; padding: 1.15rem 1.25rem 1.1rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); }
-  #problem .prob-q blockquote { margin: 0; font-size: clamp(1rem, 1.5vw, 1.12rem); line-height: 1.45; color: var(--text); }
-  #problem .prob-q figcaption { margin-top: .6rem; font: .68rem var(--mono); color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
-  #problem .prob-voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: clamp(2rem, 4vw, 3rem) 0 0; }
-  #problem .prob-voices > div { display: grid; gap: .75rem; align-content: start; }
-  #problem .prob-voices h3 { margin: 0 0 .1rem; font: 500 .76rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
-  @media (max-width: 54rem) { #problem .prob-voices { grid-template-columns: 1fr; } }
-
-  #problem .pass-grid { grid-template-columns: 1fr .8fr; align-items: start; }
-  #problem .pass-stage { aspect-ratio: 4 / 3; }   /* one 4:3 picture per step (R83 2026-12-04) */
-  #problem .prob-views { grid-template-rows: 1fr; }
-  @media (max-width: 54rem) { #problem .pass-grid { grid-template-columns: 1fr; } #problem .pass-stage { aspect-ratio: 4 / 3; } }
-
-  .outcomes { list-style: none; margin: 0 0 clamp(4rem, 8vw, 7rem); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-  .outcomes li { border-top: 1px solid var(--border); padding-top: 1.5rem; }
-  .outcomes .ico { width: 2.6rem; height: 2.6rem; border-radius: 12px; display: grid; place-items: center; background: var(--mint-soft); color: var(--mint); margin-bottom: 1.25rem; }
-  .outcomes .ico svg { width: 1.25rem; height: 1.25rem; }
-  .outcomes h3 { margin-bottom: .5rem; }
-  .outcomes p { color: var(--muted); margin: 0; }
-  @media (max-width: 54rem) { .outcomes { grid-template-columns: 1fr; gap: 1.75rem; } }
+  /* Astra C: #what */
+  #what .what-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  #what .what-card {
+    position: relative; background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-md); display: flex; flex-direction: column;
+  }
+  #what .what-card:has(a:hover, a:focus-visible) { border-color: var(--mint); }
+  #what .what-more {
+    display: flex; margin: 0; padding: 1.1rem 1.2rem; justify-content: space-between; min-height: 44px;
+    font-size: 1.38rem; font-weight: 700; color: var(--text);
+  }
+  #what .what-more::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-md); z-index: 1; }
+  #what .what-more svg { width: 1.3rem; height: 1.3rem; color: var(--mint); flex: none; }
+  #what .what-more:hover { color: var(--mint); }
+  #what .sees-media { position: relative; overflow: visible; border: 0; border-radius: 0; aspect-ratio: 16 / 9; }
+  #what .sees-media > :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #what .video-toggle { top: calc(100% + .5rem); right: 1rem; background: var(--card); border-color: var(--border-hi); }
+  #what .video-toggle:hover { border-color: var(--mint); }
+  #what .body { padding: 0 1.2rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+  #what .chip { padding: 0; border: 0; background: none; white-space: normal; font-size: .74rem; }
+  #what .body > .chip { min-height: 3.75rem; }
+  #what .body p { margin: 0; line-height: 1.5; text-wrap: pretty; }
+  #what .caption { border-top: 1px solid var(--border); margin-top: 1.1rem; padding-top: 1rem; }
+  #what .prov { display: flex; margin-bottom: .45rem; font-size: .82rem; letter-spacing: 0; text-transform: none; font-family: var(--body); }
+  #what .cap { font-size: .875rem; color: var(--muted); }
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 58.01rem) {
+      #what .what-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+      #what .body { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    }
+  }
+  @media (max-width: 58rem) {
+    #what .what-cards { grid-template-columns: minmax(0, 1fr); }
+    #what .body { font-size: 1rem; }
+    #what .what-more { font-size: 1.28rem; }
+  }
+  @media (max-width: 23rem) {
+    #what .video-toggle { right: .5rem; padding-inline: .55rem; }
+    #what .body { padding-inline: .8rem; }
+  }
 
   /* ===== How a pass works: deliberate choices in normal page flow ===== */
   .pass { position: relative; padding: clamp(2rem, 5vw, 4rem) 0; }
@@ -153,7 +242,6 @@
   .pass-actions button:disabled { opacity: .4; cursor: default; }
   .pass-hint { color: var(--dim); font: .72rem var(--mono); text-align: center; }
 
-  .pass-schematic-note { margin: .4rem 0 0; color: var(--dim); font: .65rem var(--mono); text-align: center; }
   .pass-steps { list-style: none; display: grid; gap: .65rem; margin: 0; padding: 0; }
   .pass-step { display: block; width: 100%; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: border-color .3s, background .3s; }
   .pass-step:hover:not(:disabled) { border-color: var(--border-hi); background: var(--bg-raise); }
@@ -260,201 +348,122 @@
     #platform .layer > .layer-tag, #platform .layer > .video-toggle { font-size: .72rem; }
   }
 
-  /* ===== What the cart sees ===== */
-  .tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
-  .tab { font: inherit; font-weight: 600; font-size: .95rem; color: var(--muted); background: transparent; border: 1px solid var(--border-hi); border-radius: 999px; padding: .6rem 1.1rem; cursor: pointer; transition: color .2s, background .2s, border-color .2s; display: inline-flex; align-items: center; gap: .55rem; }
-  .tab .k { font-family: var(--mono); font-size: .72rem; color: var(--dim); }
-  .tab:hover { color: var(--text); border-color: var(--mint); }
-  .tab[aria-selected="true"] { color: var(--bg-deep); background: var(--mint); border-color: var(--mint); }
-  .tab[aria-selected="true"] .k { color: rgba(7,16,12,.6); }
-  .sees-panel { display: grid; grid-template-columns: 1.35fr .65fr; gap: 2.5rem; align-items: start; }
-  .sees-panel[hidden] { display: none; }
-  .sees-media { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; background: var(--bg); }
-  .sees-media .chips { position: absolute; left: 1rem; bottom: 1rem; z-index: 4; display: flex; gap: .5rem; flex-wrap: wrap; }
-  .sees-media .shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, rgba(7,16,12,.7), transparent 40%); pointer-events: none; }
-  .sees-copy h3 { font-family: var(--display); font-stretch: 118%; font-weight: 800; font-size: 1.75rem; margin: .85rem 0 .9rem; }
-  .sees-copy p { color: var(--muted); }
-  .sees-copy ul { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--border); }
-  .sees-copy li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--border); font-size: .92rem; }
-  .sees-copy li span:first-child { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding-top: .15rem; }
-  .sees-foot { margin-top: 2.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .sees-foot p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 46rem; }
-  .sees-foot b { color: var(--text); font-weight: 600; }
-  .sees-copy .sees-cap { margin-top: 1rem; font-size: .85rem; color: var(--dim); }
-  @media (max-width: 54rem) { .sees-panel { grid-template-columns: 1fr; gap: 1.5rem; } }
-
-  /* ===== Report ===== */
-  .report { display: grid; grid-template-columns: .95fr 1.05fr; gap: 1.5rem; align-items: start; }
-  .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.4rem; }
-  .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
-  .panel-head span { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
-  .mapwrap { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 1400 / 1994; max-width: 30rem; margin: 0 auto; }
-  .mapwrap > img { width: 100%; height: 100%; object-fit: cover; }
-  .mapwrap > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .credit { font-size: .74rem; color: var(--dim); margin: .85rem 0 0; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 1.5rem; }
-  .stats div { background: var(--card); padding: 1rem 1rem 1.1rem; }
-  .stats b { display: block; white-space: nowrap; font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: clamp(1.35rem, 2.1vw, 1.9rem); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .stats small { display: block; color: var(--muted); font-size: .8rem; margin-top: .45rem; line-height: 1.3; }
-  @media (max-width: 40rem) { .stats { grid-template-columns: 1fr 1fr; } }
-  .findings { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
-  .findings li { background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
-  .findings .thumb { aspect-ratio: 4 / 3; overflow: hidden; }
-  .findings .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
-  .findings li:hover .thumb img { transform: scale(1.05); }
-  .findings .meta { padding: .8rem .9rem .95rem; }
-  .findings b { display: block; font-family: var(--mono); font-weight: 500; font-size: .85rem; }
-  .findings small { display: block; color: var(--muted); font-size: .84rem; margin: .2rem 0 .6rem; line-height: 1.35; }
-  .report-foot { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
-  .report-foot p { margin: 0; color: var(--muted); max-width: 46rem; font-size: .95rem; }
-  @media (max-width: 62rem) { .report { grid-template-columns: 1fr; } }
-  @media (max-width: 30rem) { .findings { grid-template-columns: 1fr; } }
-  /* Map overlay animation: the cart's path draws in, then each mark lands in order */
-  .js .map-overlay .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .js .map-overlay.play .draw { animation: draw 2.2s var(--ease-in-out) forwards; animation-delay: calc(var(--i, 0) * 60ms); }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .js .map-overlay .pop { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.2); }
-  .js .map-overlay.play .pop { animation: pop .55s var(--ease-out) forwards; animation-delay: calc(1.2s + var(--i, 0) * 35ms); }
-  @keyframes pop { to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .js .map-overlay .draw { stroke-dashoffset: 0; } .js .map-overlay .pop { opacity: 1; transform: none; } }
-
-  /* ===== Pilots ===== */
-  .track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; counter-reset: s; }
-  .track::before { content: ""; position: absolute; top: 1.1rem; left: 0; right: 0; height: 1px; background: var(--border); }
-  .track::after { content: ""; position: absolute; top: 1.1rem; left: 0; width: 100%; height: 1px; background: var(--mint); transform: scaleX(0); transform-origin: left; transition: transform 1.8s var(--ease-out) .2s; }
-  .track.in::after { transform: scaleX(1); }
-  .track li { counter-increment: s; position: relative; padding-top: 3.25rem; }
-  .track li::before { content: "0" counter(s); position: absolute; top: 0; left: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: .75rem; background: var(--bg-deep); border: 1px solid var(--border-hi); color: var(--mint); z-index: 1; }
-  .track h3 { margin-bottom: .5rem; }
-  .track p { color: var(--muted); font-size: .97rem; margin: 0; }
-  .terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-top: 4rem; }
-  .terms > div { background: var(--bg-deep); padding: 1.75rem; }
-  .terms h3 { font-family: var(--mono); font-weight: 500; font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); margin-bottom: .75rem; }
-  .terms p { margin: 0; }
+  /* Astra C: #sees */
+  #sees .tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  #sees .tab {
+    min-height: 46px; padding: .55rem 1.2rem; border-radius: 999px; border: 1px solid var(--border-hi);
+    font: 600 1rem/1.3 var(--body); color: var(--text); background: transparent; cursor: pointer;
+  }
+  #sees .tab:hover { border-color: var(--mint); }
+  #sees .tab[aria-selected="true"] { background: var(--mint); color: var(--bg-deep); border-color: var(--mint); }
+  #sees .sees-panel { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  #sees .sees-panel[hidden] { display: none; }
+  #sees figure { margin: 0; }
+  #sees .sees-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-md); }
+  #sees .sees-media video { position: absolute; inset: 0; object-fit: contain; }
+  #sees figcaption { color: var(--muted); font-size: .92rem; margin-top: .875rem; line-height: 1.45; text-wrap: balance; }
+  #sees .chip { white-space: normal; }
+  #sees .prov { border: 0; padding: 0; }
+  #sees h3 { font: 800 clamp(1.25rem, 2vw, 1.6rem)/1.2 var(--display); font-stretch: 118%; letter-spacing: -.02em; margin: 1rem 0; }
+  #sees .sees-copy p { text-wrap: pretty; margin: 0; }
+  #sees .sees-copy ul { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--border); }
+  #sees .sees-copy li {
+    display: grid; grid-template-columns: 5rem 1fr; align-items: baseline; gap: .5rem; padding: .9rem 0;
+    border-bottom: 1px solid var(--border); font-size: .98rem; line-height: 1.45;
+  }
+  #sees li span:first-child { font: 500 .75rem var(--mono); color: var(--mint); letter-spacing: .08em; text-transform: uppercase; }
+  #sees .sees-foot { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+  #sees .sees-foot p { margin: 0; color: var(--muted); font-size: .95rem; text-wrap: pretty; }
+  #sees .sees-foot b { color: var(--text); }
   @media (max-width: 54rem) {
-    .track { grid-template-columns: 1fr; gap: 0; }
-    .track::before, .track::after { top: 0; bottom: 0; left: 1.1rem; right: auto; width: 1px; height: auto; transform: scaleY(0); transform-origin: top; }
-    .track::before { transform: none; }
-    .track.in::after { transform: scaleY(1); }
-    .track li { padding: 0 0 2rem 3.5rem; }
-    .terms { grid-template-columns: 1fr; }
+    #sees .sees-panel { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    #sees .tab { flex: 1 1 auto; padding-inline: .55rem; font-size: .96rem; }
+    #sees h3 { margin-bottom: .6rem; }
+    #sees .sees-copy ul { margin-top: 1rem; }
+    #sees .sees-copy li { grid-template-columns: 4rem 1fr; padding-block: .75rem; }
+    #sees .sees-foot { margin-top: 1.25rem; padding: 0; border: 0; }
   }
 
-  /* ===== Roadmap ===== */
-  .roadmap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); }
-  .roadmap li { padding: 2rem 2rem 0 0; position: relative; }
-  .roadmap li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--border-hi); }
-  .roadmap li.now::before { background: var(--mint); box-shadow: 0 0 0 6px var(--mint-soft); animation: pulse 2s ease-in-out infinite; }
-  .roadmap time { display: block; font-family: var(--mono); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: .9rem; }
-  .roadmap li.now time { color: var(--mint); }
-  .roadmap h3 { font-size: 1.25rem; margin-bottom: .6rem; }
-  .roadmap p { color: var(--muted); margin: 0; font-size: .97rem; }
-  @media (max-width: 54rem) { .roadmap { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--border); } .roadmap li { padding: 0 0 2.25rem 1.75rem; } .roadmap li::before { top: .3rem; left: -5px; } }
+  /* Astra C: #report */
+  #report .section-head { gap: 1rem 2.5rem; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); }
+  #report .sample-grid { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+  #report .sample-card { display: block; border: 1px solid var(--border-hi); border-radius: var(--radius-md); overflow: hidden; }
+  #report .sample-card:hover { border-color: var(--mint); }
+  #report img { width: 100%; height: auto; }
+  #report .k { color: var(--mint); font: 500 .8rem var(--mono); letter-spacing: .1em; }
+  #report h3 { font: 800 clamp(1.6rem, 2.5vw, 2rem)/1.2 var(--display); font-stretch: 118%; margin: .6rem 0 .8rem; }
+  #report p { text-wrap: pretty; }
+  #report .sample-card-copy > p { margin: 0; }
+  #report .btn { margin-block: 1.5rem 1.75rem; }
+  #report .sample-card-copy .sample-note { color: var(--muted); border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: .93rem; }
+  @media (max-width: 64rem) {
+    #report .section-head, #report .sample-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; }
+    #report .sample-grid { align-items: start; }
+  }
+  @media (max-width: 54rem) {
+    #report .section-head, #report .sample-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    #report .sample-card-copy { display: grid; align-items: center; gap: .9rem; grid-template-columns: 1fr auto; }
+    #report h3 { grid-area: 1 / 1; margin: 0; }
+    #report .sample-card-copy > :is(p, a) { grid-column: 1 / -1; }
+    #report .btn { margin: .35rem 0; }
+    #report .sample-card-copy .sample-note { padding-top: .75rem; }
+  }
 
-  /* ===== FAQ ===== */
-  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; }
-  .faq details { border-bottom: 1px solid var(--border); }
-  .faq details:first-child { border-top: 1px solid var(--border); }
-  .faq summary { list-style: none; cursor: pointer; padding: 1.35rem 2.5rem 1.35rem 0; font-weight: 600; font-size: 1.08rem; position: relative; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: ""; position: absolute; right: .25rem; top: 50%; width: .8rem; height: .8rem; margin-top: -.4rem;
+  /* Astra C: #pilots */
+  #pilots h2 { font-size: clamp(1.8rem, 3.45vw, 2.8rem); }
+  #pilots .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  #pilots .path-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: clamp(1.2rem, 2.5vw, 2rem); }
+  #pilots .chip { background: none; border: 0; padding: 0; white-space: normal; font-size: .78rem; }
+  #pilots .path-card h3 { margin: .7rem 0 .25rem; font: 800 clamp(1.25rem, 2vw, 1.6rem)/1.2 var(--display); font-stretch: 118%; }
+  #pilots .path-for { color: var(--muted); margin: 0 0 1.15rem; font-size: 1rem; }
+  #pilots .path-steps { list-style: none; margin: 0; padding: 1.1rem 0 0; border-top: 1px solid var(--border-hi); counter-reset: p; display: grid; gap: .9rem; }
+  #pilots .path-steps li { counter-increment: p; display: grid; grid-template-columns: 2.1rem 1fr; align-items: baseline; line-height: 1.5; text-wrap: pretty; }
+  #pilots .path-steps li::before { content: "0" counter(p); font: 500 .88rem var(--mono); color: var(--muted); }
+  @media (min-width: 54.01rem) {
+    #pilots .path-steps li { min-height: 3em; }
+  }
+  #pilots .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-block: 2.5rem; }
+  #pilots .terms h3 { color: var(--mint); margin-bottom: .5rem; font-size: 1.16rem; }
+  #pilots .terms p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+  #pilots .pilot-close { border-top: 1px solid var(--border-hi); padding-top: 2rem; display: flex; gap: 2.5rem; align-items: center; justify-content: space-between; }
+  #pilots .path-both { margin: 0; max-width: 38rem; text-wrap: pretty; }
+  #pilots .pilot-actions { display: grid; grid-template-columns: repeat(2, max-content); margin: 0; }
+  @media (max-width: 64rem) {
+    #pilots .pilot-close { display: grid; gap: 1.5rem; }
+    #pilots .path-both { max-width: none; }
+  }
+  @media (max-width: 54rem) {
+    #pilots h2 { font-size: clamp(1.375rem, 6.4vw, 2.8rem); }
+    #pilots .paths { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    #pilots .chip { font-size: .72rem; letter-spacing: .06em; }
+    #pilots .path-card { padding: 1.1rem; }
+    #pilots .path-steps { gap: .65rem; font-size: 1rem; }
+    #pilots .terms { grid-template-columns: 1fr; gap: 1.25rem; margin-block: 1.75rem; }
+    #pilots .terms h3 { margin-bottom: .25rem; }
+    #pilots .pilot-close { padding-top: 1.5rem; gap: 1.25rem; }
+  }
+  @media (max-width: 34rem) {
+    #pilots .pilot-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+    #pilots .btn { font-size: .94rem; line-height: 1.25; padding: .8rem .65rem; text-align: center; text-wrap: balance; }
+    #pilots .btn svg { display: none; }
+  }
+
+  /* Astra C: #faq */
+  #faq .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 3rem; }
+  #faq details { border-bottom: 1px solid var(--border); }
+  #faq details:first-child { border-top: 1px solid var(--border); }
+  #faq summary { list-style: none; cursor: pointer; position: relative; padding: 1.15rem 2rem 1.15rem 0; font-weight: 600; font-size: 1.15rem; line-height: 1.4; min-height: 44px; }
+  #faq summary::-webkit-details-marker { display: none; }
+  #faq summary::after { content: ""; position: absolute; right: .25rem; top: 50%; width: .8rem; height: .8rem; margin-top: -.4rem;
     background: linear-gradient(var(--mint), var(--mint)) center / 100% 1.5px no-repeat, linear-gradient(var(--mint), var(--mint)) center / 1.5px 100% no-repeat; transition: transform .35s var(--ease-out); }
-  .faq details[open] summary::after { transform: rotate(135deg); }
-  .faq details p { color: var(--muted); margin: 0 0 1.35rem; max-width: 40rem; }
-  @media (max-width: 54rem) { .faq-grid { grid-template-columns: 1fr; gap: 2rem; } }
-
-  /* ===== About ===== */
-  .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: center; }
-  .about-card { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; background: radial-gradient(30rem 24rem at 30% 20%, rgba(95,227,161,.12), transparent 60%), var(--bg-deep); display: grid; place-items: center; }
-  .about-card .logo-mark { width: 46%; color: var(--text); opacity: .92; }
-  .about-card .place { position: absolute; left: 1rem; bottom: 1rem; }
-  .about-card .about-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .prose p { color: var(--muted); }
-  .prose p.big { color: var(--text); font-size: 1.25rem; line-height: 1.5; }
-  @media (max-width: 54rem) { .about-grid { grid-template-columns: 1fr; gap: 2.5rem; } .about-card { aspect-ratio: 16 / 10; } .about-card .logo-mark { width: 26%; } .about-card.has-photo { aspect-ratio: 4 / 5; width: 100%; max-width: 26rem; } }
-
-  /* ===== Contact ===== */
-  #contact { padding-top: 0; }
-  .cta-band { position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); min-height: 32rem; display: flex; align-items: flex-end; isolation: isolate; }
-  .cta-band .media { position: absolute; inset: 0; z-index: -2; }
-  .cta-band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(7,16,12,.95) 10%, rgba(7,16,12,.55) 55%, rgba(7,16,12,.25)), linear-gradient(90deg, rgba(7,16,12,.6), transparent 70%); }
-  .cta-inner { width: 100%; padding: clamp(1.75rem, 5vw, 3.5rem); display: grid; grid-template-columns: 1.2fr .8fr; gap: 2.5rem; align-items: end; }
-  .cta-inner h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); }
-  .cta-side { display: grid; gap: .7rem; }
-  .cta-side .fine { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
-  @media (max-width: 54rem) { .cta-inner { grid-template-columns: 1fr; } .cta-band { min-height: 36rem; } }
-
-  .sample-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; }
-  .sample-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); color: var(--text); text-decoration: none; transition: border-color .2s, transform .2s; }
-  .sample-card:hover { border-color: var(--mint); transform: translateY(-3px); }
-  .sample-card:focus-visible { outline: 2px solid var(--mint); outline-offset: 5px; }
-  .sample-card img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; border-bottom: 1px solid var(--border); background: var(--bg-deep); }
-  .sample-card-copy { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; }
-  .sample-card .k { color: var(--mint); font: .72rem var(--mono); letter-spacing: .08em; margin-bottom: .8rem; }
-  .sample-card h3 { font: 700 1.55rem var(--display); margin: 0 0 .65rem; }
-  .sample-card p { color: var(--muted); margin: 0 0 1.4rem; font-size: .95rem; }
-  .sample-card .sample-open { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); font-weight: 600; }
-  .sample-grid.one { grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 52.01rem) { .sample-grid.one .sample-card { flex-direction: row; } .sample-grid.one .sample-card img { width: 62%; border-bottom: 0; border-right: 1px solid var(--border); } }
-  .sample-note { color: var(--muted); font-size: .92rem; max-width: 57rem; margin: 1.6rem 0 0; }
-  .samples-intro { padding: calc(var(--nav-h) + 5rem) 0 3rem; }
-  .samples-intro h1 { max-width: 50rem; }
-  .samples-intro .lead { max-width: 46rem; }
-  .samples-page { padding-bottom: 5rem; }
-  .samples-back { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; }
-  .layer a.layer-tag { min-height: 44px; background: var(--bg-deep); color: var(--mint); text-decoration: none; }
-  .layer a.layer-tag:focus-visible { outline: 2px solid var(--mint); outline-offset: -4px; }
-  @media (max-width: 58rem) { .sample-grid { grid-template-columns: 1fr; } .sample-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sample-card img { height: 100%; border-bottom: 0; border-right: 1px solid var(--border); } }
-  @media (max-width: 36rem) { .sample-card { display: flex; } .sample-card img { height: auto; border-right: 0; border-bottom: 1px solid var(--border); } .samples-intro { padding-top: calc(var(--nav-h) + 3rem); } }
-  @media (prefers-reduced-motion: reduce) { .sample-card { transition: none; } .sample-card:hover { transform: none; } }
-  /* What we do strip (R4 2026-11-01) */
-  #what { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
-  #what h2 { font-size: clamp(1.7rem, 3.1vw, 2.6rem); max-width: 30ch; line-height: 1.12; }
-  #what .what-lead { max-width: 62ch; margin-top: .9rem; }
-  .what-cards { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
-  .what-card { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; display: flex; flex-direction: column; }
-  .what-card .sees-media { border: 0; border-radius: 0; border-bottom: 1px solid var(--border); }
-  .what-card .sees-media > img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .what-card .body { padding: 1.1rem 1.3rem 1.3rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
-  .what-card .body > .chip { align-self: flex-start; }
-  .what-card .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .what-card h3 { font-size: 1.2rem; margin: .2rem 0 0; }
-  .what-card p { margin: 0; color: var(--muted); }
-  .what-card .cap { margin-top: auto; padding-top: .5rem; font-size: .78rem; color: var(--dim); line-height: 1.45; }
-  @media (max-width: 58rem) { .what-cards { grid-template-columns: 1fr; } }
-  /* ===== R83 2026-12-05 roadmap as a trellis row: the low wire is the timeline, posts are the steps ===== */
-  .rm-row { position: relative; }
-  .rm-band { position: relative; aspect-ratio: 6 / 1; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
-  .rm-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .rm-now { position: absolute; left: 2.00%; top: 58.00%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 6px var(--mint-soft); animation: pulse 2s ease-in-out infinite; }
-  .rm-run { position: absolute; top: 58.00%; left: 2.00%; width: 9%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--mint), transparent); filter: drop-shadow(0 0 6px var(--mint)); opacity: 0; pointer-events: none; }
-  .rm-row.go .rm-run { animation: rm-wire 6s ease-in-out infinite; }
-  .rm-row.off .rm-run { animation-play-state: paused; }
-  @keyframes rm-wire { 0% { left: 2.00%; opacity: 0; } 8% { opacity: .95; } 58% { opacity: .95; } 66% { left: 68.00%; opacity: 0; } 100% { left: 68.00%; opacity: 0; } }
-  .rm-row .roadmap { border-top: 0; }
-  .rm-row .roadmap li::before { display: none; }
-  .rm-row .roadmap li { padding: 1.1rem 2rem 0 8%; }
-  .rm-hint { display: none; }
+  #faq details[open] summary::after { transform: rotate(135deg); }
+  #faq details[open] summary, #faq summary:hover { color: var(--mint); }
+  #faq details p { color: var(--muted); margin: 0 0 1.25rem; max-width: 38rem; text-wrap: pretty; }
   @media (max-width: 54rem) {
-    .rm-row { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * var(--gutter, 1.25rem)); scrollbar-width: none; }
-    .rm-row::-webkit-scrollbar { display: none; }
-    .rm-track { width: 312vw; padding: 0 var(--gutter, 1.25rem); box-sizing: content-box; }
-    .rm-row .roadmap { grid-template-columns: repeat(4, 1fr); border-left: 0; }
-    .rm-row .roadmap li { padding: .9rem 1.5rem 0 8%; scroll-snap-align: start; scroll-margin-left: var(--gutter, 1.25rem); }
-    .rm-hint { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 .9rem; padding-left: var(--gutter, 1.25rem); }
+    #faq .faq-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    #faq summary { padding-block: 1rem; font-size: 1.05rem; }
+    #faq details p { font-size: 1rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .rm-run { display: none; } .rm-now { animation: none; } }
-  /* ===== R83 2026-12-04 pilots v4 B: tractor kit / push cart cards ===== */
-  .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  .path-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; align-items: flex-start; }
-  .path-card h3 { margin: 1.1rem 0 .2rem; font-size: 1.45rem; }
-  .path-for { color: var(--muted); margin: 0 0 1.25rem; font-size: .97rem; }
-  .path-steps { list-style: none; margin: 0; padding: 0; counter-reset: p; display: grid; gap: 1rem; }
-  .path-steps li { counter-increment: p; position: relative; padding-left: 2.6rem; line-height: 1.5; }
-  .path-steps li::before { content: "0" counter(p); position: absolute; left: 0; top: .1rem; font-family: var(--mono); font-size: .75rem; color: var(--mint); border: 1px solid var(--border-hi); border-radius: 50%; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; }
-  .path-both { margin: 1.75rem 0 0; color: var(--muted); max-width: 46rem; }
-  .pilot-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
-  @media (max-width: 54rem) { .paths { grid-template-columns: 1fr; } }
 
   /* Platform: the two mounts and the specifications */
   #platform .hardware {
@@ -510,7 +519,86 @@
     #platform .specs:not(.is-folded) .specs-toggle::after { transform: rotate(135deg); }
     #platform .specs.is-folded dl { display: none; }
   }
+  /* R83 2026-12-11 pick: staging CSS for #roadmap, #about, #contact (kept current by Ryan) */
+  /* ===== Roadmap ===== */
+  .roadmap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); }
+  .roadmap li { padding: 2rem 2rem 0 0; position: relative; }
+  .roadmap li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--border-hi); }
+  .roadmap li.now::before { background: var(--mint); box-shadow: 0 0 0 6px var(--mint-soft); animation: pulse 2s ease-in-out infinite; }
+  .roadmap time { display: block; font-family: var(--mono); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: .9rem; }
+  .roadmap li.now time { color: var(--mint); }
+  .roadmap h3 { font-size: 1.25rem; margin-bottom: .6rem; }
+  .roadmap p { color: var(--muted); margin: 0; font-size: .97rem; }
+  @media (max-width: 54rem) { .roadmap { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--border); } .roadmap li { padding: 0 0 2.25rem 1.75rem; } .roadmap li::before { top: .3rem; left: -5px; } }
 
+  /* ===== About ===== */
+  .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: center; }
+  .about-card { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; background: radial-gradient(30rem 24rem at 30% 20%, rgba(95,227,161,.12), transparent 60%), var(--bg-deep); display: grid; place-items: center; }
+  .about-card .logo-mark { width: 46%; color: var(--text); opacity: .92; }
+  .about-card .place { position: absolute; left: 1rem; bottom: 1rem; }
+  .about-card .about-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .prose p { color: var(--muted); }
+  .prose p.big { color: var(--text); font-size: 1.25rem; line-height: 1.5; }
+  @media (max-width: 54rem) { .about-grid { grid-template-columns: 1fr; gap: 2.5rem; } .about-card { aspect-ratio: 16 / 10; } .about-card .logo-mark { width: 26%; } .about-card.has-photo { aspect-ratio: 4 / 5; width: 100%; max-width: 26rem; } }
+
+  /* ===== Contact ===== */
+  #contact { padding-top: 0; }
+  .cta-band { position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); min-height: 32rem; display: flex; align-items: flex-end; isolation: isolate; }
+  .cta-band .media { position: absolute; inset: 0; z-index: -2; }
+  .cta-band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(7,16,12,.95) 10%, rgba(7,16,12,.55) 55%, rgba(7,16,12,.25)), linear-gradient(90deg, rgba(7,16,12,.6), transparent 70%); }
+  .cta-inner { width: 100%; padding: clamp(1.75rem, 5vw, 3.5rem); display: grid; grid-template-columns: 1.2fr .8fr; gap: 2.5rem; align-items: end; }
+  .cta-inner h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); }
+  .cta-side { display: grid; gap: .7rem; }
+  .cta-side .fine { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
+  @media (max-width: 54rem) { .cta-inner { grid-template-columns: 1fr; } .cta-band { min-height: 36rem; } }
+
+  .sample-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; }
+  .sample-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); color: var(--text); text-decoration: none; transition: border-color .2s, transform .2s; }
+  .sample-card:hover { border-color: var(--mint); transform: translateY(-3px); }
+  .sample-card:focus-visible { outline: 2px solid var(--mint); outline-offset: 5px; }
+  .sample-card img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; border-bottom: 1px solid var(--border); background: var(--bg-deep); }
+  .sample-card-copy { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; }
+  .sample-card .k { color: var(--mint); font: .72rem var(--mono); letter-spacing: .08em; margin-bottom: .8rem; }
+  .sample-card h3 { font: 700 1.55rem var(--display); margin: 0 0 .65rem; }
+  .sample-card p { color: var(--muted); margin: 0 0 1.4rem; font-size: .95rem; }
+  .sample-card .sample-open { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); font-weight: 600; }
+  .sample-grid.one { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 52.01rem) { .sample-grid.one .sample-card { flex-direction: row; } .sample-grid.one .sample-card img { width: 62%; border-bottom: 0; border-right: 1px solid var(--border); } }
+  .sample-note { color: var(--muted); font-size: .92rem; max-width: 57rem; margin: 1.6rem 0 0; }
+  .samples-intro { padding: calc(var(--nav-h) + 5rem) 0 3rem; }
+  .samples-intro h1 { max-width: 50rem; }
+  .samples-intro .lead { max-width: 46rem; }
+  .samples-page { padding-bottom: 5rem; }
+  .samples-back { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+  .layer a.layer-tag { min-height: 44px; background: var(--bg-deep); color: var(--mint); text-decoration: none; }
+  .layer a.layer-tag:focus-visible { outline: 2px solid var(--mint); outline-offset: -4px; }
+  @media (max-width: 58rem) { .sample-grid { grid-template-columns: 1fr; } .sample-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sample-card img { height: 100%; border-bottom: 0; border-right: 1px solid var(--border); } }
+  @media (max-width: 36rem) { .sample-card { display: flex; } .sample-card img { height: auto; border-right: 0; border-bottom: 1px solid var(--border); } .samples-intro { padding-top: calc(var(--nav-h) + 3rem); } }
+  @media (prefers-reduced-motion: reduce) { .sample-card { transition: none; } .sample-card:hover { transform: none; } }
+  /* ===== R83 2026-12-05 roadmap as a trellis row: the low wire is the timeline, posts are the steps ===== */
+  .rm-row { position: relative; }
+  .rm-band { position: relative; aspect-ratio: 6 / 1; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
+  .rm-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rm-now { position: absolute; left: 2.00%; top: 58.00%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 6px var(--mint-soft); animation: pulse 2s ease-in-out infinite; }
+  .rm-run { position: absolute; top: 58.00%; left: 2.00%; width: 9%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--mint), transparent); filter: drop-shadow(0 0 6px var(--mint)); opacity: 0; pointer-events: none; }
+  .rm-row.go .rm-run { animation: rm-wire 6s ease-in-out infinite; }
+  .rm-row.off .rm-run { animation-play-state: paused; }
+  @keyframes rm-wire { 0% { left: 2.00%; opacity: 0; } 8% { opacity: .95; } 58% { opacity: .95; } 66% { left: 68.00%; opacity: 0; } 100% { left: 68.00%; opacity: 0; } }
+  .rm-row .roadmap { border-top: 0; }
+  .rm-row .roadmap li::before { display: none; }
+  .rm-row .roadmap li { padding: 1.1rem 2rem 0 8%; }
+  .rm-hint { display: none; }
+  @media (max-width: 54rem) {
+    .rm-row { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * var(--gutter, 1.25rem)); scrollbar-width: none; }
+    .rm-row::-webkit-scrollbar { display: none; }
+    .rm-track { width: 312vw; padding: 0 var(--gutter, 1.25rem); box-sizing: content-box; }
+    .rm-row .roadmap { grid-template-columns: repeat(4, 1fr); border-left: 0; }
+    .rm-row .roadmap li { padding: .9rem 1.5rem 0 8%; scroll-snap-align: start; scroll-margin-left: var(--gutter, 1.25rem); }
+    .rm-hint { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 .9rem; padding-left: var(--gutter, 1.25rem); }
+  }
+  @media (prefers-reduced-motion: reduce) { .rm-run { display: none; } .rm-now { animation: none; } }
+  .prose p { color: var(--muted); }
+  .prose p.big { color: var(--text); font-size: 1.25rem; line-height: 1.5; }
 </style>
 </head>
 
@@ -579,19 +667,20 @@
   </section>
 
   <!-- ========== Problem ========== -->
-  <section id="problem">
+  <section id="problem" class="home-section">
     <div class="wrap">
       <div class="section-head">
         <div class="reveal">
           <p class="eyebrow"><span class="num">01</span>The problem</p>
-          <h2>By the time a tree wilts, it may be too late to save.</h2>
+          <h2>By the time a tree wilts, <em>it may be too late to save.</em></h2>
         </div>
         <p class="lead reveal" style="--i:1">Gophers feed on roots underground and are rarely seen. The early sign above ground is a fresh mound.</p>
       </div>
       <div class="pass prob-pass" data-pass data-step="0">
         <div class="pass-grid">
-          <div>
-            <div class="pass-title"><span>What happens underground</span><span class="count" data-pass-count aria-live="polite" aria-atomic="true">1 of 3</span></div>
+          <div class="pass-title"><h3>What happens underground</h3><span class="count" data-pass-count aria-live="polite" aria-atomic="true">1 of 3</span></div>
+          <span class="pass-hint">Choose any step</span>
+          <div class="pass-viewer">
             <div class="pass-stage" id="prob-stage" role="region" aria-labelledby="prob-step-1">
               <div class="layer" data-step="0" aria-hidden="false">
                 <div class="prob-views">
@@ -611,10 +700,9 @@
             </div>
             <div class="pass-actions" data-pass-actions hidden>
               <button type="button" data-pass-prev disabled aria-controls="prob-stage">Previous</button>
-              <span class="pass-hint">Choose any step</span>
+              <span class="pass-schematic-note">Illustration, not to scale</span>
               <button type="button" data-pass-next aria-controls="prob-stage">Next</button>
             </div>
-            <p class="pass-schematic-note">Illustration, not to scale</p>
           </div>
           <ol class="pass-steps" data-pass-steps aria-label="Stages of gopher damage">
             <li class="on"><button class="pass-step" type="button" id="prob-step-1" data-pass-select="0" aria-controls="prob-stage" aria-pressed="true" disabled><span class="k">01</span><span class="pass-step-title">A fresh mound</span><span class="pass-step-copy">A gopher pushes up a fresh mound beside the row. The young tree's roots are still whole.</span></button></li>
@@ -633,68 +721,69 @@
         <div>
           <h3>Found late</h3>
           <figure class="prob-q"><blockquote>&ldquo;Sometimes it&rsquo;s weeks before I go to that very corner of the orchard.&rdquo;</blockquote><figcaption>Paynters Fruit Market</figcaption></figure>
-          <figure class="prob-q"><blockquote>&ldquo;You think you found them, and then you don&rsquo;t find them. They do kill the whole plant.&rdquo;</blockquote><figcaption>Waldhof Family Estate</figcaption></figure>
         </div>
         <div>
           <h3>Young trees die</h3>
-          <figure class="prob-q"><blockquote>&ldquo;I&rsquo;ve seen blocks where there&rsquo;s three or four trees all in a row dead, and then you just go and you pull them out.&rdquo;</blockquote><figcaption>Gatzke Orchard</figcaption></figure>
           <figure class="prob-q"><blockquote>&ldquo;Usually it&rsquo;s on the younger plants. Root damage, and then you can&rsquo;t ever get a plant established.&rdquo;</blockquote><figcaption>Intrigue Wines</figcaption></figure>
         </div>
         <div>
           <h3>It never ends</h3>
-          <figure class="prob-q"><blockquote>&ldquo;I try and pick up any information on trying to control the gophers, and nobody has an answer.&rdquo;</blockquote><figcaption>Paynters Fruit Market</figcaption></figure>
           <figure class="prob-q"><blockquote>&ldquo;I&rsquo;ve caught about 500&hellip; You need to do it daily to be on the ball.&rdquo;</blockquote><figcaption>Waldhof Family Estate</figcaption></figure>
         </div>
       </div>
-      <p class="prob-close reveal">Today, scouting a block means walking it.</p>
     </div>
   </section>
 
   <!-- ========== What we do (R4 2026-11-01) ========== -->
-  <section id="what" class="band" aria-labelledby="what-title">
+  <section id="what" class="band home-section" aria-labelledby="what-title">
     <div class="wrap">
-      <div class="reveal">
-        <p class="eyebrow"><span class="num">02</span>What we do</p>
-        <h2 id="what-title">Row-by-row field data, checked by a person.</h2>
-        <p class="lead what-lead">We collect it with a human-pushed sensor cart. Its cameras record each row it passes; early prototype models flag possible gopher mounds, and a person confirms what goes in a report. A leaf scanner is in bench testing.</p>
+      <div class="section-head">
+        <div class="reveal">
+          <p class="eyebrow"><span class="num">02</span>What we do</p>
+          <h2 id="what-title">Row-by-row field data, <em>checked by a person.</em></h2>
+        </div>
+        <p class="lead reveal" style="--i:1">We collect it with a human-pushed sensor cart. A leaf scanner is in bench testing.</p>
       </div>
       <ul class="what-cards">
         <li class="what-card reveal" style="--i:0">
+          <h3><a class="what-more" href="/gopher/" title="Gopher scouting">Gopher mounds <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
           <div class="sees-media" data-clip="mounds-week-b">
             <img src="/assets/media/mounds-week-b/mounds-week-b-poster.webp" width="1280" height="720" loading="lazy" alt="A cart ground camera frame with a prototype model box on a gopher mound">
-            <div class="shade"></div>
           </div>
           <div class="body">
-            <div class="tags"><span class="chip mint"><span class="dot"></span>Prototype model</span><span class="chip prov model-reviewed">Model output, checked by a person</span></div>
-            <h3>Gopher mounds</h3>
+            <span class="chip mint"><span class="dot"></span>Prototype model</span>
             <p>Ground cameras record each row. An early model flags frames that may show mounds; a person confirms or rejects each one before it counts.</p>
-            <p class="cap">Okanagan orchard, October 2026. Model output; prototype, not validated. Demo-only model, trained on footage that includes this pass.</p>
-            <a class="what-more" href="/gopher/">Gopher scouting <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <div class="caption">
+              <span class="chip prov model-reviewed">Model output, checked by a person</span>
+              <p class="cap">Okanagan orchard, October 2026. Model output; prototype, not validated. Demo-only model, trained on footage that includes this pass.</p>
+            </div>
           </div>
         </li>
         <li class="what-card reveal" style="--i:1">
+          <h3><a class="what-more" href="/under-row-weeder/">Under-row weeder <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
           <div class="sees-media">
             <video data-inview muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-tile/weeder-tile-poster.webp" aria-label="A vineyard row seen from the cart, with the prototype weeder model's outlines on trunks, posts and drip line"><source src="/assets/media/weeder-tile/weeder-tile-720.webm" type="video/webm"><source src="/assets/media/weeder-tile/weeder-tile-720.mp4" type="video/mp4"></video>
-            <div class="shade"></div>
           </div>
           <div class="body">
-            <div class="tags"><span class="chip amber"><span class="dot"></span>In development</span><span class="chip prov model-unreviewed">Model output, not yet checked</span></div>
-            <h3>Under-row weeder</h3>
+            <span class="chip amber"><span class="dot"></span>In development</span>
             <p>A tractor-mounted, vision-guided under-row weeding kit, in development. First grower pilots are planned for spring 2027.</p>
-            <p class="cap">What an under-row weeder has to see and avoid: our prototype weeder model in training outlines trunks (yellow), posts (green) and drip line (blue). Okanagan vineyard, November 2026, a farm in its training footage. Not validated.</p>
-            <a class="what-more" href="/under-row-weeder/">Under-row weeder <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <div class="caption">
+              <span class="chip prov model-unreviewed">Model output, not yet checked</span>
+              <p class="cap">What an under-row weeder has to see and avoid: our prototype weeder model in training outlines trunks (yellow), posts (green) and drip line (blue). Okanagan vineyard, November 2026, a farm in its training footage. Not validated.</p>
+            </div>
           </div>
         </li>
         <li class="what-card reveal" style="--i:2">
+          <h3><a class="what-more" href="/leaf-scanner/">Leaf scanner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
           <div class="sees-media">
             <img src="/assets/leaf-spectrum-2026-10.svg" width="1200" height="675" loading="lazy" alt="Chart of one apple leaf's relative reflectance across 18 bands from 410 to 940 nanometres, read on the bench">
           </div>
           <div class="body">
             <span class="chip amber"><span class="dot"></span>Bench prototype</span>
-            <h3>Leaf scanner</h3>
             <p>Reads relative leaf reflectance across 18 bands, 410&ndash;940 nm. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027.</p>
-            <p class="cap">One apple leaf, bench reading, October 2026. Raw relative reflectance.</p>
-            <a class="what-more" href="/leaf-scanner/">Leaf scanner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <div class="caption">
+              <p class="cap">One apple leaf, bench reading, October 2026. Raw relative reflectance.</p>
+            </div>
           </div>
         </li>
       </ul>
@@ -813,52 +902,52 @@
   <!-- ========== What the cart sees ==========
        Each tab plays the first publishable clip in its category from clips.json.
        Production only shows clips marked public with a known label source. -->
-  <section id="sees" class="band">
+  <section id="sees" class="band home-section">
     <div class="wrap">
       <div class="section-head">
         <div class="reveal">
           <p class="eyebrow"><span class="num">04</span>What the cart sees</p>
-          <h2>What the cameras are learning to find.</h2>
+          <h2>What the cameras <em>are learning to find.</em></h2>
         </div>
         <p class="lead reveal" style="--i:1">Our first models rank gopher-mound frames and test box detection. Under-row weeder vision is in development; canopy work is on the roadmap.</p>
       </div>
 
       <div class="tabs reveal" role="tablist" aria-label="Finding types">
-        <button class="tab" role="tab" id="tab-gophers" aria-controls="panel-gophers" aria-selected="true"><span class="k">A</span>Gopher mounds</button>
-        <button class="tab" role="tab" id="tab-stakes" aria-controls="panel-stakes" aria-selected="false" tabindex="-1"><span class="k">B</span>Under-row weeder</button>
+        <button class="tab" role="tab" id="tab-gophers" aria-controls="panel-gophers" aria-selected="true">Gopher mounds</button>
+        <button class="tab" role="tab" id="tab-stakes" aria-controls="panel-stakes" aria-selected="false" tabindex="-1">Under-row weeder</button>
       </div>
 
       <div class="sees-panel reveal" role="tabpanel" id="panel-gophers" aria-labelledby="tab-gophers">
-        <div class="sees-media">
-          <video data-inview muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/sees-drive/sees-drive-poster.webp" aria-label="Cart camera driving steadily down an orchard row; the gopher mounds carry boxes a person drew, coloured by age: about a week (amber) or old (blue)"><source src="/assets/media/sees-drive/sees-drive-720.webm" type="video/webm"><source src="/assets/media/sees-drive/sees-drive-720.mp4" type="video/mp4"></video>
-        </div>
+        <figure>
+          <div class="sees-media">
+            <video data-inview muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/sees-drive/sees-drive-poster.webp" aria-label="Cart camera driving steadily down an orchard row; the gopher mounds carry boxes a person drew, coloured by age: about a week (amber) or old (blue)"><source src="/assets/media/sees-drive/sees-drive-720.webm" type="video/webm"><source src="/assets/media/sees-drive/sees-drive-720.mp4" type="video/mp4"></video>
+          </div>
+          <figcaption>Boxes drawn by a person on one frame every half second, and moved smoothly between those frames. One pass, Nov 2026.</figcaption>
+        </figure>
         <div class="sees-copy">
           <span class="chip mint"><span class="dot"></span>Reviewed by a person</span>
           <h3>Gopher mounds</h3>
           <p>One steady pass down an orchard row. Each box is a mound a person marked, coloured by age the way the sample report shows it. Gopher detection itself is still a prototype; field accuracy has not been validated.</p>
           <ul>
-            <li><span>Boxes</span><span>Reviewed by a person</span></li>
             <li><span>Ages</span><span>Fresh, about a week, old</span></li>
             <li><span>Model</span><span>Prototype, in training on our field data</span></li>
           </ul>
-          <p class="sees-cap">Boxes drawn by a person on one frame every half second, and moved smoothly between those frames. One pass, Nov 2026.</p>
         </div>
       </div>
 
       <div class="sees-panel" role="tabpanel" id="panel-stakes" aria-labelledby="tab-stakes" hidden>
-        <div class="sees-media">
-          <video data-inview muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-vision/weeder-vision-poster.webp" aria-label="A vineyard row seen from the cart, with the prototype weeder model's outlines on trunks, posts and drip line"><source src="/assets/media/weeder-vision/weeder-vision-720.webm" type="video/webm"><source src="/assets/media/weeder-vision/weeder-vision-720.mp4" type="video/mp4"></video>
-          <div class="shade"></div>
-          <div class="chips"><span class="chip prov model-unreviewed">Model output, not yet checked</span></div>
-        </div>
+        <figure>
+          <div class="sees-media">
+            <video data-inview muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-vision/weeder-vision-poster.webp" aria-label="A vineyard row seen from the cart, with the prototype weeder model's outlines on trunks, posts and drip line"><source src="/assets/media/weeder-vision/weeder-vision-720.webm" type="video/webm"><source src="/assets/media/weeder-vision/weeder-vision-720.mp4" type="video/mp4"></video>
+          </div>
+          <figcaption><span class="chip prov model-unreviewed">Model output, not yet checked</span></figcaption>
+        </figure>
         <div class="sees-copy">
           <span class="chip amber"><span class="dot"></span>In development</span>
           <h3>Under-row weeder</h3>
           <p>An under-row weeder has to see what not to hit: trunks, posts, sprinkler stakes, irrigation lines and emitters. Our tractor-mounted, vision-guided weeding kit is in development; first grower pilots are planned for spring 2027.</p>
           <ul>
-            <li><span>Focus</span><span>Trunks, posts, stakes, lines and emitters</span></li>
             <li><span>Model</span><span>Prototype in training, not validated</span></li>
-            <li><span>Pilots</span><span>Planned for spring 2027</span></li>
           </ul>
         </div>
       </div>
@@ -870,49 +959,40 @@
   </section>
 
   <!-- ========== Sample reports ========== -->
-  <section id="report">
+  <section id="report" class="home-section">
     <div class="wrap">
       <div class="section-head">
-        <div><p class="eyebrow"><span class="num">05</span>What you get back</p><h2>From a field visit to a report you can use.</h2></div>
-        <p class="lead">Explore a ground scouting report from two visits: row maps, marked mounds and camera photos, brought together in one view.</p>
+        <div><p class="eyebrow"><span class="num">05</span>What you get back</p><h2>From a field visit <em>to a report you can use.</em></h2></div>
+        <p class="lead">This is an anonymous copy of a real field report. Findings are leads to check on the ground.</p>
       </div>
-      <div class="sample-grid one">
-        <a class="sample-card" href="/sample-report/">
+      <div class="sample-grid">
+        <a class="sample-card" href="/sample-report/" aria-label="Explore this report">
           <img src="/assets/media/report-stills/sample-farm.webp" width="1440" height="900" loading="lazy" alt="Orchard A sample report: the row map with marked mounds on the aerial photo">
-          <div class="sample-card-copy"><span class="k">OCT + NOV 2026</span><h3>Orchard A</h3>
-            <p>A ground scouting report from two visits, with an interactive row map, a visit-to-visit compare and 130 camera photos.</p>
-            <span class="sample-open">Explore this report <span aria-hidden="true">&#8599;</span></span>
-          </div>
         </a>
+        <div class="sample-card-copy">
+          <span class="k">OCT + NOV 2026</span>
+          <h3>Orchard A</h3>
+          <p>A ground scouting report from two visits, with an interactive row map, a visit-to-visit compare and 130 camera photos.</p>
+          <a class="btn primary" href="/sample-report/">Open the sample report <span aria-hidden="true">&#8594;</span></a>
+          <p class="sample-note">The grower's name and geographic coordinates have been removed and the rows renumbered. The map shows the scanned rows on a 2018 public aerial photo, rotated and cropped to the scanned block.</p>
+        </div>
       </div>
-      <p class="sample-note">This is an anonymous copy of a real field report. The grower's name and geographic coordinates have been removed and the rows renumbered. The map shows the scanned rows on a 2018 public aerial photo, rotated and cropped to the scanned block. Findings are leads to check on the ground.</p>
-      <div class="report-foot"><a class="btn ghost" href="/sample-report/">Open the sample report <span aria-hidden="true">&#8594;</span></a></div>
     </div>
   </section>
 
   <!-- ========== Pilots ========== -->
-  <section id="pilots" class="band">
+  <section id="pilots" class="band home-section">
     <div class="wrap">
       <div class="section-head">
         <div class="reveal">
           <p class="eyebrow"><span class="num">06</span>Pilots</p>
-          <h2>One kit on your tractor, or the cart in your rows.</h2>
+          <h2>The cart in your rows, <em>or one kit on your tractor.</em></h2>
         </div>
         <p class="lead reveal" style="--i:1">Field demos run today with our push cart. For the spring 2027 pilots, we bring one kit from farm to farm and fit it to the tractor you already run; smaller farms keep the cart.</p>
       </div>
 
       <div class="paths">
         <article class="path-card reveal">
-          <span class="chip amber"><span class="dot"></span>In development &middot; pilots spring 2027</span>
-          <h3>On your tractor</h3>
-          <p class="path-for">Medium and larger farms</p>
-          <ol class="path-steps">
-            <li>We bring the kit to your farm and fit it to your tractor and the under-row weeder you already use.</li>
-            <li>Your driver makes your usual weeding passes. The same passes record your gopher map.</li>
-            <li>When your passes are done, we take the kit off and move it to the next farm. You don't buy or store any hardware.</li>
-          </ol>
-        </article>
-        <article class="path-card reveal" style="--i:1">
           <span class="chip mint"><span class="dot"></span>In use now</span>
           <h3>In your rows</h3>
           <p class="path-for">Smaller farms</p>
@@ -922,19 +1002,29 @@
             <li>We're upgrading the cart to carry the same sensors as the tractor kit.</li>
           </ol>
         </article>
+        <article class="path-card reveal" style="--i:1">
+          <span class="chip amber"><span class="dot"></span>In development &middot; pilots spring 2027</span>
+          <h3>On your tractor</h3>
+          <p class="path-for">Medium and larger farms</p>
+          <ol class="path-steps">
+            <li>We bring the kit to your farm and fit it to your tractor and the under-row weeder you already use.</li>
+            <li>Your driver makes your usual weeding passes. The same passes record your gopher map.</li>
+            <li>When your passes are done, we take the kit off and move it to the next farm. You don't buy or store any hardware.</li>
+          </ol>
+        </article>
       </div>
-      <p class="path-both reveal">Either way, a person checks every mound before it reaches your report: a map of your block with each mound's photo and age.</p>
-
-      <div class="actions pilot-actions reveal">
-        <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe5dzY7OfdAvxtrpBQ2OQt7nHWoGa4omEySV5xiUur_IMOnBg/viewform" target="_blank" rel="noopener">Book a free field demo
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost" href="/sample-report/">Open the sample report</a>
-      </div>
-
       <div class="terms reveal">
         <div><h3>Cost</h3><p>Field demos are free. If a pilot follows, we agree its terms with you in writing first.</p></div>
         <div><h3>Your data</h3><p>You own the raw data collected on your land. We keep a copy to train our detection models, and delete it after training if you ask.</p></div>
         <div><h3>Disruption</h3><p>On a tractor, the kit rides along on passes you already make. With the cart, we walk the rows you choose, and the cart doesn't touch trees or vines.</p></div>
+      </div>
+      <div class="pilot-close reveal">
+        <p class="path-both">Either way, a person checks every mound before it reaches your report: a map of your block with each mound's photo and age.</p>
+        <div class="actions pilot-actions">
+          <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe5dzY7OfdAvxtrpBQ2OQt7nHWoGa4omEySV5xiUur_IMOnBg/viewform" target="_blank" rel="noopener">Book a free field demo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="/sample-report/">Open the sample report</a>
+        </div>
       </div>
     </div>
   </section>
@@ -976,11 +1066,11 @@
   </section>
 
   <!-- ========== FAQ ========== -->
-  <section id="faq" class="band">
+  <section id="faq" class="band home-section">
     <div class="wrap faq-grid">
       <div class="reveal">
         <p class="eyebrow"><span class="num">08</span>FAQ</p>
-        <h2>Questions growers ask.</h2>
+        <h2>Questions <em>growers ask.</em></h2>
       </div>
       <div class="faq reveal" style="--i:1">
         <details><summary>Can't I just walk the rows myself?</summary><p>You can, and that's how it's done today. The cart records every row it passes, so your report puts each checked mound on a map with its photo, and you can head straight to them.</p></details>
