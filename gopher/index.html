@@ -44,57 +44,75 @@
 </header>
 
 <main id="main" class="page-top">
-  <section class="gp-intro" id="intro">
+  <section id="intro">
     <div class="wrap gp-hero">
-      <div>
-      <p class="eyebrow">Gopher scouting</p>
-      <h1 class="gp-h1">Gopher mounds, row by row</h1>
-      <p class="lead">The cart's cameras record each row it passes, and we mark mounds as it goes. Each mark lands on the report map with its row, its distance along the row and, where the camera caught it, a photo.</p>
-      <div class="gp-actions"><a class="btn primary" href="/sample-report/">Open the sample report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      <div class="gp-heading">
+        <p class="eyebrow">Gopher scouting</p>
+        <h1>Gopher mounds, <em>row by row</em></h1>
       </div>
-      <figure class="clump-fig reveal">
+      <figure class="clump-fig">
         <video class="clump-video" muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/gopher-clump/gopher-clump-poster.webp" aria-label="Cart camera driving down an orchard row past a dense patch of gopher mounds, each mound boxed">
           <source src="/assets/media/gopher-clump/gopher-clump-720.webm" type="video/webm">
           <source src="/assets/media/gopher-clump/gopher-clump-720.mp4" type="video/mp4">
         </video>
-        <figcaption>Boxes drawn by a person on one frame every half second, and moved smoothly between those frames. One pass, Nov 2026.</figcaption>
+        <figcaption><span>One pass, Nov 2026.</span> Boxes drawn by a person on one frame every half second, and moved smoothly between those frames.</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section class="strip-sec" id="strip">
-    <div class="wrap">
-      <p class="eyebrow">From the footage</p>
-      <h2 class="strip-h">From the row to the report</h2>
-      <div class="strip" data-play>
-        <figure style="--i:0">
-          <div class="strip-frame"><img src="/assets/media/gopher-strip/mound37-photo.webp" width="1280" height="800" loading="lazy" alt="Cart camera frame of an orchard row: a fresh gopher mound boxed and labelled fresh, and a mound about a week old boxed further along the row"><span class="strip-box plain" style="left:36.37%;top:35.73%;width:20.15%;height:11.15%"><i>about a week</i></span><span class="strip-box" style="left:43.94%;top:61.44%;width:24.93%;height:27.04%"><i>fresh</i></span></div>
-          <p class="strip-k"><span>01</span>Camera frame</p>
-          <p class="strip-t">A frame from the cart's camera, taken where we marked a mound.</p>
-        </figure>
-        <div class="arrow a1" aria-hidden="true">&rarr;</div>
-        <figure style="--i:1">
-          <a class="strip-map" href="/sample-report/#/spot/156" aria-label="Open the sample report map"><img src="/assets/media/gopher-strip/mound37-map.webp" width="640" height="400" loading="lazy" alt="The sample report's map: Mound 37 on the aerial photo, near the north end of row 06"></a>
-          <p class="strip-k"><span>02</span>The mark</p>
-          <p class="strip-t">Mound 37 on the report map: row 06, about 10 m from the north end.</p>
-        </figure>
-        <div class="arrow a2" aria-hidden="true">&rarr;</div>
-        <figure style="--i:2">
-          <a class="strip-card" href="/sample-report/#/spot/156"><img src="/assets/media/gopher-strip/mound37-photo-t.webp" width="320" height="200" loading="lazy" alt=""><span><strong>Mound 37</strong><span class="meta">Row 06 &middot; about 10 m from the north end</span><span class="badge">New this visit</span></span></a>
-          <p class="strip-k"><span>03</span>The report</p>
-          <p class="strip-t">Mound 37 in the sample report, with this photo.</p>
-          <a class="btn primary" href="/sample-report/">Open the sample report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        </figure>
+      <div class="gp-copy">
+        <p class="lead">The cart's cameras record each row it passes, and we mark mounds as it goes. Each mark lands on the report map with its row, its distance along the row and, where the camera caught it, a photo.</p>
+        <a class="btn primary" href="/sample-report/">Open the sample report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
   </section>
 
-  <section class="gp-reports" id="reports">
+  <section id="strip">
     <div class="wrap">
-      <p class="eyebrow">Sample report</p>
-      <h2>Open the full report</h2>
-      <p class="lead">An anonymous copy of a real field report. The grower's name and geographic coordinates have been removed.</p>
-      <ul class="gp-report-list"><li><a href="/sample-report/">Orchard A, two visits<span>Oct + Nov 2026</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul>
+      <h2>From the row <em>to the report</em></h2>
+      <div class="strip" data-play>
+        <figure>
+          <h3><span>01</span>Camera frame</h3>
+          <div class="strip-frame">
+            <img src="/assets/media/gopher-strip/mound37-photo.webp" width="1280" height="800" loading="lazy" alt="Cart camera frame of an orchard row: a fresh gopher mound boxed and labelled fresh, and a mound about a week old boxed further along the row">
+            <span class="strip-box plain" style="left:36.37%;top:35.73%;width:20.15%;height:11.15%"><i>about a week</i></span>
+            <span class="strip-box" style="left:43.94%;top:61.44%;width:24.93%;height:27.04%"><i>fresh</i></span>
+          </div>
+          <figcaption>A frame from the cart's camera, taken where we marked a mound.</figcaption>
+        </figure>
+        <figure>
+          <h3><span>02</span>The mark</h3>
+          <a class="strip-map" href="/sample-report/#/spot/156" aria-label="Open the sample report map">
+            <img src="/assets/media/gopher-strip/mound37-map.webp" width="640" height="400" loading="lazy" alt="The sample report's map: Mound 37 on the aerial photo, near the north end of row 06">
+            <span><strong>Mound 37</strong> on the report map.</span>
+          </a>
+        </figure>
+        <figure>
+          <h3><span>03</span>The report</h3>
+          <a class="strip-card" href="/sample-report/#/spot/156">
+            <img src="/assets/media/gopher-strip/mound37-photo-t.webp" width="320" height="200" loading="lazy" alt="">
+            <span>
+              <strong>Mound 37</strong>
+              <span class="meta">Row 06 &middot; about 10 m from the north end</span>
+              <span class="badge">New this visit</span>
+            </span>
+          </a>
+          <figcaption>Mound 37 in the sample report, with this photo.</figcaption>
+        </figure>
+      </div>
+      <a class="strip-link" href="/sample-report/">Open the sample report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+
+  <section id="reports">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Sample report</p>
+        <h2>Open the full report</h2>
+        <p class="lead">An anonymous copy of a real field report. The grower's name and geographic coordinates have been removed.</p>
+      </div>
+      <a class="gp-report" href="/sample-report/">
+        <strong>Orchard A, two visits</strong>
+        <span>Oct + Nov 2026</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
     </div>
   </section>
 </main>
