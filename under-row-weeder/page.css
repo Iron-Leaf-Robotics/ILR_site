@@ -18,6 +18,9 @@ html.wcv-lock, html.wcv-lock body { overflow: hidden; }
 #weeder .wd-video { width: 100%; height: auto; border-radius: var(--radius-md); background: #000; }
 #weeder figcaption, #weeder .wd-note { color: var(--muted); margin: .75rem 0 0; font-size: .97rem; line-height: 1.5; text-wrap: pretty; }
 #weeder .wd-key { display: inline-block; color: var(--text); }
+/* R83 2026-12-12 (Ryan picked weeder C): on phones the inline-block key forced a short line ("from a farm in its");
+   put the key on its own line there so the sentence before it wraps normally. */
+@media (max-width: 640px) { #weeder .wd-key { display: block; } }
 #weeder strong { font-weight: 600; color: var(--text); }
 #weeder .wd-concept {
   position: absolute; z-index: 3; left: .75rem; top: .75rem;
