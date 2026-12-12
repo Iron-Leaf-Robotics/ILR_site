@@ -1,35 +1,81 @@
-/* R83 G5 leaf scanner page. */
-.lf-sec { padding-top: 0; }
-.lf-h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.02; letter-spacing: -.025em; margin: .6rem 0 0; }
-.lf-text .eyebrow { margin-bottom: .9rem; }
-.lf-text p:not(.eyebrow) { color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.6; max-width: 38rem; margin: 1.2rem 0 0; }
-.lf-fig { margin: clamp(2rem, 4vw, 3rem) 0 0; }
-.lf-fig .chart { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: clamp(.6rem, 2vw, 1.4rem); }
-.lf-fig img { display: block; width: 100%; height: auto; }
-.lf-fig figcaption { color: var(--dim); font: .85rem var(--mono); margin-top: .8rem; }
-.lf-side { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
-.lf-side .lf-fig { margin-top: 0; }
-.lf-links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: clamp(2rem, 4vw, 3rem); }
-@media (max-width: 52rem) { .lf-side { grid-template-columns: minmax(0, 1fr); } }
+/* Astra C: #leaf */
+#leaf {
+  --lf-gap: clamp(2rem, 4vw, 3.5rem);
+  padding: 0 0 var(--lf-gap);
+  line-height: 1.5;
+}
+#leaf p, #leaf figure { margin: 0; }
+#leaf p, #leaf li, #leaf figcaption { text-wrap: pretty; }
+#leaf p:not(.eyebrow), #leaf ul, #leaf figcaption { color: var(--muted); }
+#leaf .eyebrow { margin-bottom: .75rem; letter-spacing: .1em; }
+#leaf h1 { font-size: clamp(2.4rem, 4.65vw, 4.125rem); }
+#leaf h2 { max-width: none; font-size: clamp(1.625rem, 2.7vw, 2.375rem); line-height: 1.12; }
+#leaf .lf-intro, #leaf .lf-proj, #leaf .lf-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--lf-gap);
+}
+#leaf .lf-intro { align-items: center; row-gap: 1.25rem; }
+#leaf .lf-intro .eyebrow { flex-wrap: wrap; margin-bottom: .5rem; }
+#leaf .lf-intro a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .32em; }
+#leaf .lf-intro a:hover { color: var(--mint-hi); }
+#leaf .lf-intro .lead { color: var(--text); font-weight: 500; margin-bottom: .5rem; }
 
-/* R83 G5 projection (override 2026-11-15) */
-.lf-tag { display: inline-flex; align-items: center; gap: .5rem; font: 500 .74rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mint); border: 1px solid var(--mint); border-radius: 999px; padding: .3rem .7rem; margin: 0 0 .8rem; }
-.lf-tag.proj { color: var(--amber); border-color: var(--amber); border-style: dashed; }
-.lf-proj { border-top: 1px solid var(--border); margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2.5rem, 5vw, 4rem); }
-.lf-proj h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.08; letter-spacing: -.015em; margin: .4rem 0 0; max-width: 22ch; }
-.lf-proj .chart { border-style: dashed; border-color: rgba(229,199,90,.45); }
-.lf-bands { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; max-width: 48rem; }
-.lf-bands li { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .8rem 1rem; color: var(--muted); }
-.lf-bands b { display: block; font: 500 .8rem var(--mono); color: var(--amber); margin-bottom: .2rem; }
-.lf-h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: clamp(2rem, 4vw, 3rem) 0 0; }
-.lf-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; margin-top: 1.8rem; }
-.lf-compare .col { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.2rem 1.3rem; }
-.lf-compare .col.proj { border-style: dashed; border-color: rgba(229,199,90,.45); }
-.lf-compare h3 { font-size: 1.15rem; margin: 0 0 .6rem; }
-.lf-compare ul { margin: 0; padding-left: 1.1rem; color: var(--muted); line-height: 1.55; }
-.lf-compare li + li { margin-top: .5rem; }
-.lf-compare b { color: var(--text); font-weight: 600; }
-.lf-note { color: var(--dim); font-size: .95rem; margin: 1rem 0 0; max-width: 48rem; }
-.lf-projcard { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding: 1.2rem 1.4rem; border: 1px dashed rgba(229,199,90,.55); border-radius: var(--radius-md); color: var(--text); text-decoration: none; max-width: 48rem; }
-.lf-projcard span { color: var(--muted); display: block; margin-top: .2rem; }
-.lf-projcard svg { width: 1.1rem; height: 1.1rem; color: var(--amber); flex: none; }
+#leaf .lf-proj {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  row-gap: 1.25rem;
+  margin-block: var(--lf-gap);
+  padding-block: var(--lf-gap);
+  border-block: 1px solid var(--border);
+}
+#leaf .lf-proj .eyebrow, #leaf .lf-planned .eyebrow { color: var(--amber); }
+#leaf .lf-proj h2 em { display: block; }
+#leaf .lf-description p + p { margin-top: 1rem; }
+#leaf .lf-description p:first-child { color: var(--text); font-size: 1.125rem; }
+#leaf .lf-description strong { color: var(--amber); }
+#leaf figure { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+#leaf figure .eyebrow { letter-spacing: .06em; }
+#leaf figure img { width: 100%; height: auto; }
+#leaf figcaption { margin-top: .75rem; font-size: .9375rem; line-height: 1.45; }
+
+#leaf .lf-compare { align-items: start; margin-top: 2rem; row-gap: 2rem; }
+#leaf .lf-compare .eyebrow { margin-bottom: .5rem; }
+#leaf h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4rem .75rem;
+  font: 800 clamp(1.25rem, 2vw, 1.6rem)/1.2 var(--display);
+  font-stretch: 118%;
+  letter-spacing: -.02em;
+}
+#leaf h3 span { font: 500 .9375rem/1.4 var(--mono); letter-spacing: 0; color: var(--muted); }
+#leaf ul { margin: 1rem 0 0; list-style: none; padding: 0; font-size: 1rem; }
+#leaf li { border-top: 1px solid var(--border); padding-block: .85rem; }
+#leaf b { font-weight: 600; color: var(--text); }
+#leaf .lf-end {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-hi);
+}
+#leaf .lf-end p { max-width: 48rem; font-size: 1rem; }
+
+@media (max-width: 62rem) {
+  #leaf .lf-intro, #leaf .lf-proj { grid-template-columns: minmax(0, 1fr); }
+  #leaf figure { grid-area: auto; }
+  #leaf h1 { font-size: clamp(2.125rem, 10.5vw, 4rem); }
+  #leaf h2 { font-size: clamp(1.5rem, 6.8vw, 2.375rem); font-stretch: 110%; }
+  #leaf .lf-proj h2 em { display: inline; }
+  #leaf .lf-proj h2 { text-wrap: balance; }
+}
+@media (max-width: 48rem) {
+  #leaf .lf-compare { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; }
+  #leaf h3 span { font-size: .8125rem; }
+  #leaf .lf-end { padding-top: 1.5rem; }
+}

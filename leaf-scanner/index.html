@@ -42,42 +42,65 @@
 </header>
 
 <main id="main" class="page-top">
-  <section class="lf-sec" id="leaf">
+  <section id="leaf" aria-labelledby="leaf-title">
     <div class="wrap">
-      <div class="lf-side">
-      <div class="lf-text">
-        <p class="eyebrow">What we do</p>
-        <span class="chip amber"><span class="dot"></span>Bench prototype</span>
-        <h1 class="lf-h1">Leaf scanner</h1>
-        <p>Reads relative leaf reflectance across 18 bands, 410&ndash;940 nm. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027.</p>
-      </div>
-      </div>
+      <header class="lf-intro">
+        <div>
+          <div class="eyebrow">
+            <a href="/#what">What we do</a>
+            <span class="chip mint"><span class="dot"></span>Bench prototype</span>
+          </div>
+          <h1 id="leaf-title">Leaf <em>scanner</em></h1>
+        </div>
+        <div>
+          <p class="lead">Reads relative leaf reflectance across 18 bands, 410&ndash;940&nbsp;nm.</p>
+          <p>It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027.</p>
+        </div>
+      </header>
+
       <div class="lf-proj">
-        <p class="eyebrow">Planned for 2027</p>
-        <h2 class="lf-h2">What the new board is planned to read</h2>
-        <div class="lf-text"><p>Planned for spring/summer 2027: a custom circuit board that pulses about 16 narrow-band LEDs, one at a time, from about 450 to 1650 nm, read by a silicon and an InGaAs photodiode. These are development plans, not demonstrated results.</p><p>The longer range adds short-wave infrared, where water in a leaf absorbs strongly near 1450 nm. Nutrient advice still waits for pairing with lab tests.</p></div>
-        <figure class="lf-fig reveal">
-          <p class="lf-tag proj">Projection: synthetic data, not measured</p>
-          <div class="chart"><img src="/assets/leaf-v3-projection-2027.svg" width="1200" height="675" loading="lazy" alt="Projection with synthetic data: an illustrative leaf curve from 400 to 1700 nm with the planned 2027 channels marked; not a measurement"></div>
+        <div>
+          <p class="eyebrow">Planned for 2027</p>
+          <h2>What the new board <em>is planned to read</em></h2>
+        </div>
+        <figure>
+          <p class="eyebrow">Projection: synthetic data, not measured</p>
+          <img src="/assets/leaf-v3-projection-2027.svg" width="1200" height="675" loading="lazy" alt="Projection with synthetic data: an illustrative leaf curve from 400 to 1700 nm with the planned 2027 channels marked; not a measurement">
           <figcaption>Synthetic data: an illustrative leaf curve, not a reading from any leaf or any scanner. Dots mark the planned channels.</figcaption>
         </figure>
-        <h3 class="lf-h3">What each can tell you</h3>
-        <div class="lf-compare">
-          <div class="col"><p class="lf-tag">Today &middot; bench prototype</p><h3>Bench scanner, 410&ndash;940 nm</h3><ul>
-            <li><b>Relative reflectance</b> in 18 bands, 410&ndash;940 nm.</li>
+        <div class="lf-description">
+          <p>The longer range adds short-wave infrared, where water in a leaf absorbs strongly near <strong>1450&nbsp;nm</strong>.</p>
+          <p>Planned for spring/summer 2027: a custom circuit board that pulses about 16 narrow-band LEDs, one at a time, from about 450 to 1650&nbsp;nm, read by a silicon and an InGaAs photodiode.</p>
+          <p>These are development plans, not demonstrated results. Nutrient advice still waits for pairing with lab tests.</p>
+        </div>
+      </div>
+
+      <h2>What each <em>can tell you</em></h2>
+      <div class="lf-compare">
+        <div>
+          <p class="eyebrow">Today &middot; bench prototype</p>
+          <h3>Bench scanner <span>410&ndash;940&nbsp;nm</span></h3>
+          <ul>
+            <li><b>Relative reflectance</b> in 18 bands.</li>
             <li><b>Red-edge greenness index</b> (R760/R705 &minus; 1), a proxy for chlorophyll and, after calibration, nitrogen. Relative numbers, not calibrated.</li>
             <li><b>No nutrient values yet:</b> chlorophyll and nitrogen proxies need per-crop calibration against lab tests.</li>
-          </ul></div>
-          <div class="col proj"><p class="lf-tag proj">2027 &middot; planned</p><h3>New board, about 450&ndash;1650 nm</h3><ul>
-            <li><b>The same greenness index</b>, from its pigment and red-edge channels.</li>
-            <li><b>Leaf water:</b> the dip near 1450 nm compared with 1300 nm, with weaker water bands at 970 and 1200 nm.</li>
-            <li><b>Dry matter and leaf structure</b> (850 and 1650 nm), used to correct the other readings.</li>
-            <li><b>A second, weaker nitrogen proxy:</b> leaf protein absorbs near 1510 and 1650 nm. The signal is small and sits beside the water dip, so it is usable only with very low noise and a model that removes water first.</li>
-          </ul></div>
+          </ul>
         </div>
-        <p class="lf-note">Neither scanner reads phosphorus, potassium, calcium, magnesium or disease directly. Nutrient numbers wait for pairing with lab tests.</p>
+        <div class="lf-planned">
+          <p class="eyebrow">2027 &middot; planned</p>
+          <h3>New board <span>about 450&ndash;1650&nbsp;nm</span></h3>
+          <ul>
+            <li><b>The same greenness index</b>, from its pigment and red-edge channels.</li>
+            <li><b>Leaf water:</b> the dip near 1450&nbsp;nm compared with 1300&nbsp;nm, with weaker water bands at 970 and 1200&nbsp;nm.</li>
+            <li><b>Dry matter and leaf structure</b> (850 and 1650&nbsp;nm), used to correct the other readings.</li>
+            <li><b>A second, weaker nitrogen proxy:</b> leaf protein absorbs near 1510 and 1650&nbsp;nm. The signal is small and sits beside the water dip, so it is usable only with very low noise and a model that removes water first.</li>
+          </ul>
+        </div>
       </div>
-      <div class="lf-links"><a class="btn ghost" href="/#what">Back to what we do</a></div>
+      <div class="lf-end">
+        <p>Neither scanner reads phosphorus, potassium, calcium, magnesium or disease directly. Nutrient numbers wait for pairing with lab tests.</p>
+        <a class="btn ghost" href="/#what">Back to what we do</a>
+      </div>
     </div>
   </section>
 </main>
