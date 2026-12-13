@@ -281,3 +281,36 @@ dialog.lightbox dd { margin: 0; color: var(--muted); }
 .what-card .what-more { display: inline-flex; align-items: center; gap: .45rem; margin-top: .9rem; color: var(--mint); font-weight: 600; text-decoration: none; }
 .what-card .what-more svg { width: 1rem; height: 1rem; transition: transform .25s var(--ease-out); }
 .what-card .what-more:hover svg { transform: translateX(3px); }
+
+/* R83 2026-12-12: the menu lists every home section, so it folds into the Menu button below 76rem
+   (same rules as the 58rem block above). */
+@media (max-width: 76rem) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--bg-deep); border-bottom: 1px solid var(--border); padding: .5rem var(--gutter) 1.25rem;
+    max-height: calc(100dvh - var(--nav-h)); overflow-y: auto;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: .9rem 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
+  .nav-links a::after { display: none; }
+  .nav-links a.cta { margin-top: 1rem; text-align: center; border: 0; }
+}
+@media (min-width: 76.01rem) { .nav-links { gap: 1.5rem; } .nav-links a { font-size: .9rem; } }
+
+/* R83 2026-12-12 (menu C): "What we do" opens the three product pages. */
+.nav-group { position: relative; display: flex; flex-direction: column; }
+.nav-sub a { color: var(--muted); }
+@media (min-width: 76.01rem) {
+  .nav-sub { position: absolute; top: 100%; left: -1rem; padding-top: .9rem; display: none; }
+  .nav-sub-inner { display: flex; flex-direction: column; gap: .15rem; min-width: 13rem; padding: .5rem;
+    background: var(--bg-deep); border: 1px solid var(--border); border-radius: 12px; }
+  .nav-sub a { padding: .55rem .7rem; border-radius: 8px; white-space: nowrap; }
+  .nav-sub a::after { display: none; }
+  .nav-sub a:hover, .nav-sub a:focus-visible { background: var(--card); color: var(--text); }
+  .nav-group:hover .nav-sub, .nav-group:focus-within .nav-sub { display: block; }
+}
+@media (max-width: 76rem) {
+  .nav-sub-inner { display: flex; flex-direction: column; }
+  .nav-sub a { padding-left: 1.1rem; font-size: .98rem; }
+}
