@@ -577,7 +577,9 @@
   @media (prefers-reduced-motion: reduce) { .sample-card { transition: none; } .sample-card:hover { transform: none; } }
   /* ===== R83 2026-12-12 roadmap as a growing vine (variant C): each step is a stage of one grapevine ===== */
   .rm-grow { position: relative; }
-  .rm-stage { position: relative; aspect-ratio: 2.4 / 1; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent); mask-image: linear-gradient(180deg, #000 86%, transparent); }
+  .rm-stage { position: relative; aspect-ratio: 2.4 / 1; overflow: hidden; margin-top: -1.5rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, #000 86%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, #000 86%, transparent); mask-composite: intersect; }
   .rm-stage img, .rm-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .rm-stage canvas { opacity: 0; transition: opacity .3s; }
   .rm-grow.ready .rm-stage canvas { opacity: 1; }
@@ -586,6 +588,7 @@
   .rm-grow .roadmap li { cursor: pointer; padding: 1.1rem 2rem 0 0; transition: opacity .3s; }
   .rm-grow .roadmap li::before { transition: background .3s, box-shadow .3s; }
   .rm-grow.ready .roadmap li:not(.on) { opacity: .55; }
+  .rm-grow .roadmap li.now::before { background: var(--border-hi); box-shadow: none; animation: none; }
   .rm-grow .roadmap li.on::before { background: var(--mint); box-shadow: 0 0 0 6px var(--mint-soft); }
   .rm-grow .roadmap li:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
   .rm-hint { display: none; }
@@ -596,10 +599,11 @@
     .rm-grow.pin { height: auto; }
     .rm-grow.pin .rm-pin { position: static; }
     .rm-stage { aspect-ratio: 4 / 3; margin: 0 calc(-1 * var(--gutter, 1.25rem)); }
-    .rm-hint { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: .9rem 0 .6rem; }
-    .rm-steps { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * var(--gutter, 1.25rem)); padding: 0 var(--gutter, 1.25rem); scrollbar-width: none; }
+    .rm-hint { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: .9rem 0 .6rem; transition: opacity .3s; }
+    .rm-grow.end .rm-hint { opacity: 0; }
+    .rm-steps { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * var(--gutter, 1.25rem)); padding: 8px var(--gutter, 1.25rem) 0; scrollbar-width: none; }
     .rm-steps::-webkit-scrollbar { display: none; }
-    .rm-grow .roadmap { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; grid-template-columns: none; border-left: 0; border-top: 1px solid var(--border); }
+    .rm-grow .roadmap { display: grid; grid-auto-flow: column; grid-auto-columns: 76vw; grid-template-columns: none; width: max-content; padding-right: calc(24vw - 2 * var(--gutter, 1.25rem)); border-left: 0; border-top: 1px solid var(--border); }
     .rm-grow .roadmap li { padding: 1rem 1.5rem 0 0; scroll-snap-align: start; scroll-margin-left: var(--gutter, 1.25rem); }
     .rm-grow .roadmap li::before { top: -5px; left: 0; }
   }
@@ -1098,6 +1102,7 @@
     if (t > 0.001) { cx.globalAlpha = t; cx.drawImage(imgs[b], 0, 0, cv.width, cv.height); cx.globalAlpha = 1; }
     const on = Math.round(s);
     steps.forEach((li, i) => li.classList.toggle('on', i === on));
+    root.classList.toggle('end', on === 3);
   }
   function go(s) { pos = s; draw(s); }
   function ease(to, ms) {
@@ -1118,15 +1123,16 @@
     cancelAnimationFrame(raf); go(i + Math.max(0, Math.min(1, (x - P[i]) / Math.max(1, P[i + 1] - P[i]))));
   }, { passive: true });
   // desktop C: scrolling through the pinned section drives the growth
+  const pinSpan = () => Math.max(1, root.offsetHeight - innerHeight * 1.25);
   function pinProgress() {
-    const r = root.getBoundingClientRect(), span = root.offsetHeight - innerHeight * .75;
+    const r = root.getBoundingClientRect(), span = pinSpan();
     return Math.max(0, Math.min(1, -r.top / Math.max(1, span)));
   }
   if (PIN) addEventListener('scroll', () => { if (!phone.matches && !still.matches) { cancelAnimationFrame(raf); go(3 * pinProgress()); } }, { passive: true });
   steps.forEach((li, i) => {
     const pick = () => {
       if (phone.matches) { strip.scrollTo({ left: snaps()[i], behavior: still.matches ? 'auto' : 'smooth' }); return; }
-      if (PIN && !still.matches) { const span = root.offsetHeight - innerHeight * .75, top = root.getBoundingClientRect().top + scrollY; scrollTo({ top: top + span * i / 3, behavior: 'smooth' }); return; }
+      if (PIN && !still.matches) { const span = pinSpan(), top = root.getBoundingClientRect().top + scrollY; scrollTo({ top: top + span * i / 3, behavior: 'smooth' }); return; }
       ease(i);
     };
     li.addEventListener('click', pick);
