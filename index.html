@@ -575,28 +575,35 @@
   @media (max-width: 58rem) { .sample-grid { grid-template-columns: 1fr; } .sample-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sample-card img { height: 100%; border-bottom: 0; border-right: 1px solid var(--border); } }
   @media (max-width: 36rem) { .sample-card { display: flex; } .sample-card img { height: auto; border-right: 0; border-bottom: 1px solid var(--border); } .samples-intro { padding-top: calc(var(--nav-h) + 3rem); } }
   @media (prefers-reduced-motion: reduce) { .sample-card { transition: none; } .sample-card:hover { transform: none; } }
-  /* ===== R83 2026-12-05 roadmap as a trellis row: the low wire is the timeline, posts are the steps ===== */
-  .rm-row { position: relative; }
-  .rm-band { position: relative; aspect-ratio: 6 / 1; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
-  .rm-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .rm-now { position: absolute; left: 2.00%; top: 58.00%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 6px var(--mint-soft); animation: pulse 2s ease-in-out infinite; }
-  .rm-run { position: absolute; top: 58.00%; left: 2.00%; width: 9%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--mint), transparent); filter: drop-shadow(0 0 6px var(--mint)); opacity: 0; pointer-events: none; }
-  .rm-row.go .rm-run { animation: rm-wire 6s ease-in-out infinite; }
-  .rm-row.off .rm-run { animation-play-state: paused; }
-  @keyframes rm-wire { 0% { left: 2.00%; opacity: 0; } 8% { opacity: .95; } 58% { opacity: .95; } 66% { left: 68.00%; opacity: 0; } 100% { left: 68.00%; opacity: 0; } }
-  .rm-row .roadmap { border-top: 0; }
-  .rm-row .roadmap li::before { display: none; }
-  .rm-row .roadmap li { padding: 1.1rem 2rem 0 8%; }
+  /* ===== R83 2026-12-12 roadmap as a growing vine (variant C): each step is a stage of one grapevine ===== */
+  .rm-grow { position: relative; }
+  .rm-stage { position: relative; aspect-ratio: 2.4 / 1; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent); mask-image: linear-gradient(180deg, #000 86%, transparent); }
+  .rm-stage img, .rm-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .rm-stage canvas { opacity: 0; transition: opacity .3s; }
+  .rm-grow.ready .rm-stage canvas { opacity: 1; }
+  .rm-grow.ready .rm-stage img { visibility: hidden; }
+  .rm-grow .roadmap { border-top: 1px solid var(--border); }
+  .rm-grow .roadmap li { cursor: pointer; padding: 1.1rem 2rem 0 0; transition: opacity .3s; }
+  .rm-grow .roadmap li::before { transition: background .3s, box-shadow .3s; }
+  .rm-grow.ready .roadmap li:not(.on) { opacity: .55; }
+  .rm-grow .roadmap li.on::before { background: var(--mint); box-shadow: 0 0 0 6px var(--mint-soft); }
+  .rm-grow .roadmap li:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
   .rm-hint { display: none; }
+  .rm-steps { position: relative; }
+  .rm-grow.pin { height: 260vh; }
+  .rm-grow.pin .rm-pin { position: sticky; top: calc(var(--nav-h) + 1rem); }
   @media (max-width: 54rem) {
-    .rm-row { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * var(--gutter, 1.25rem)); scrollbar-width: none; }
-    .rm-row::-webkit-scrollbar { display: none; }
-    .rm-track { width: 312vw; padding: 0 var(--gutter, 1.25rem); box-sizing: content-box; }
-    .rm-row .roadmap { grid-template-columns: repeat(4, 1fr); border-left: 0; }
-    .rm-row .roadmap li { padding: .9rem 1.5rem 0 8%; scroll-snap-align: start; scroll-margin-left: var(--gutter, 1.25rem); }
-    .rm-hint { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 .9rem; padding-left: var(--gutter, 1.25rem); }
+    .rm-grow.pin { height: auto; }
+    .rm-grow.pin .rm-pin { position: static; }
+    .rm-stage { aspect-ratio: 4 / 3; margin: 0 calc(-1 * var(--gutter, 1.25rem)); }
+    .rm-hint { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: .9rem 0 .6rem; }
+    .rm-steps { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * var(--gutter, 1.25rem)); padding: 0 var(--gutter, 1.25rem); scrollbar-width: none; }
+    .rm-steps::-webkit-scrollbar { display: none; }
+    .rm-grow .roadmap { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; grid-template-columns: none; border-left: 0; border-top: 1px solid var(--border); }
+    .rm-grow .roadmap li { padding: 1rem 1.5rem 0 0; scroll-snap-align: start; scroll-margin-left: var(--gutter, 1.25rem); }
+    .rm-grow .roadmap li::before { top: -5px; left: 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .rm-run { display: none; } .rm-now { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .rm-grow.pin { height: auto; } .rm-grow.pin .rm-pin { position: static; } .rm-stage canvas, .rm-grow .roadmap li { transition: none; } }
   .prose p { color: var(--muted); }
   .prose p.big { color: var(--text); font-size: 1.25rem; line-height: 1.5; }
 </style>
@@ -1039,28 +1046,102 @@
         </div>
         <p class="lead reveal" style="--i:1">Each step adds a job to the same platform.</p>
       </div>
-      <div class="rm-row reveal">
-        <p class="rm-hint">Swipe along the row &rarr;</p>
-        <div class="rm-track">
-          <div class="rm-band"><img src="/assets/media/roadmap-row/roadmap-row-1600.webp" srcset="/assets/media/roadmap-row/roadmap-row-1600.webp 1600w, /assets/media/roadmap-row/roadmap-row-2400.webp 2400w" sizes="(max-width: 54rem) 312vw, 1200px" width="2400" height="400" loading="lazy" alt="A vineyard row on its trellis"><span class="rm-now" aria-hidden="true"></span><span class="rm-run" aria-hidden="true"></span></div>
+      <div class="rm-grow reveal pin" data-frames="21" data-stages="0,7,14,20" data-mode="c">
+        <div class="rm-pin">
+          <div class="rm-stage"><picture><source media="(max-width: 54rem)" srcset="/assets/media/roadmap-vine/vine-p-00.webp" width="960" height="720"><img src="/assets/media/roadmap-vine/vine-d-00.webp" width="1600" height="667" loading="lazy" alt="A young grapevine tied to its stake, which grows into a full vine with ripe grapes through the four steps"></picture><canvas aria-hidden="true"></canvas></div>
+          <p class="rm-hint">Swipe to grow the vine &rarr;</p>
+          <div class="rm-steps">
           <ol class="roadmap">
-        <li class="now reveal" style="--i:0"><time>Fall 2026 · Now</time><h3>Record gopher activity for review</h3><p>Free field demos with Okanagan growers, with each finding checked by a person.</p></li>
-        <li class="reveal" style="--i:1"><time>Spring 2027</time><h3>Under-row weeder pilots</h3><p>A tractor-mounted, vision-guided under-row weeding kit is in development; first grower pilots are planned for spring 2027.</p></li>
-        <li class="reveal" style="--i:2"><time>2027</time><h3>Leaf scanner</h3><p>A bench prototype reads relative leaf reflectance. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027.</p></li>
-        <li class="reveal" style="--i:3"><time>Beyond</time><h3>Less walking, more doing</h3><p>Pruning follows on a robot of its own, with no date set.</p></li>
+        <li class="now reveal" style="--i:0" tabindex="0" data-stage="0"><time>Fall 2026 · Now</time><h3>Record gopher activity for review</h3><p>Free field demos with Okanagan growers, with each finding checked by a person.</p></li>
+        <li class="reveal" style="--i:1" tabindex="0" data-stage="1"><time>Spring 2027</time><h3>Under-row weeder pilots</h3><p>A tractor-mounted, vision-guided under-row weeding kit is in development; first grower pilots are planned for spring 2027.</p></li>
+        <li class="reveal" style="--i:2" tabindex="0" data-stage="2"><time>2027</time><h3>Leaf scanner</h3><p>A bench prototype reads relative leaf reflectance. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027.</p></li>
+        <li class="reveal" style="--i:3" tabindex="0" data-stage="3"><time>Beyond</time><h3>Less walking, more doing</h3><p>Pruning follows on a robot of its own, with no date set.</p></li>
       </ol>
+          </div>
         </div>
       </div>
     </div>
   <script>
-/* R83 roadmap row: run the light along the wire only while the row is on screen */
+/* R83 roadmap vine: one grapevine grows through the four steps (variant C) */
 (() => {
-  const row = document.querySelector('.rm-row');
-  if (!row || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  new IntersectionObserver((es) => es.forEach((e) => {
-    row.classList.toggle('off', !e.isIntersecting);
-    if (e.isIntersecting) row.classList.add('go');
-  }), { threshold: 0.2 }).observe(row);
+  const root = document.querySelector('.rm-grow');
+  if (!root) return;
+  const N = +root.dataset.frames, ST = root.dataset.stages.split(',').map(Number);
+  const steps = [...root.querySelectorAll('.roadmap li')], strip = root.querySelector('.rm-steps');
+  const cv = root.querySelector('canvas'), cx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width: 54rem)');
+  const PIN = root.classList.contains('pin');
+  let imgs = null, set = null, pos = 0, want = 0, raf = 0, played = false;
+  const nowStep = Math.max(0, steps.findIndex((li) => li.classList.contains('now')));
+  const pad = (i) => String(i).padStart(2, '0');
+  function load() {
+    const k = phone.matches ? 'p' : 'd';
+    if (set === k) return;
+    set = k; imgs = [];
+    let left = N;
+    for (let i = 0; i < N; i++) {
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = im.onerror = () => { if (--left === 0) { cv.width = imgs[0].naturalWidth; cv.height = imgs[0].naturalHeight; root.classList.add('ready'); draw(pos); } };
+      im.src = `/assets/media/roadmap-vine/vine-${k}-${pad(i)}.webp`;
+      imgs.push(im);
+    }
+  }
+  // stage position s (0..3, fractional between steps) -> frame position (0..N-1)
+  const frameAt = (s) => { const i = Math.min(2, Math.floor(s)), t = s - i; return ST[i] + (ST[i + 1] - ST[i]) * t; };
+  function draw(s) {
+    if (!imgs || !root.classList.contains('ready')) return;
+    const f = still.matches ? ST[Math.round(s)] : frameAt(Math.max(0, Math.min(3, s)));
+    const a = Math.floor(f), b = Math.min(N - 1, a + 1), t = f - a;
+    cx.clearRect(0, 0, cv.width, cv.height);
+    cx.globalAlpha = 1; cx.drawImage(imgs[a], 0, 0, cv.width, cv.height);
+    if (t > 0.001) { cx.globalAlpha = t; cx.drawImage(imgs[b], 0, 0, cv.width, cv.height); cx.globalAlpha = 1; }
+    const on = Math.round(s);
+    steps.forEach((li, i) => li.classList.toggle('on', i === on));
+  }
+  function go(s) { pos = s; draw(s); }
+  function ease(to, ms) {
+    cancelAnimationFrame(raf);
+    if (still.matches) { go(Math.round(to)); return; }
+    const from = pos, t0 = performance.now(), d = ms || 500 + 450 * Math.abs(to - from);
+    const step = (t) => { const k = Math.min(1, (t - t0) / d), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; go(from + (to - from) * e); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  }
+  // phone: the swiped step strip drives the growth
+  // each card's snap position (the last cards can't reach the left edge, so clamp to the end of the strip)
+  const snaps = () => { const pad = parseFloat(getComputedStyle(strip).paddingLeft), max = strip.scrollWidth - strip.clientWidth;
+    return steps.map((li) => Math.max(0, Math.min(max, li.offsetLeft - pad))); };
+  strip.addEventListener('scroll', () => {
+    if (!phone.matches) return;
+    const P = snaps(), x = strip.scrollLeft;
+    let i = 0; while (i < 2 && x > P[i + 1]) i++;
+    cancelAnimationFrame(raf); go(i + Math.max(0, Math.min(1, (x - P[i]) / Math.max(1, P[i + 1] - P[i]))));
+  }, { passive: true });
+  // desktop C: scrolling through the pinned section drives the growth
+  function pinProgress() {
+    const r = root.getBoundingClientRect(), span = root.offsetHeight - innerHeight * .75;
+    return Math.max(0, Math.min(1, -r.top / Math.max(1, span)));
+  }
+  if (PIN) addEventListener('scroll', () => { if (!phone.matches && !still.matches) { cancelAnimationFrame(raf); go(3 * pinProgress()); } }, { passive: true });
+  steps.forEach((li, i) => {
+    const pick = () => {
+      if (phone.matches) { strip.scrollTo({ left: snaps()[i], behavior: still.matches ? 'auto' : 'smooth' }); return; }
+      if (PIN && !still.matches) { const span = root.offsetHeight - innerHeight * .75, top = root.getBoundingClientRect().top + scrollY; scrollTo({ top: top + span * i / 3, behavior: 'smooth' }); return; }
+      ease(i);
+    };
+    li.addEventListener('click', pick);
+    li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) load(); }), { rootMargin: '600px 0px' }).observe(root);
+  // desktop B: when the picture is well on screen, grow from the sapling through every step once, then settle on "Now"
+  if (!PIN) new IntersectionObserver((es, ob) => es.forEach((e) => {
+    if (!e.isIntersecting || played || phone.matches || still.matches) return;
+    played = true; ob.disconnect();
+    const wait = () => root.classList.contains('ready') ? (ease(3, 3600), setTimeout(() => ease(nowStep, 1400), 4600)) : setTimeout(wait, 120);
+    setTimeout(wait, 300);
+  }), { threshold: .5 }).observe(root.querySelector('.rm-stage'));
+  phone.addEventListener('change', () => { set = null; root.classList.remove('ready'); load(); });
+  draw(pos);
 })();
 </script>
   </section>
