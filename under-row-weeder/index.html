@@ -89,7 +89,7 @@
             <p class="eyebrow">Planned &middot; not built yet</p>
             <h2 class="wd-h2">First, LiDAR <em>looks down the row</em></h2>
           </div>
-          <p class="lead">A LiDAR on the tractor picks out trunks and posts further down the row. Because it has already placed them, the camera&#39;s vision model knows where to look and has less to work out.</p>
+          <p class="lead">A LiDAR on the tractor picks out trunks and posts further down the row.</p>
         </div>
         <figure class="wd-fig reveal"><video class="wd-video wd-lidarv" muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/lidar-flythrough/lidar-flythrough-poster.webp" aria-label="LiDAR point cloud of six tree rows from the cart&#39;s scan: trees as green dots rising from a grey ground, with a purple slice showing the LiDAR&#39;s scan plane as it moves along the row"><source src="/assets/media/lidar-flythrough/lidar-flythrough-720.webm" type="video/webm"><source src="/assets/media/lidar-flythrough/lidar-flythrough-720.mp4" type="video/mp4"></video><figcaption>Our cart scanned six rows of a training block with LiDAR. In this sped-up view, tree colour shows height and the purple overlay marks the scan plane.</figcaption></figure>
       </section>
@@ -97,9 +97,9 @@
         <div class="wd-intro">
           <div>
             <p class="eyebrow">Concept render &middot; planned, not built</p>
-            <h2 class="wd-h2">See what the <em>cameras see</em></h2>
+            <h2 class="wd-h2">Then the cameras <em>track each one in</em></h2>
           </div>
-          <p class="lead">Then the cameras take over, tracking each trunk and post into the weeding tool and spotting stakes, sprinkler risers and drip line. In this concept render, two cameras, one on each side of the tractor, are stitched into one view of a computer-drawn vineyard row.</p>
+          <p class="lead">The cameras detect each trunk, post and irrigation emitter the LiDAR has placed and track it all the way into the weeding tool. Because the LiDAR has already measured their approximate location, the cameras don't have to search the entire frame, so detections are faster. In this concept render, two cameras, one on each side of the tractor, are stitched into one view of a computer-drawn vineyard row.</p>
         </div>
         <div class="wcv wcv-ov" data-wcv="overlay">
           <button class="wcv-card reveal" type="button" data-wcv-open aria-haspopup="dialog" aria-labelledby="wcv-open-label" aria-describedby="wcv-status wcv-instructions">
@@ -132,14 +132,14 @@
       <section class="wd-block" id="model">
         <div class="wd-side">
           <div class="wd-text">
-            <p class="eyebrow">Vision</p>
-            <h2 class="wd-h2">The model <em>we're training</em></h2>
-            <p class="lead">A segmentation model that outlines trunks, posts and drip line in the camera view. It is in training on labelled footage from orchard and vineyard visits.</p>
+            <p class="eyebrow">Vision &middot; in training</p>
+            <h2 class="wd-h2">The model <em>doing the tracking</em></h2>
+            <p class="lead">A segmentation model outlines trunks, posts and drip line in the camera view. The model is still in training on labelled footage from orchard and vineyard visits.</p>
           </div>
           <figure class="wd-fig reveal"><video class="wd-video" muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-model/weeder-model-poster.webp" aria-label="Vineyard row with the prototype model's outlines: trunks in yellow, posts in green"><source src="/assets/media/weeder-model/weeder-model-720.webm" type="video/webm"><source src="/assets/media/weeder-model/weeder-model-720.mp4" type="video/mp4"></video><figcaption>Prototype model in training, run on a vineyard row from a farm in its training footage, Nov&nbsp;2026: <span class="wd-key">yellow = trunk, green = post.</span> <strong>Not validated:</strong> it still misses many trunks, especially close to the cart, and marks things that aren't there.</figcaption></figure>
         </div>
         <div class="wd-side">
-          <div class="wd-text"><h3 class="wd-h3">Stereo depth</h3><p class="lead">The camera's two lenses measure how far away things are. We are testing whether adding depth helps the model tell a trunk or post from the leaves and grass in front of it.</p></div>
+          <div class="wd-text"><h3 class="wd-h3">Depth for the close-up</h3><p class="lead">Close to the tool, leaves and grass can sit in front of a trunk. The camera's two lenses measure how far away things are, and we are testing whether adding that depth helps the model tell a trunk or post from the leaves and grass in front of it.</p></div>
           <figure class="wd-fig reveal"><video class="wd-video wd-depthv" muted loop playsinline preload="none" width="1280" height="400" poster="/assets/media/weeder-depth/weeder-depth-poster.webp" aria-label="A vineyard row in colour beside its stereo depth view; raw sensor output"><source src="/assets/media/weeder-depth/weeder-depth-720.webm" type="video/webm"><source src="/assets/media/weeder-depth/weeder-depth-720.mp4" type="video/mp4"></video><figcaption>Colour (left) and stereo depth (right) from the same vineyard visit, Nov&nbsp;2026: <span class="wd-key">warmer = closer, black = no reading.</span> <strong>Raw sensor output, no model.</strong></figcaption></figure>
         </div>
       </section>
