@@ -77,11 +77,21 @@
         <div class="wd-side wd-how">
           <figure class="wd-fig wd-render reveal"><div class="wd-vwrap"><video class="wd-video wd-renderv" muted loop playsinline preload="none" width="1280" height="800" poster="/assets/media/weeder-render/weeder-render-poster.jpg" aria-label="Computer-drawn vineyard row seen from a camera on the tractor; a faint green line weaves out around each trunk and post"><source src="/assets/media/weeder-render/weeder-render-800.webm" type="video/webm"><source src="/assets/media/weeder-render/weeder-render-800.mp4" type="video/mp4"></video><button class="wcv-play wd-play" type="button" hidden>Play the render</button><span class="wd-concept">Concept render: planned, not built</span></div><figcaption>Concept render: planned, not built. A computer-drawn vineyard row, seen from a camera on the right side of the tractor. <strong>The faint green line</strong> is the path the weeding tool would take: out around each trunk and post, then back in between.</figcaption></figure>
           <ol class="wd-steps">
-            <li><span class="k">01</span><h3>Look ahead</h3><p>A camera on the tractor spots trunks, posts and stakes, sprinkler risers and drip line before the tiller reaches them, and keeps track of each one as the tractor moves.</p></li>
+            <li><span class="k">01</span><h3>Look ahead</h3><p>Sensors on the tractor find trunks, posts, stakes, sprinkler risers and drip line before the tiller reaches them, and keep track of each one as the tractor moves.</p></li>
             <li><span class="k">02</span><h3>Avoid obstacles</h3><p>As each one reaches the tiller's path, the kit retracts the tiller or shifts it sideways around it, then brings it back in to weed between them.</p></li>
             <li><span class="k">03</span><h3>Fail safe</h3><p>If the kit fails, the tiller stays out of the tree line.</p></li>
           </ol>
         </div>
+      </section>
+      <section class="wd-block" id="lidar">
+        <div class="wd-intro">
+          <div>
+            <p class="eyebrow">Planned &middot; not built yet</p>
+            <h2 class="wd-h2">First, LiDAR <em>looks down the row</em></h2>
+          </div>
+          <p class="lead">A LiDAR on the tractor picks out trunks and posts further down the row. Because it has already placed them, the camera&#39;s vision model knows where to look and has less to work out.</p>
+        </div>
+        <figure class="wd-fig reveal"><video class="wd-video wd-lidarv" muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/lidar-flythrough/lidar-flythrough-poster.webp" aria-label="LiDAR point cloud of six tree rows from the cart&#39;s scan: trees as green dots rising from a grey ground, with a purple slice showing the LiDAR&#39;s scan plane as it moves along the row"><source src="/assets/media/lidar-flythrough/lidar-flythrough-720.webm" type="video/webm"><source src="/assets/media/lidar-flythrough/lidar-flythrough-720.mp4" type="video/mp4"></video><figcaption>Our cart scanned six rows of a training block with LiDAR. In this sped-up view, tree colour shows height and the purple overlay marks the scan plane.</figcaption></figure>
       </section>
       <section class="wd-block" id="cameras">
         <div class="wd-intro">
@@ -89,7 +99,7 @@
             <p class="eyebrow">Concept render &middot; planned, not built</p>
             <h2 class="wd-h2">See what the <em>cameras see</em></h2>
           </div>
-          <p class="lead">In this concept render, two cameras, one on each side of the tractor, are stitched into one view of a computer-drawn vineyard row.</p>
+          <p class="lead">Then the cameras take over, tracking each trunk and post into the weeding tool and spotting stakes, sprinkler risers and drip line. In this concept render, two cameras, one on each side of the tractor, are stitched into one view of a computer-drawn vineyard row.</p>
         </div>
         <div class="wcv wcv-ov" data-wcv="overlay">
           <button class="wcv-card reveal" type="button" data-wcv-open aria-haspopup="dialog" aria-labelledby="wcv-open-label" aria-describedby="wcv-status wcv-instructions">

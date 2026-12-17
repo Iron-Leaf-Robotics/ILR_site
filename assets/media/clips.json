@@ -208,6 +208,28 @@
       "width": 1600,
       "height": 900,
       "date": "2026-10"
+    },
+    {
+      "id": "lidar-flythrough",
+      "public": false,
+      "status": "ready",
+      "sources": {
+        "mp4": "/assets/media/lidar-flythrough/lidar-flythrough-720.mp4",
+        "webm": "/assets/media/lidar-flythrough/lidar-flythrough-720.webm",
+        "poster": "/assets/media/lidar-flythrough/lidar-flythrough-poster.webp"
+      },
+      "fps": 30,
+      "duration": 30.6,
+      "category": "cart",
+      "labels": "none",
+      "title": "LiDAR fly-through of six rows",
+      "caption": "Our cart scanned six rows of a training block with LiDAR. In this sped-up view, tree colour shows height and the purple overlay marks the scan plane.",
+      "site": "Okanagan training block",
+      "date": "2026-12",
+      "camera": "Cart LiDAR (RPLIDAR C1)",
+      "feature": false,
+      "in_log": false,
+      "alt": "LiDAR point cloud of six tree rows: green trees on grey ground, purple scan slice moving along the row"
     }
   ]
 }
