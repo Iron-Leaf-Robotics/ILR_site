@@ -121,50 +121,44 @@
     <div class="wrap">
       <header class="gc-intro">
         <div>
-          <div class="eyebrow">
-            <span class="chip mint"><span class="dot"></span>Calculator</span>
-          </div>
+          <p class="eyebrow">Calculator</p>
           <h2 id="cost-title">What gophers <em>cost you</em></h2>
         </div>
-        <div>
-          <p class="lead">Put in your own numbers and see what gophers cost you a year, over five years, and what scanning would cost next to that.</p>
-          <p>The vine or tree is the small part. A replant also needs a stake, a tube, planting and a season of watering, and it grows no crop while it catches up. Then come drip repairs and the hours spent finding mounds. The starting numbers come from public sources listed under the calculator; change any of them.</p>
-        </div>
+        <p class="lead">Count more than the vine or tree: stakes, planting, watering, the crop a replant doesn't grow, drip repairs and the hours spent finding mounds. Put in your own numbers; the starting ones come from public sources listed below.</p>
       </header>
 
       <noscript><p class="gc-noscript">The calculator needs JavaScript turned on.</p></noscript>
 
       <div class="gc-grid">
         <form class="gc-steps" id="gc-form" autocomplete="off" novalidate>
-          <!-- Steps are built by calc.js from one field list, so every field has a default and a hint. -->
+          <!-- Steps are built by calc.js from one field list; every field has a starting number. -->
         </form>
 
         <aside class="gc-results" id="gc-results" aria-labelledby="gc-results-title" aria-live="polite">
           <h2 id="gc-results-title" class="gc-sr">Your results</h2>
           <p class="gc-breakeven" id="gc-breakeven"></p>
           <dl class="gc-stats">
-            <div><dt>Cost this year</dt><dd id="gc-cash"></dd><small>Replants, planting, watering, drip repairs and finding time</small></div>
-            <div><dt>Lost crop</dt><dd id="gc-lost"></dd><small>Crop this year's replants won't grow until they reach full crop, plus set-back plants</small></div>
-            <div class="gc-total"><dt>Gophers cost you a year</dt><dd id="gc-total"></dd><small id="gc-peracre"></small></div>
+            <div><dt>Cost this year</dt><dd id="gc-cash"></dd></div>
+            <div><dt>Crop lost</dt><dd id="gc-lost"></dd><small>What this year's replants won't grow while they catch up, plus set-back plants. Farm-gate value, before picking costs.</small></div>
+            <div class="gc-total"><dt>One year of gophers</dt><dd id="gc-total"></dd><small id="gc-peracre"></small></div>
           </dl>
 
           <figure class="gc-chart" aria-labelledby="gc-chart-cap">
-            <figcaption id="gc-chart-cap"><span class="eyebrow">Five years, same losses each year</span><span id="gc-five"></span></figcaption>
-            <div class="gc-legend" aria-hidden="true"><span class="k-cash">Cost that year</span><span class="k-lost">Lost crop</span></div>
+            <figcaption id="gc-chart-cap"><span>Five years of the same losses</span><span id="gc-five"></span></figcaption>
+            <div class="gc-legend" aria-hidden="true"><span class="k-cash">Cost that year</span><span class="k-lost">Crop lost</span></div>
             <div class="gc-bars" id="gc-bars" role="list"></div>
-            <p class="gc-note">Lost crop builds up because each year's replants are still growing in.</p>
+            <p class="gc-note">Crop loss grows as replants pile up. Later is what the replants of years 2 to 5 still miss after year 5; the bars add up to the five-year total.</p>
             <details class="gc-table"><summary>Show as a table</summary><table id="gc-table"></table></details>
           </figure>
 
           <div class="gc-scan">
-            <p class="eyebrow">Scanning</p>
             <dl>
-              <div><dt>Scans a season</dt><dd id="gc-scancost"></dd></div>
+              <div><dt>Scan cost a season</dt><dd id="gc-scancost"></dd></div>
               <div><dt>Your savings estimate a year</dt><dd id="gc-savings"></dd></div>
               <div><dt>After the scan cost, a year</dt><dd id="gc-net"></dd></div>
               <div><dt>After the scan cost, over five years</dt><dd id="gc-net5"></dd></div>
             </dl>
-            <p class="gc-own">The savings are your own estimate from the two sliders. Iron Leaf Robotics hasn't measured how much scanning reduces losses.</p>
+            <p class="gc-own">The savings come from your two sliders: fewer plants lost and less time finding mounds. Drip repairs and trapping hours stay the same. Iron Leaf Robotics hasn't measured how much scanning reduces losses.</p>
           </div>
 
           <div class="gc-actions">
@@ -179,9 +173,10 @@
       <a class="gc-bar off" href="#gc-results" id="gc-bar" aria-label="See your results"><span>A year</span><b id="gc-bar-total"></b><span id="gc-bar-be"></span></a>
 
       <details class="gc-sources">
-        <summary><h2 id="gc-sources-title">Where the starting numbers <em>come from</em></h2></summary>
-        <p>Each starting number is a public figure or, where we found none, marked as a placeholder. They are averages, not your farm: use your own numbers where you have them.</p>
-        <ol id="gc-sources"></ol>
+        <summary><h2 id="gc-sources-title">Where the starting numbers come from</h2></summary>
+        <p>They are public averages, not your farm: use your own numbers where you have them.</p>
+        <ul id="gc-sources"></ul>
+        <p id="gc-placeholders"></p>
       </details>
     </div>
   </section>

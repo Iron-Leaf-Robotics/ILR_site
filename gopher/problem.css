@@ -40,6 +40,23 @@
   .pass-actions button:disabled { opacity: .4; cursor: default; }
   .pass-hint { color: var(--dim); font: .72rem var(--mono); text-align: center; }
 
+  .pass-steps { list-style: none; display: grid; gap: .65rem; margin: 0; padding: 0; }
+  .pass-step { display: block; width: 100%; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: border-color .3s, background .3s; }
+  .pass-step:hover:not(:disabled) { border-color: var(--border-hi); background: var(--bg-raise); }
+  .pass-step[aria-pressed="true"] { border-color: var(--mint); background: var(--mint-soft); }
+  .pass-step:disabled { cursor: default; }
+  .pass-step .k { display: block; font-family: var(--mono); font-size: .7rem; color: var(--mint); letter-spacing: .1em; margin-bottom: .3rem; }
+  .pass-step-title { display: block; font-size: 1.2rem; font-weight: 700; margin-bottom: .35rem; }
+  .pass-step-copy { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+  @media (max-width: 54rem) {
+    .pass-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .pass-stage { aspect-ratio: 4 / 3; }
+    .pass-step { padding: .85rem 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pass-stage .layer, .pass-step { transition: none; }
+  }
+
   /* Astra C: #problem */
   #problem h1 { font-size: clamp(1.8rem, 3.45vw, 2.8rem); }
   #problem .pass { padding: 0; }
@@ -120,8 +137,8 @@
     #problem .src a { font-size: .765rem; }
   }
 
-  /* As the page's first section and its h1 (sized like the Gopher page's former h1). */
+  /* As the page's first section: the home h2, now the page's h1, kept at the size Ryan approved on home. */
   #problem.home-section { padding-top: 0; }
-  #problem h1 { max-width: none; font-size: min(4.2vw, 3.4rem); font-stretch: 115%; line-height: 1.04; text-wrap: balance; }
+  #problem h1 { max-width: none; line-height: 1.06; text-wrap: balance; }
   #problem h1 em { display: block; }
-  @media (max-width: 54rem) { #problem h1 { font-size: clamp(1.8rem, 9.5vw, 3.4rem); } }
+  @media (max-width: 54rem) { #problem h1 { font-stretch: 110%; } }
