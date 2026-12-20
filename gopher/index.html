@@ -130,13 +130,19 @@
       <noscript><p class="gc-noscript">The calculator needs JavaScript turned on.</p></noscript>
 
       <div class="gc-grid">
+        <!-- C: on a phone the answer sits right above the five inputs, so it changes in view as they type. -->
+        <div class="gc-answer" id="gc-answer">
+          <p class="gc-breakeven" id="gc-breakeven-m"></p>
+          <p class="gc-answer-sub"><span id="gc-for-m"></span> <a href="#gc-results">See the breakdown</a></p>
+        </div>
         <form class="gc-steps" id="gc-form" autocomplete="off" novalidate>
-          <!-- Steps are built by calc.js from one field list; every field has a starting number. -->
+          <!-- "Your block" and Fine-tune are built by calc.js from two field lists; every field has a starting number. -->
         </form>
 
         <aside class="gc-results" id="gc-results" aria-labelledby="gc-results-title" aria-live="polite">
-          <h2 id="gc-results-title" class="gc-sr">Your results</h2>
+          <h2 id="gc-results-title" class="gc-sr">The breakdown</h2>
           <p class="gc-breakeven" id="gc-breakeven"></p>
+          <p class="gc-for" id="gc-for"></p>
           <dl class="gc-stats">
             <div><dt>Cost this year</dt><dd id="gc-cash"></dd></div>
             <div><dt>Crop lost</dt><dd id="gc-lost"></dd><small>What this year's replants won't grow while they catch up, plus set-back plants. Farm-gate value, before picking costs.</small></div>
@@ -154,6 +160,9 @@
           <div class="gc-scan">
             <dl>
               <div><dt>Scan cost a season</dt><dd id="gc-scancost"></dd></div>
+            </dl>
+            <div class="gc-est" id="gc-est" role="group" aria-labelledby="gc-est-t"><p class="gc-est-t" id="gc-est-t">Your own estimate</p></div>
+            <dl>
               <div><dt>Your savings estimate a year</dt><dd id="gc-savings"></dd></div>
               <div><dt>After the scan cost, a year</dt><dd id="gc-net"></dd></div>
               <div><dt>After the scan cost, over five years</dt><dd id="gc-net5"></dd></div>

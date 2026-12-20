@@ -1,5 +1,6 @@
 /* R83 G8: calculator UI on /gopher/#cost. Maths lives in gopher_cost.js (unit-tested in ilr-ops evidence/R83/gopher-cost);
- * starting numbers and sources in cost-defaults.js. v2 2026-12-20 after Fable's review. */
+ * starting numbers and sources in cost-defaults.js. v2 2026-12-20 after Fable's review; v3 (Fable item 7, Ryan
+ * "2: yes"): five core inputs in "Your block", everything else under a closed "Fine-tune". */
 (function () {
   'use strict';
   var G = window.GopherCost, D = window.GopherCostDefaults;
@@ -7,47 +8,53 @@
   if (!G || !D || !form) return;
   var SHARE_URL = 'https://www.ironleafrobotics.ca/gopher/#cost';
 
-  // One field list. A hint only where the label can't carry it.
+  // The five numbers a grower knows; the answer moves most with these.
+  var CORE = [
+    { k: 'crop', type: 'crop', label: 'Crop' },
+    { k: 'acres', label: 'Acres', unit: 'ac', step: 0.5, hint: 'The blocks you would want scanned.' },
+    { k: 'blockAge', label: 'Block\u2019s leaf this season', unit: 'leaf', step: 1, hint: 'Counting the planting year as first leaf.' },
+    { k: 'plantPrice', label: 'Price of one vine', unit: '$', step: 0.25, out: 'replant' },
+    { k: 'killed', type: 'killed', label: 'Plants killed a year', unit: 'plants', step: 1 },
+    { k: 'ppa', type: 'out' }
+  ];
+  // Everything else starts from a public number or a placeholder. A hint only where the label can't carry it.
   var STEPS = [
-    { id: 'block', title: 'Your block', fields: [
-      { k: 'crop', type: 'crop', label: 'Crop' },
-      { k: 'acres', label: 'Acres', unit: 'ac', step: 0.5, hint: 'The blocks you would want scanned.' },
-      { k: 'blockAge', label: 'Block\u2019s leaf this season', unit: 'leaf', step: 1, hint: 'Counting the planting year as first leaf.' },
+    { id: 'crop', title: 'Spacing and crop', fields: [
       { k: 'rowFt', label: 'Row spacing', unit: 'ft', step: 0.5 },
       { k: 'plantFt', label: 'Plant spacing', unit: 'ft', step: 0.5 },
-      { k: 'ppa', type: 'out' }
+      { k: 'firstCrop', label: 'First crop, in leaf', unit: '', step: 1 },
+      { k: 'fullCrop', label: 'Full crop, in leaf', unit: '', step: 1, out: 'ramp' },
+      { k: 'yieldPerAcre', label: 'Yield an acre at full crop', unit: 'yield', step: 0.1 },
+      { k: 'pricePerUnit', label: 'Price', unit: 'price', step: 0.01, out: 'value' }
     ] },
-    { id: 'replant', title: 'What one replant costs', fields: [
-      { k: 'plantPrice', label: 'Vine or tree', unit: '$', step: 0.25 },
+    { id: 'replant', title: 'The rest of a replant', fields: [
       { k: 'stake', label: 'Stake', unit: '$', step: 0.25 },
       { k: 'tube', label: 'Grow tube or guard', unit: '$', step: 0.25 },
       { k: 'shipShare', label: 'Shipping, duty, royalty', unit: '$', step: 0.25, hint: 'Your share per plant.' },
       { k: 'bundle', label: 'Bundle size', unit: 'plants', step: 1, hint: 'Plants you buy but don\u2019t use still cost you.', out: 'effective' },
       { k: 'wage', label: 'Crew wage', unit: '$/h', step: 0.25 },
       { k: 'plantMin', label: 'Planting time', unit: 'min each', step: 1, hint: '0 if your plant price includes planting.' },
-      { k: 'waterVisitsPerWeek', label: 'Hand watering', unit: 'visits a week', step: 1, hint: 'Only if your drip doesn\u2019t reach a replant.' },
-      { k: 'waterWeeks', label: 'Watering season', unit: 'weeks', step: 1 },
-      { k: 'waterMin', label: 'Watering time', unit: 'min a visit', step: 0.5 }
+      { k: 'waterVisitsPerWeek', label: 'Hand watering', unit: 'visits a week', step: 1, trio: true },
+      { k: 'waterWeeks', label: 'Watering season', unit: 'weeks', step: 1, trio: true },
+      { k: 'waterMin', label: 'Watering time', unit: 'min a visit', step: 0.5, trio: true, trioHint: 'Hand watering only if your drip doesn\u2019t reach a replant.' }
     ] },
-    { id: 'losses', title: 'Your losses and your crop', fields: [
-      { k: 'killed', type: 'killed', label: 'Plants killed a year', unit: 'plants', step: 1, hint: 'Not sure? Use a share of your plants.' },
+    { id: 'losses', title: 'Other losses', fields: [
       { k: 'setBack', label: 'Plants set back a year', unit: 'plants', step: 1, hint: 'Chewed but not killed.' },
       { k: 'setBackLossPct', label: 'Crop lost on those', unit: '%', step: 5 },
       { k: 'dripRepairs', label: 'Drip repairs a year', unit: 'repairs', step: 1 },
       { k: 'dripCost', label: 'Cost of one repair', unit: '$', step: 1, hint: 'Parts and time.' },
       { k: 'findHours', label: 'Hours finding mounds', unit: 'a year', step: 1 },
-      { k: 'trapHours', label: 'Hours trapping', unit: 'a year', step: 1 },
-      { k: 'firstCrop', label: 'First crop, in leaf', unit: '', step: 1 },
-      { k: 'fullCrop', label: 'Full crop, in leaf', unit: '', step: 1, out: 'ramp' },
-      { k: 'yieldPerAcre', label: 'Yield an acre at full crop', unit: 'yield', step: 0.1 },
-      { k: 'pricePerUnit', label: 'Price', unit: 'price', step: 0.01, out: 'value' }
+      { k: 'trapHours', label: 'Hours trapping', unit: 'a year', step: 1 }
     ] },
     { id: 'scan', title: 'Scanning', fields: [
       { k: 'scanPrice', label: 'Price an acre per scan', unit: '$', step: 1 },
-      { k: 'scansPerSeason', label: 'Scans a season', unit: '', step: 1 },
-      { k: 'saveLossPct', type: 'slider', label: 'Plant losses caught early enough to save', hint: 'Your own estimate.' },
-      { k: 'saveTimePct', type: 'slider', label: 'Mound-finding time a map saves you', hint: 'Your own estimate.' }
+      { k: 'scansPerSeason', label: 'Scans a season', unit: '', step: 1 }
     ] }
+  ];
+  // The grower's own savings estimate sits in the results, next to the savings it changes.
+  var ESTIMATE = [
+    { k: 'saveLossPct', type: 'slider', label: 'Plant losses caught early enough to save' },
+    { k: 'saveTimePct', type: 'slider', label: 'Mound-finding time a map saves you' }
   ];
 
   var state = {}, edited = {};
@@ -102,50 +109,75 @@
 
   function build() {
     form.innerHTML = '';
-    STEPS.forEach(function (s, i) {
-      var d = el('details', { class: 'gc-step', id: 'step-' + s.id });
-      if (i === 0) d.open = true;
-      d.appendChild(el('summary', {}, '<span class="gc-num">0' + (i + 1) + '</span><span class="gc-st">' + s.title + '</span><span class="gc-sum" id="gc-sum-' + s.id + '"></span>'));
-      var body = el('div', { class: 'gc-body' });
-      s.fields.forEach(function (f) {
-        if (f.type === 'crop') {
-          var w = el('div', { class: 'gc-field gc-wide' });
-          w.appendChild(el('span', { class: 'gc-label', id: 'gc-crop-label' }, f.label));
-          var seg = el('div', { class: 'gc-seg', role: 'radiogroup', 'aria-labelledby': 'gc-crop-label' });
-          Object.keys(D.crops).forEach(function (c) {
-            seg.appendChild(el('button', { type: 'button', role: 'radio', 'data-crop': c }, D.crops[c].label));
-          });
-          w.appendChild(seg);
-          body.appendChild(w);
-        } else if (f.type === 'out') {
-          body.appendChild(el('p', { class: 'gc-out gc-wide', id: 'gc-out-ppa' }));
-        } else if (f.type === 'killed') {
-          var w2 = numberInput(f);
-          w2.classList.add('gc-wide', 'gc-killed');
-          var tog = el('div', { class: 'gc-seg gc-small', role: 'radiogroup', 'aria-label': 'Count or share' });
-          tog.appendChild(el('button', { type: 'button', role: 'radio', 'data-mode': 'count' }, 'Count'));
-          tog.appendChild(el('button', { type: 'button', role: 'radio', 'data-mode': 'pct' }, 'Share of plants'));
-          w2.insertBefore(tog, w2.querySelector('.gc-in'));
-          var pct = el('div', { class: 'gc-in gc-pct' });
-          pct.appendChild(el('input', { id: 'gc-killedPct', name: 'killedPct', type: 'number', inputmode: 'decimal', min: '0', max: '100', step: '0.1', 'aria-label': 'Share of plants killed a year' }));
-          pct.appendChild(el('span', { class: 'gc-unit' }, '% of plants'));
-          w2.insertBefore(pct, w2.querySelector('.gc-hint'));
-          w2.appendChild(el('p', { class: 'gc-out', id: 'gc-out-killed' }));
-          body.appendChild(w2);
-        } else if (f.type === 'slider') {
-          var id = 'gc-' + f.k;
-          var w4 = el('div', { class: 'gc-field gc-wide gc-slider' });
-          w4.appendChild(el('label', { for: id }, f.label + ' <output id="' + id + '-out" for="' + id + '"></output>'));
-          w4.appendChild(el('input', { id: id, name: f.k, type: 'range', min: '0', max: '100', step: '5' }));
-          w4.appendChild(el('p', { class: 'gc-hint' }, f.hint));
-          body.appendChild(w4);
-        } else {
-          body.appendChild(numberInput(f));
-        }
-      });
-      d.appendChild(body);
-      form.appendChild(d);
+    var core = el('div', { class: 'gc-core', id: 'gc-core', role: 'group', 'aria-labelledby': 'gc-core-title' });
+    core.appendChild(el('h3', { class: 'gc-st', id: 'gc-core-title' }, 'Your block'));
+    core.appendChild(fields(CORE));
+    form.appendChild(core);
+
+    var tune = el('details', { class: 'gc-tune', id: 'gc-tune' });
+    tune.appendChild(el('summary', {}, '<span class="gc-st">Fine-tune</span><span class="gc-sum">' +
+      STEPS.map(function (s) { return s.title; }).join(' \u00b7 ') + '</span>'));
+    STEPS.forEach(function (s) {
+      var g = el('div', { class: 'gc-group', id: 'gc-group-' + s.id, role: 'group', 'aria-labelledby': 'gc-group-' + s.id + '-t' });
+      g.appendChild(el('h3', { class: 'gc-gt', id: 'gc-group-' + s.id + '-t' }, s.title));
+      g.appendChild(fields(s.fields));
+      tune.appendChild(g);
     });
+    form.appendChild(tune);
+
+    $('gc-est').appendChild(fields(ESTIMATE));
+  }
+
+  function fields(list) {
+    var body = el('div', { class: 'gc-body' }), trio = null;
+    list.forEach(function (f) {
+      if (!f.trio) trio = null;
+      if (f.trio) {
+        // Three short fields on one row (hand watering), with one hint under the row.
+        if (!trio) { trio = el('div', { class: 'gc-trio gc-wide' }); body.appendChild(trio); }
+        trio.appendChild(numberInput(f));
+        if (f.trioHint) trio.appendChild(el('p', { class: 'gc-hint gc-trio-hint' }, f.trioHint));
+      } else if (f.type === 'crop') {
+        var w = el('div', { class: 'gc-field gc-wide' });
+        w.appendChild(el('span', { class: 'gc-label', id: 'gc-crop-label' }, f.label));
+        var seg = el('div', { class: 'gc-seg', role: 'radiogroup', 'aria-labelledby': 'gc-crop-label' });
+        Object.keys(D.crops).forEach(function (c) {
+          seg.appendChild(el('button', { type: 'button', role: 'radio', 'data-crop': c }, D.crops[c].label));
+        });
+        w.appendChild(seg);
+        body.appendChild(w);
+      } else if (f.type === 'out') {
+        body.appendChild(el('p', { class: 'gc-out gc-wide', id: 'gc-out-ppa' }));
+      } else if (f.type === 'killed') {
+        // Count or share: the pills sit on the label's row, above the box they change; the price label beside it
+        // gets the same row height so the two boxes line up.
+        var w2 = numberInput(f);
+        w2.classList.add('gc-killed');
+        var lrow = el('div', { class: 'gc-lrow' });
+        var tog = el('div', { class: 'gc-seg gc-small', role: 'radiogroup', 'aria-label': 'Count or share' });
+        tog.appendChild(el('button', { type: 'button', role: 'radio', 'data-mode': 'count' }, 'Count'));
+        tog.appendChild(el('button', { type: 'button', role: 'radio', 'data-mode': 'pct', 'aria-label': 'Share of plants' }, 'Share'));
+        lrow.appendChild(w2.querySelector('label'));
+        lrow.appendChild(tog);
+        w2.insertBefore(lrow, w2.firstChild);
+        var pct = el('div', { class: 'gc-in gc-pct' });
+        pct.appendChild(el('input', { id: 'gc-killedPct', name: 'killedPct', type: 'number', inputmode: 'decimal', min: '0', max: '100', step: '0.1', 'aria-label': 'Share of plants killed a year' }));
+        pct.appendChild(el('span', { class: 'gc-unit' }, '% of plants'));
+        w2.appendChild(pct);
+        w2.appendChild(el('p', { class: 'gc-out', id: 'gc-out-killed' }));
+        body.appendChild(w2);
+      } else if (f.type === 'slider') {
+        var id = 'gc-' + f.k;
+        var w4 = el('div', { class: 'gc-field gc-wide gc-slider' });
+        w4.appendChild(el('label', { for: id }, f.label + ' <output id="' + id + '-out" for="' + id + '"></output>'));
+        w4.appendChild(el('input', { id: id, name: f.k, type: 'range', min: '0', max: '100', step: '5' }));
+        if (f.hint) w4.appendChild(el('p', { class: 'gc-hint' }, f.hint));
+        body.appendChild(w4);
+      } else {
+        body.appendChild(numberInput(f));
+      }
+    });
+    return body;
   }
 
   function fill() {
@@ -156,6 +188,7 @@
     var crop = D.crops[state.crop];
     $('gc-yieldPerAcre-unit').textContent = crop.yieldUnit;
     $('gc-pricePerUnit-unit').textContent = 'a ' + crop.priceUnit;
+    form.querySelector('label[for="gc-plantPrice"]').textContent = 'Price of one ' + crop.plantOne;
   }
 
   function seg(sel, attr, val) {
@@ -171,7 +204,20 @@
     seg('[data-mode]', 'data-mode', o.killedMode);
     form.querySelector('.gc-pct').hidden = o.killedMode !== 'pct';
     $('gc-killed').closest('.gc-in').hidden = o.killedMode === 'pct';
-    $('gc-out-ppa').innerHTML = '<b>' + o.ppa.toLocaleString('en-CA') + '</b> ' + crop.plantWord + ' an acre &middot; <b>' + o.totalPlants.toLocaleString('en-CA') + '</b> in these blocks';
+    $('gc-out-ppa').innerHTML = '<b>' + o.ppa.toLocaleString('en-CA') + '</b> ' + crop.plantWord + ' an acre at ' + o.rowFt + ' by ' + o.plantFt + ' ft &middot; <b>' + o.totalPlants.toLocaleString('en-CA') + '</b> in these blocks';
+    // Name what one replant counts, not where it is set.
+    var parts = [];
+    if (o.stake > 0) parts.push('stake');
+    if (o.tube > 0) parts.push('guard');
+    if (o.shipShare > 0) parts.push('shipping');
+    if (o.plantMin > 0) parts.push('planting time');
+    if (d.perPlantWater > 0) parts.push('watering');
+    $('gc-out-replant').innerHTML = '= <b>' + fmtc(d.perPlant) + '</b> a replant' + (parts.length
+      ? ' with the ' + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0])
+      : ': the ' + crop.plantOne + ' alone, no stake, guard or planting time added');
+    var forText = o.acres + (o.acres === 1 ? ' acre' : ' acres') + ' of ' + crop.label.toLowerCase() + ' in leaf ' + o.blockAge +
+      ', with ' + (Object.keys(edited).length ? 'your' : 'the starting') + ' numbers.';
+    $('gc-for').innerHTML = forText + ' <a href="#gc-core">Change them</a>';
     $('gc-out-killed').textContent = o.killedMode === 'pct' ? '= ' + o.killed.toLocaleString('en-CA') + ' ' + crop.plantWord + ' a year' : (o.totalPlants ? '= ' + (100 * o.killed / o.totalPlants).toFixed(1) + '% of your ' + crop.plantWord : '');
     $('gc-out-effective').textContent = d.waste > 0
       ? 'Buying ' + d.bought + ' to replace ' + o.killed + ' makes each one cost you ' + fmtc(d.effectivePlantPrice) + '.'
@@ -180,12 +226,10 @@
     $('gc-out-value').innerHTML = '= <b>' + fmtc(o.plantValue) + '</b> a ' + crop.plantOne + ' a year at full crop';
     ['saveLossPct', 'saveTimePct'].forEach(function (k) { $('gc-' + k + '-out').textContent = Math.round(state[k]) + '%'; });
 
-    $('gc-sum-block').textContent = o.acres + ' ac \u00b7 leaf ' + o.blockAge + ' \u00b7 ' + o.totalPlants.toLocaleString('en-CA') + ' ' + crop.plantWord;
-    $('gc-sum-replant').textContent = fmtc(d.perPlant) + ' each';
-    $('gc-sum-losses').textContent = o.killed + ' killed a year';
-    $('gc-sum-scan').textContent = fmt(r.scanCost) + ' a season';
 
     $('gc-breakeven').textContent = r.breakEven.sentence;
+    // C: the phone answer card above the inputs (the inputs are right under it, so no "Change them" link there).
+    if ($('gc-breakeven-m')) { $('gc-breakeven-m').textContent = r.breakEven.sentence; $('gc-for-m').textContent = forText; }
     $('gc-cash').textContent = fmt(r.costThisYear);
     $('gc-lost').textContent = fmt(r.lostCrop);
     $('gc-total').textContent = fmt(r.totalYearly);
@@ -236,7 +280,8 @@
     $('gc-placeholders').textContent = D.placeholders;
   }
 
-  form.addEventListener('input', function (e) {
+  // Inputs live in the form and (the two savings sliders) in the results card.
+  form.closest('.gc-grid').addEventListener('input', function (e) {
     var i = e.target;
     if (i.name) { state[i.name] = i.value; edited[i.name] = true; }
     render();
@@ -262,16 +307,19 @@
     }
   });
 
-  // Phone results bar: only while the steps are on screen and the results are not.
-  var bar = $('gc-bar'), res = $('gc-results');
+  build();
+
+  // Phone results bar: only while the inputs are on screen and no answer is.
+  var bar = $('gc-bar'), res = $('gc-results'), ans = $('gc-answer');
   if ('IntersectionObserver' in window && bar && res) {
-    var seen = { form: false, res: false };
-    var show = function () { bar.classList.toggle('off', !seen.form || seen.res); };
-    new IntersectionObserver(function (es) { seen.form = es[0].isIntersecting; show(); }, { threshold: 0 }).observe(form);
-    new IntersectionObserver(function (es) { seen.res = es[0].isIntersecting; show(); }, { threshold: 0.15 }).observe(res);
+    var seen = { core: false, tune: false, res: false, ans: false };
+    var show = function () { bar.classList.toggle('off', !(seen.core || seen.tune) || seen.res || seen.ans); };
+    var watch = function (node, key, t) {
+      if (node) new IntersectionObserver(function (es) { seen[key] = es[0].isIntersecting; show(); }, { threshold: t }).observe(node);
+    };
+    watch($('gc-core'), 'core', 0); watch($('gc-tune'), 'tune', 0); watch(res, 'res', 0.15); watch(ans, 'ans', 0.5);
   }
 
-  build();
   loadCrop(D.defaultCrop || 'grapes');
   fill();
   render();
