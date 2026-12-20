@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="/under-row-weeder/page.css">
+<link rel="stylesheet" href="/assets/css/problem-section.css">
 </head>
 
 <body>
@@ -47,13 +48,130 @@
 <main id="main" class="page-top">
   <section class="wd-sec" id="weeder">
     <div class="wrap">
+  <!-- ========== Problem (R83 G9, variant C) ========== -->
+      <div class="ps ps-c" id="problem" role="region" aria-labelledby="ps-title" data-ps-viewer data-step="0">
+      <div class="ps-head">
+        <div>
+          <p class="eyebrow">The problem</p>
+          <h1 class="ps-h" id="ps-title">Young vines need the strip weeded most. <em>That&rsquo;s where tillers do the most damage.</em></h1>
+        </div>
+        <p class="lead">The strip under a young row is where weeds cost the most, and where a tiller&rsquo;s mistakes cost the most too.</p>
+      </div>
+      <div class="ps-c-viewer">
+        <div class="ps-c-stage">
+          <figure class="ps-fig ps-c-fig">
+            <div class="ps-render ps-c-render" id="ps-w-render">
+              <img src="/assets/media/problem-weeder/weeder-strip-800.webp" srcset="/assets/media/problem-weeder/weeder-strip-800.webp 800w, /assets/media/problem-weeder/weeder-strip-1600.webp 1600w" sizes="(max-width: 54rem) 92vw, 680px" width="1600" height="1000" loading="lazy" alt="Illustration of a vineyard row: a tiller's feeler arm touching a trunk, an uncut patch of weeds at the trunk's base, a young vine in a grow tube and a stake">
+              <span class="ps-tag">Illustration, not data</span>
+              <button class="ps-pin" type="button" style="--x: 79%; --y: 55%" data-ps-pin="01" data-ps-select-point="01" aria-controls="ps-w-steps" aria-label="01: Young vines lose the most">
+                <span class="ps-pin-pulse" aria-hidden="true"></span>
+                <span class="ps-pin-dot" aria-hidden="true">01</span>
+              </button>
+              <button class="ps-pin" type="button" style="--x: 42%; --y: 52%" data-ps-pin="03" data-ps-select-point="03" aria-controls="ps-w-steps" aria-label="03: A feeler only knows what it hits">
+                <span class="ps-pin-pulse" aria-hidden="true"></span>
+                <span class="ps-pin-dot" aria-hidden="true">03</span>
+              </button>
+              <button class="ps-pin" type="button" style="--x: 52%; --y: 62%" data-ps-pin="05" data-ps-select-point="05" aria-controls="ps-w-steps" aria-label="05: Weedy strips shelter rodents">
+                <span class="ps-pin-pulse" aria-hidden="true"></span>
+                <span class="ps-pin-dot" aria-hidden="true">05</span>
+              </button>
+            </div>
+            <figcaption>Illustration, not data: a feeler tiller at a trunk, the uncut patch at its base, a young vine in a grow tube and a stake.</figcaption>
+          </figure>
+          <div class="ps-c-controls" data-ps-controls hidden>
+            <button class="ps-c-nav" type="button" data-ps-prev aria-controls="ps-w-steps" disabled>Previous</button>
+            <span class="ps-c-count" data-ps-count aria-live="polite" aria-atomic="true">1 of 5</span>
+            <button class="ps-c-nav" type="button" data-ps-next aria-controls="ps-w-steps">Next</button>
+          </div>
+        </div>
+        <div class="ps-c-list-wrap">
+          <h3 class="ps-sub">Why it costs more than it looks</h3>
+          <ol class="ps-points ps-c-points" id="ps-w-steps">
+            <li class="ps-c-point is-active" data-ps-step="0" data-ps-point="01">
+              <button class="ps-c-select" type="button" data-ps-select="0" aria-controls="ps-w-render" aria-pressed="true" aria-labelledby="ps-w-num-01 ps-w-title-01" aria-describedby="ps-w-copy-01"></button>
+              <span class="k" id="ps-w-num-01">01</span>
+              <div class="ps-c-copy-wrap">
+                <span class="ps-c-title" id="ps-w-title-01">Young vines lose the most</span>
+                <p class="ps-c-copy" id="ps-w-copy-01">Weeds left alone can cut a young vine&rsquo;s new growth by more than 80%<a class="ps-m" href="#ps-w1">W1</a>; mature vines are far less affected<a class="ps-m" href="#ps-w3">W3</a>.</p>
+              </div>
+            </li>
+            <li class="ps-c-point" data-ps-step="1" data-ps-point="02">
+              <button class="ps-c-select" type="button" data-ps-select="1" aria-controls="ps-w-render" aria-pressed="false" aria-labelledby="ps-w-num-02 ps-w-title-02" aria-describedby="ps-w-copy-02"></button>
+              <span class="k" id="ps-w-num-02">02</span>
+              <div class="ps-c-copy-wrap">
+                <span class="ps-c-title" id="ps-w-title-02">Young blocks have the fewest options</span>
+                <p class="ps-c-copy" id="ps-w-copy-02">Newly planted vines tolerate fewer herbicides than established vines<a class="ps-m" href="#ps-w7">W7</a>, and organic blocks can&rsquo;t use synthetic herbicides<a class="ps-m" href="#ps-w8">W8</a>.</p>
+              </div>
+            </li>
+            <li class="ps-c-point" data-ps-step="2" data-ps-point="03">
+              <button class="ps-c-select" type="button" data-ps-select="2" aria-controls="ps-w-render" aria-pressed="false" aria-labelledby="ps-w-num-03 ps-w-title-03" aria-describedby="ps-w-copy-03"></button>
+              <span class="k" id="ps-w-num-03">03</span>
+              <div class="ps-c-copy-wrap">
+                <span class="ps-c-title" id="ps-w-title-03">A feeler only knows what it hits</span>
+                <p class="ps-c-copy" id="ps-w-copy-03">It finds a trunk by touching it. Thin young vines, stakes, emitters and drip line are easy to miss or knock over, and a misjudged pass can mean a replant<a class="ps-m" href="#ps-w6">W6</a>. One grower told us his feeler bar isn&rsquo;t very sensitive<a class="ps-m" href="#ps-w15">W15</a>.</p>
+              </div>
+            </li>
+            <li class="ps-c-point" data-ps-step="3" data-ps-point="04">
+              <button class="ps-c-select" type="button" data-ps-select="3" aria-controls="ps-w-render" aria-pressed="false" aria-labelledby="ps-w-num-04 ps-w-title-04" aria-describedby="ps-w-copy-04"></button>
+              <span class="k" id="ps-w-num-04">04</span>
+              <div class="ps-c-copy-wrap">
+                <span class="ps-c-title" id="ps-w-title-04">So some growers spray instead</span>
+                <p class="ps-c-copy" id="ps-w-copy-04">One grower we interviewed sprays under the trees when weeds appear<a class="ps-m" href="#ps-w16">W16</a>.</p>
+              </div>
+            </li>
+            <li class="ps-c-point" data-ps-step="4" data-ps-point="05">
+              <button class="ps-c-select" type="button" data-ps-select="4" aria-controls="ps-w-render" aria-pressed="false" aria-labelledby="ps-w-num-05 ps-w-title-05" aria-describedby="ps-w-copy-05"></button>
+              <span class="k" id="ps-w-num-05">05</span>
+              <div class="ps-c-copy-wrap">
+                <span class="ps-c-title" id="ps-w-title-05">Weedy strips shelter rodents</span>
+                <p class="ps-c-copy" id="ps-w-copy-05">Weeds at the trunk give voles cover to girdle young vines<a class="ps-m" href="#ps-w4">W4</a>, and gophers favour weedy, untilled strips<a class="ps-m" href="#ps-w5">W5</a>. <a class="ps-link" href="/gopher/">See what gophers cost</a></p>
+              </div>
+            </li>
+          </ol>
+          <div class="ps-c-dots" data-ps-dots>
+            <button class="ps-c-dot" type="button" data-ps-jump="0" aria-controls="ps-w-steps" aria-pressed="true" aria-label="01: Young vines lose the most"></button>
+            <button class="ps-c-dot" type="button" data-ps-jump="1" aria-controls="ps-w-steps" aria-pressed="false" aria-label="02: Young blocks have the fewest options"></button>
+            <button class="ps-c-dot" type="button" data-ps-jump="2" aria-controls="ps-w-steps" aria-pressed="false" aria-label="03: A feeler only knows what it hits"></button>
+            <button class="ps-c-dot" type="button" data-ps-jump="3" aria-controls="ps-w-steps" aria-pressed="false" aria-label="04: So some growers spray instead"></button>
+            <button class="ps-c-dot" type="button" data-ps-jump="4" aria-controls="ps-w-steps" aria-pressed="false" aria-label="05: Weedy strips shelter rodents"></button>
+          </div>
+        </div>
+      </div>
+      <div class="ps-panels">
+        <div class="ps-panel">
+          <h3 class="ps-sub">What it adds up to</h3>
+          <p>None of this shows up as one line in the books. It shows up as stunted young vines, as replants, and as hours spent on the strip.</p>
+          <a class="btn ghost" href="/gopher/#cost">Work out what gophers cost you <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <div class="ps-panel ps-bridge">
+          <h3 class="ps-sub">What we&rsquo;re building</h3>
+          <p><strong>What the kit does:</strong> it is meant to see trunks, posts, stakes and drip line before the tool reaches them, and fold the tool early, before its rod touches anything. The same pass can also map gopher mounds.</p>
+          <p><strong>What it doesn&rsquo;t do yet:</strong> clear the patch right at the trunk. The tool still steps around each trunk, so that patch stays. We&rsquo;re not claiming to fix it.</p>
+          <p class="ps-status"><span class="chip amber"><span class="dot"></span>In development</span> First grower pilots are planned for spring 2027. They start in watch-only mode: the kit records what it would do, and the tool works as it does today.</p>
+        </div>
+      </div>
+      <details class="ps-sources">
+        <summary>Sources (9)</summary>
+        <ol>
+          <li id="ps-w1"><b>W1</b> <a href="https://pnwhandbooks.org/weed/horticultural/orchards-vineyards/vineyard-grape/weed-vegetation-management" target="_blank" rel="noopener">PNW Weed Management Handbook, vineyards</a> (US)</li>
+          <li id="ps-w3"><b>W3</b> <a href="https://cals.cornell.edu/news/2016/07/study-vineyard-cover-crops-save-expense-environment" target="_blank" rel="noopener">Cornell CALS, 2016</a> (US)</li>
+          <li id="ps-w4"><b>W4</b> <a href="https://ipm.ucanr.edu/PMG/r302700111.html" target="_blank" rel="noopener">UC IPM, grape weeds</a> (US)</li>
+          <li id="ps-w5"><b>W5</b> <a href="https://ipm.ucanr.edu/agriculture/grape/integrated-weed-management/" target="_blank" rel="noopener">UC IPM, integrated weed management in grapes</a> (US)</li>
+          <li id="ps-w6"><b>W6</b> <a href="https://flgp.cce.cornell.edu/timeline.php?id=2" target="_blank" rel="noopener">Cornell Finger Lakes Grape Program</a> (US)</li>
+          <li id="ps-w7"><b>W7</b> <a href="https://lergp.cce.cornell.edu/timeline.php?id=2" target="_blank" rel="noopener">Cornell Lake Erie Regional Grape Program</a> (US)</li>
+          <li id="ps-w8"><b>W8</b> Certified organic standards</li>
+          <li id="ps-w15"><b>W15</b> Our grower interviews, BC, 2026</li>
+          <li id="ps-w16"><b>W16</b> Our grower interviews, BC, 2026</li>
+        </ol>
+      </details>
+      </div>
       <div class="wd-side wd-hero">
         <div class="wd-text">
           <div class="wd-status">
             <p class="eyebrow">What we do</p>
             <span class="chip amber"><span class="dot"></span>In development</span>
           </div>
-          <h1 class="wd-h1">Under-row <em>weeder</em></h1>
+          <h2 class="wd-h1">Under-row <em>weeder</em></h2>
           <p class="lead">A tractor-mounted, vision-guided under-row weeding kit, in development.</p>
           <p class="wd-season">First grower pilots are planned for spring 2027.</p>
         </div>
@@ -77,8 +195,8 @@
           <figure class="wd-fig wd-render reveal"><div class="wd-vwrap"><video class="wd-video wd-renderv" muted loop playsinline preload="none" width="1280" height="800" poster="/assets/media/weeder-render/weeder-render-poster.jpg" aria-label="Computer-drawn vineyard row seen from a camera on the tractor; a faint green line weaves out around each trunk and post"><source src="/assets/media/weeder-render/weeder-render-800.webm" type="video/webm"><source src="/assets/media/weeder-render/weeder-render-800.mp4" type="video/mp4"></video><button class="wcv-play wd-play" type="button" hidden>Play the render</button><span class="wd-concept">Concept render: planned, not built</span></div><figcaption>Concept render: planned, not built. A computer-drawn vineyard row, seen from a camera on the right side of the tractor. <strong>The faint green line</strong> is the path the weeding tool would take: out around each trunk and post, then back in between.</figcaption></figure>
           <ol class="wd-steps">
             <li><span class="k">01</span><h3>Look ahead</h3><p>Sensors on the tractor find trunks, posts, stakes, sprinkler risers and drip line before the tiller reaches them, and keep track of each one as the tractor moves.</p></li>
-            <li><span class="k">02</span><h3>Avoid obstacles</h3><p>As each one reaches the tiller's path, the kit retracts the tiller or shifts it sideways around it, then brings it back in to weed between them.</p></li>
-            <li><span class="k">03</span><h3>Fail safe</h3><p>If the kit fails, the tiller stays out of the tree line.</p></li>
+            <li><span class="k">02</span><h3>Avoid obstacles</h3><p>As each one reaches the tool's path, the kit folds the tool back early, before its rod touches, then lets it swing back in to weed between them.</p></li>
+            <li><span class="k">03</span><h3>Fail safe</h3><p>On a camera or kit fault the tool stays retracted. If the kit loses power, the tiller falls back to its own trunk feeler. Not yet tested.</p></li>
           </ol>
         </div>
       </section>
@@ -126,7 +244,7 @@
           <p class="wcv-live" aria-live="polite"></p>
           </div>
         </div>
-        <p class="wd-note"><strong>Render setup:</strong> cameras 1.5 m up, angled 65&deg; out and 60&deg; down. The light border marks the edge of what the cameras see; black is where neither camera sees.</p>
+        <p class="wd-note"><strong>Render setup, an earlier camera layout:</strong> cameras 1.5 m up, angled 65&deg; out and 60&deg; down. The planned layout points them 75&deg; down and 55&deg; out. The light border marks the edge of what the cameras see; black is where neither camera sees.</p>
       </section>
       <section class="wd-block" id="model">
         <div class="wd-side">
@@ -154,7 +272,6 @@
             <li><b>42%</b><span>of BC agriculture employers could not find all the workers they needed in 2022 (CAHRC, 2024 factsheet).</span></li>
             <li><b>Two thirds</b><span>of direct expenses are labour in the BC Ministry of Agriculture's 2023 model budget for an Okanagan vineyard.</span></li>
           </ul>
-          <p>In French vineyards, an IFV engineer put robotized soil work at about &euro;1,000 per hectare a year, against &euro;450&ndash;650 for mechanical work by tractor and &euro;250 for chemical weeding (2023).</p>
         </div>
       </section>
       <div class="wd-links"><a class="btn ghost" href="/#pilots">How the spring 2027 pilots work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="/#what">Back to what we do</a></div>
@@ -201,6 +318,7 @@
 <script src="/assets/js/site.js" defer></script>
 <script src="/under-row-weeder/clip.js" defer></script>
 <script src="/under-row-weeder/viewer.js" defer></script>
+<script src="/assets/js/problem-section.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15e10db8485a4055a0745e1057180f8e"}'></script>
 </body>
