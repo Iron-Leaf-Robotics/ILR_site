@@ -1,4 +1,5 @@
-/* R83 G8: #cost calculator on /gopher/ (layout B, Ryan 2026-12-20): steps left, results sticky right; phone: steps then results. */
+/* R83 G8: #cost calculator on /gopher/ (layout B, Ryan 2026-12-20): inputs left, results sticky right.
+ * v3 (Fable item 7): five inputs in "Your block", the rest under a closed "Fine-tune"; phone: results first. */
 #cost {
   --gc-gap: clamp(1.5rem, 4vw, 3.5rem);
   --gc-cash: #2F9E6B;   /* validated pair on --card (dataviz validator, dark): lightness, chroma, normal-vision PASS; */
@@ -19,23 +20,34 @@
 #cost .gc-intro .lead { color: var(--muted); max-width: 36rem; }
 #cost .gc-noscript { margin-top: 2rem; color: var(--amber); }
 
-#cost .gc-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gc-gap); align-items: start; margin-top: var(--gc-gap); }
+/* Desktop: "Your block" and Fine-tune on the left, results sticky on the right (the form's boxes sit in the grid). */
+#cost .gc-grid {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr;
+  grid-template-areas: "core res" "tune res"; column-gap: var(--gc-gap); row-gap: .75rem; align-items: start; margin-top: var(--gc-gap);
+}
+#cost #gc-form { display: contents; }
+#cost .gc-core { grid-area: core; }
+#cost .gc-tune { grid-area: tune; }
+#cost .gc-results { grid-area: res; }
+#cost .gc-answer { display: none; }
 
-/* Steps */
-#cost .gc-step { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-raise); }
-#cost .gc-step + .gc-step { margin-top: .75rem; }
-#cost .gc-step[open] { border-color: var(--border-hi); }
-#cost .gc-step > summary {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem;
+/* Your block (always open) and Fine-tune (closed until asked) */
+#cost .gc-core, #cost .gc-tune { border: 1px solid var(--border-hi); border-radius: var(--radius-md); background: var(--bg-raise); }
+#cost .gc-tune:not([open]) { border-color: var(--border); }
+#cost .gc-core > .gc-st { padding: 1rem 1rem .5rem; }
+#cost .gc-tune > summary {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: .75rem;
   min-height: 56px; padding: .75rem 1rem; cursor: pointer; list-style: none;
 }
-#cost .gc-step > summary::-webkit-details-marker { display: none; }
-#cost .gc-step > summary::after { content: ""; grid-column: 3; width: .55rem; height: .55rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 .25rem .2rem 0; transition: transform .2s var(--ease-out); }
-#cost .gc-step[open] > summary::after { transform: rotate(-135deg); margin-bottom: -.2rem; }
-#cost .gc-num { color: var(--dim); font: 500 .8125rem/1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: .05em; }
-#cost .gc-st { font: 700 1.125rem/1.2 var(--display); font-stretch: 110%; color: var(--text); }
-#cost .gc-sum { grid-column: 2; grid-row: 2; margin-top: -.35rem; font: 500 .8125rem/1.3 var(--mono); color: var(--muted); }
-#cost .gc-step[open] .gc-sum { display: none; }
+#cost .gc-tune > summary::-webkit-details-marker { display: none; }
+#cost .gc-tune > summary::after { content: ""; grid-column: 2; grid-row: 1; width: .55rem; height: .55rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 .25rem .2rem 0; transition: transform .2s var(--ease-out); }
+#cost .gc-tune[open] > summary::after { transform: rotate(-135deg); margin-bottom: -.2rem; }
+#cost .gc-st { margin: 0; font: 700 1.125rem/1.2 var(--display); font-stretch: 110%; color: var(--text); }
+#cost .gc-sum { grid-column: 1; margin-top: .2rem; font-size: .8125rem; line-height: 1.35; color: var(--muted); }
+#cost .gc-group { border-top: 1px solid var(--border); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+#cost .gc-gt { margin: 0; padding: 1rem 1rem .4rem; font: 700 1rem/1.2 var(--display); font-stretch: 110%; color: var(--muted); }
+#cost .gc-own a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-hi); text-underline-offset: .2em; }
+#cost .gc-own a:hover { text-decoration-color: var(--mint); }
 #cost .gc-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; padding: .25rem 1rem 1.25rem; }
 #cost .gc-wide { grid-column: 1 / -1; }
 
@@ -54,15 +66,13 @@
 #cost .gc-seg { display: flex; flex-wrap: wrap; gap: .4rem; }
 #cost .gc-seg button { min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--border-hi); border-radius: 999px; background: var(--bg-deep); color: var(--muted); font: 600 .9375rem/1 var(--body); cursor: pointer; }
 #cost .gc-seg button[aria-checked="true"] { background: var(--mint); border-color: var(--mint); color: var(--bg-deep); }
-#cost .gc-seg.gc-small { margin-bottom: .5rem; }
+#cost .gc-seg.gc-small { margin-top: .5rem; }
 #cost .gc-seg.gc-small button { min-height: 36px; padding: .35rem .8rem; font-size: .8125rem; }
 
 #cost .gc-slider label { display: flex; justify-content: space-between; gap: 1rem; }
 #cost .gc-slider output { color: var(--mint); font: 600 1rem/1.2 var(--mono); }
 #cost input[type="range"] { width: 100%; height: 44px; accent-color: var(--mint); background: transparent; }
 #cost .gc-slider .gc-hint { margin-top: 0; }
-#cost .gc-killed .gc-in { max-width: calc(50% - .625rem); }
-@media (max-width: 30rem) { #cost .gc-killed .gc-in { max-width: none; } }
 #cost .gc-own { font-size: .8125rem; line-height: 1.45; color: var(--dim); }
 
 /* Results */
@@ -136,6 +146,9 @@
   #cost .gc-intro, #cost .gc-grid { grid-template-columns: minmax(0, 1fr); }
   #cost .gc-intro h2 { font-size: clamp(1.375rem, 6.4vw, 2.8rem); font-stretch: 110%; }
   #cost .gc-results { position: static; }
+  /* B: on a phone the answer comes first, then the five inputs, then Fine-tune. */
+  #cost .gc-grid { grid-template-rows: none; grid-template-areas: "res" "core" "tune"; }
+  #cost .gc-results { margin-bottom: 1.25rem; }
   #cost .gc-bar {
     position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); z-index: 40;
     display: flex; align-items: baseline; gap: .6rem; padding: .8rem 1rem; border: 1px solid var(--mint); border-radius: var(--radius-md);
