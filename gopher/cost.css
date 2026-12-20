@@ -46,8 +46,18 @@
 #cost .gc-sum { grid-column: 1; margin-top: .2rem; font-size: .8125rem; line-height: 1.35; color: var(--muted); }
 #cost .gc-group { border-top: 1px solid var(--border); scroll-margin-top: calc(var(--nav-h) + 1rem); }
 #cost .gc-gt { margin: 0; padding: 1rem 1rem .4rem; font: 700 1rem/1.2 var(--display); font-stretch: 110%; color: var(--muted); }
-#cost .gc-own a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-hi); text-underline-offset: .2em; }
-#cost .gc-own a:hover { text-decoration-color: var(--mint); }
+#cost .gc-core { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+#cost .gc-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 1.25rem; }
+#cost .gc-trio .gc-hint { grid-column: 1 / -1; margin-top: -.6rem; }
+#cost .gc-lrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; min-height: 2.25rem; margin-bottom: .35rem; }
+#cost .gc-lrow label { margin-bottom: 0; }
+@media (min-width: 30.01rem) { #cost label[for="gc-plantPrice"] { display: flex; align-items: center; min-height: 2.25rem; } }
+#cost .gc-for { font-size: .875rem; color: var(--muted); }
+#cost .gc-for a { color: var(--mint); white-space: nowrap; }
+#cost .gc-est { display: grid; gap: .25rem; margin: 0 0 .75rem; padding: .75rem 0 .25rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+#cost .gc-est-t { font-size: .8125rem; color: var(--dim); }
+#cost .gc-est .gc-body { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 0; }
+#cost .gc-est .gc-slider label { font-size: .875rem; font-weight: 500; color: var(--muted); margin-bottom: 0; }
 #cost .gc-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; padding: .25rem 1rem 1.25rem; }
 #cost .gc-wide { grid-column: 1 / -1; }
 
@@ -66,7 +76,7 @@
 #cost .gc-seg { display: flex; flex-wrap: wrap; gap: .4rem; }
 #cost .gc-seg button { min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--border-hi); border-radius: 999px; background: var(--bg-deep); color: var(--muted); font: 600 .9375rem/1 var(--body); cursor: pointer; }
 #cost .gc-seg button[aria-checked="true"] { background: var(--mint); border-color: var(--mint); color: var(--bg-deep); }
-#cost .gc-seg.gc-small { margin-top: .5rem; }
+#cost .gc-seg.gc-small { gap: .3rem; }
 #cost .gc-seg.gc-small button { min-height: 36px; padding: .35rem .8rem; font-size: .8125rem; }
 
 #cost .gc-slider label { display: flex; justify-content: space-between; gap: 1rem; }
@@ -77,6 +87,11 @@
 
 /* Results */
 #cost .gc-results { position: sticky; top: calc(var(--nav-h) + 1rem); display: grid; gap: 1.25rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--border-hi); border-radius: var(--radius-lg); background: var(--card); }
+/* Desktop: the card is taller than a laptop window, so it keeps to the window and scrolls inside; the break-even
+   and the yearly rows stay in view while the grower works through Fine-tune. */
+@media (min-width: 62.01rem) {
+  #cost .gc-results { max-height: calc(100vh - var(--nav-h) - 2rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border-hi) transparent; }
+}
 #cost .gc-breakeven { font: 800 clamp(1.45rem, 2.3vw, 1.9rem)/1.2 var(--display); font-stretch: 112%; letter-spacing: -.015em; color: var(--text); text-wrap: balance; }
 #cost .gc-stats { display: grid; gap: 0; margin: 0; }
 #cost .gc-stats > div { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--border); }
@@ -160,7 +175,8 @@
   #cost .gc-bar.off { opacity: 0; transform: translateY(1rem); pointer-events: none; }
 }
 @media (max-width: 30rem) {
-  #cost .gc-body { grid-template-columns: minmax(0, 1fr); padding-inline: .85rem; }
+  #cost .gc-body, #cost .gc-trio { grid-template-columns: minmax(0, 1fr); }
+  #cost .gc-body { padding-inline: .85rem; }
   #cost .gc-results { padding: 1.1rem; border-radius: var(--radius-md); }
   #cost .gc-actions .btn { width: 100%; justify-content: center; }
 }

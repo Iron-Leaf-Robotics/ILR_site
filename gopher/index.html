@@ -137,6 +137,7 @@
         <aside class="gc-results" id="gc-results" aria-labelledby="gc-results-title" aria-live="polite">
           <h2 id="gc-results-title" class="gc-sr">Your results</h2>
           <p class="gc-breakeven" id="gc-breakeven"></p>
+          <p class="gc-for" id="gc-for"></p>
           <dl class="gc-stats">
             <div><dt>Cost this year</dt><dd id="gc-cash"></dd></div>
             <div><dt>Crop lost</dt><dd id="gc-lost"></dd><small>What this year's replants won't grow while they catch up, plus set-back plants. Farm-gate value, before picking costs.</small></div>
@@ -154,11 +155,14 @@
           <div class="gc-scan">
             <dl>
               <div><dt>Scan cost a season</dt><dd id="gc-scancost"></dd></div>
+            </dl>
+            <div class="gc-est" id="gc-est" role="group" aria-labelledby="gc-est-t"><p class="gc-est-t" id="gc-est-t">Your own estimate</p></div>
+            <dl>
               <div><dt>Your savings estimate a year</dt><dd id="gc-savings"></dd></div>
               <div><dt>After the scan cost, a year</dt><dd id="gc-net"></dd></div>
               <div><dt>After the scan cost, over five years</dt><dd id="gc-net5"></dd></div>
             </dl>
-            <p class="gc-own">The savings come from <a class="gc-tune-link" href="#gc-group-scan">your two sliders under Fine-tune</a>: fewer plants lost and less time finding mounds. Drip repairs and trapping hours stay the same. Iron Leaf Robotics hasn't measured how much scanning reduces losses.</p>
+            <p class="gc-own">The savings come from your two sliders: fewer plants lost and less time finding mounds. Drip repairs and trapping hours stay the same. Iron Leaf Robotics hasn't measured how much scanning reduces losses.</p>
           </div>
 
           <div class="gc-actions">

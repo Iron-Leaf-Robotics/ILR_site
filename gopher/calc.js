@@ -34,9 +34,9 @@
       { k: 'bundle', label: 'Bundle size', unit: 'plants', step: 1, hint: 'Plants you buy but don\u2019t use still cost you.', out: 'effective' },
       { k: 'wage', label: 'Crew wage', unit: '$/h', step: 0.25 },
       { k: 'plantMin', label: 'Planting time', unit: 'min each', step: 1, hint: '0 if your plant price includes planting.' },
-      { k: 'waterVisitsPerWeek', label: 'Hand watering', unit: 'visits a week', step: 1, hint: 'Only if your drip doesn\u2019t reach a replant.' },
-      { k: 'waterWeeks', label: 'Watering season', unit: 'weeks', step: 1 },
-      { k: 'waterMin', label: 'Watering time', unit: 'min a visit', step: 0.5 }
+      { k: 'waterVisitsPerWeek', label: 'Hand watering', unit: 'visits a week', step: 1, trio: true },
+      { k: 'waterWeeks', label: 'Watering season', unit: 'weeks', step: 1, trio: true },
+      { k: 'waterMin', label: 'Watering time', unit: 'min a visit', step: 0.5, trio: true, trioHint: 'Hand watering only if your drip doesn\u2019t reach a replant.' }
     ] },
     { id: 'losses', title: 'Other losses', fields: [
       { k: 'setBack', label: 'Plants set back a year', unit: 'plants', step: 1, hint: 'Chewed but not killed.' },
@@ -48,10 +48,13 @@
     ] },
     { id: 'scan', title: 'Scanning', fields: [
       { k: 'scanPrice', label: 'Price an acre per scan', unit: '$', step: 1 },
-      { k: 'scansPerSeason', label: 'Scans a season', unit: '', step: 1 },
-      { k: 'saveLossPct', type: 'slider', label: 'Plant losses caught early enough to save', hint: 'Your own estimate.' },
-      { k: 'saveTimePct', type: 'slider', label: 'Mound-finding time a map saves you', hint: 'Your own estimate.' }
+      { k: 'scansPerSeason', label: 'Scans a season', unit: '', step: 1 }
     ] }
+  ];
+  // The grower's own savings estimate sits in the results, next to the savings it changes.
+  var ESTIMATE = [
+    { k: 'saveLossPct', type: 'slider', label: 'Plant losses caught early enough to save' },
+    { k: 'saveTimePct', type: 'slider', label: 'Mound-finding time a map saves you' }
   ];
 
   var state = {}, edited = {};
@@ -112,7 +115,8 @@
     form.appendChild(core);
 
     var tune = el('details', { class: 'gc-tune', id: 'gc-tune' });
-    tune.appendChild(el('summary', {}, '<span class="gc-st">Fine-tune</span><span class="gc-sum">Spacing, yield and price, stakes and planting, drip repairs, hours, scanning</span>'));
+    tune.appendChild(el('summary', {}, '<span class="gc-st">Fine-tune</span><span class="gc-sum">' +
+      STEPS.map(function (s) { return s.title; }).join(' \u00b7 ') + '</span>'));
     STEPS.forEach(function (s) {
       var g = el('div', { class: 'gc-group', id: 'gc-group-' + s.id, role: 'group', 'aria-labelledby': 'gc-group-' + s.id + '-t' });
       g.appendChild(el('h3', { class: 'gc-gt', id: 'gc-group-' + s.id + '-t' }, s.title));
@@ -120,12 +124,20 @@
       tune.appendChild(g);
     });
     form.appendChild(tune);
+
+    $('gc-est').appendChild(fields(ESTIMATE));
   }
 
   function fields(list) {
-    var body = el('div', { class: 'gc-body' });
+    var body = el('div', { class: 'gc-body' }), trio = null;
     list.forEach(function (f) {
-      if (f.type === 'crop') {
+      if (!f.trio) trio = null;
+      if (f.trio) {
+        // Three short fields on one row (hand watering), with one hint under the row.
+        if (!trio) { trio = el('div', { class: 'gc-trio gc-wide' }); body.appendChild(trio); }
+        trio.appendChild(numberInput(f));
+        if (f.trioHint) trio.appendChild(el('p', { class: 'gc-hint gc-trio-hint' }, f.trioHint));
+      } else if (f.type === 'crop') {
         var w = el('div', { class: 'gc-field gc-wide' });
         w.appendChild(el('span', { class: 'gc-label', id: 'gc-crop-label' }, f.label));
         var seg = el('div', { class: 'gc-seg', role: 'radiogroup', 'aria-labelledby': 'gc-crop-label' });
@@ -137,25 +149,29 @@
       } else if (f.type === 'out') {
         body.appendChild(el('p', { class: 'gc-out gc-wide', id: 'gc-out-ppa' }));
       } else if (f.type === 'killed') {
-        // Count or share: the pills sit under the box so this input lines up with the price beside it.
+        // Count or share: the pills sit on the label's row, above the box they change; the price label beside it
+        // gets the same row height so the two boxes line up.
         var w2 = numberInput(f);
         w2.classList.add('gc-killed');
+        var lrow = el('div', { class: 'gc-lrow' });
+        var tog = el('div', { class: 'gc-seg gc-small', role: 'radiogroup', 'aria-label': 'Count or share' });
+        tog.appendChild(el('button', { type: 'button', role: 'radio', 'data-mode': 'count' }, 'Count'));
+        tog.appendChild(el('button', { type: 'button', role: 'radio', 'data-mode': 'pct', 'aria-label': 'Share of plants' }, 'Share'));
+        lrow.appendChild(w2.querySelector('label'));
+        lrow.appendChild(tog);
+        w2.insertBefore(lrow, w2.firstChild);
         var pct = el('div', { class: 'gc-in gc-pct' });
         pct.appendChild(el('input', { id: 'gc-killedPct', name: 'killedPct', type: 'number', inputmode: 'decimal', min: '0', max: '100', step: '0.1', 'aria-label': 'Share of plants killed a year' }));
         pct.appendChild(el('span', { class: 'gc-unit' }, '% of plants'));
         w2.appendChild(pct);
         w2.appendChild(el('p', { class: 'gc-out', id: 'gc-out-killed' }));
-        var tog = el('div', { class: 'gc-seg gc-small', role: 'radiogroup', 'aria-label': 'Count or share' });
-        tog.appendChild(el('button', { type: 'button', role: 'radio', 'data-mode': 'count' }, 'Count'));
-        tog.appendChild(el('button', { type: 'button', role: 'radio', 'data-mode': 'pct' }, 'Share of plants'));
-        w2.appendChild(tog);
         body.appendChild(w2);
       } else if (f.type === 'slider') {
         var id = 'gc-' + f.k;
         var w4 = el('div', { class: 'gc-field gc-wide gc-slider' });
         w4.appendChild(el('label', { for: id }, f.label + ' <output id="' + id + '-out" for="' + id + '"></output>'));
         w4.appendChild(el('input', { id: id, name: f.k, type: 'range', min: '0', max: '100', step: '5' }));
-        w4.appendChild(el('p', { class: 'gc-hint' }, f.hint));
+        if (f.hint) w4.appendChild(el('p', { class: 'gc-hint' }, f.hint));
         body.appendChild(w4);
       } else {
         body.appendChild(numberInput(f));
@@ -189,7 +205,19 @@
     form.querySelector('.gc-pct').hidden = o.killedMode !== 'pct';
     $('gc-killed').closest('.gc-in').hidden = o.killedMode === 'pct';
     $('gc-out-ppa').innerHTML = '<b>' + o.ppa.toLocaleString('en-CA') + '</b> ' + crop.plantWord + ' an acre at ' + o.rowFt + ' by ' + o.plantFt + ' ft &middot; <b>' + o.totalPlants.toLocaleString('en-CA') + '</b> in these blocks';
-    $('gc-out-replant').innerHTML = '= <b>' + fmtc(d.perPlant) + '</b> a replant once the costs under Fine-tune are added';
+    // Name what one replant counts, not where it is set.
+    var parts = [];
+    if (o.stake > 0) parts.push('stake');
+    if (o.tube > 0) parts.push('guard');
+    if (o.shipShare > 0) parts.push('shipping');
+    if (o.plantMin > 0) parts.push('planting time');
+    if (d.perPlantWater > 0) parts.push('watering');
+    $('gc-out-replant').innerHTML = '= <b>' + fmtc(d.perPlant) + '</b> a replant' + (parts.length
+      ? ' with the ' + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0])
+      : ': the ' + crop.plantOne + ' alone, no stake, guard or planting time added');
+    var forText = o.acres + (o.acres === 1 ? ' acre' : ' acres') + ' of ' + crop.label.toLowerCase() + ' in leaf ' + o.blockAge +
+      ', with ' + (Object.keys(edited).length ? 'your' : 'the starting') + ' numbers.';
+    $('gc-for').innerHTML = forText + ' <a href="#gc-core">Change them</a>';
     $('gc-out-killed').textContent = o.killedMode === 'pct' ? '= ' + o.killed.toLocaleString('en-CA') + ' ' + crop.plantWord + ' a year' : (o.totalPlants ? '= ' + (100 * o.killed / o.totalPlants).toFixed(1) + '% of your ' + crop.plantWord : '');
     $('gc-out-effective').textContent = d.waste > 0
       ? 'Buying ' + d.bought + ' to replace ' + o.killed + ' makes each one cost you ' + fmtc(d.effectivePlantPrice) + '.'
@@ -250,7 +278,8 @@
     $('gc-placeholders').textContent = D.placeholders;
   }
 
-  form.addEventListener('input', function (e) {
+  // Inputs live in the form and (the two savings sliders) in the results card.
+  form.closest('.gc-grid').addEventListener('input', function (e) {
     var i = e.target;
     if (i.name) { state[i.name] = i.value; edited[i.name] = true; }
     render();
@@ -274,15 +303,6 @@
       try { document.execCommand('copy'); done(); } catch (err) { $('gc-copied').textContent = 'Copy didn\u2019t work here; select the numbers on the page instead.'; }
       document.body.removeChild(ta);
     }
-  });
-
-  // "your two sliders under Fine-tune" opens Fine-tune at Scanning.
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a.gc-tune-link');
-    if (!a) return;
-    e.preventDefault();
-    $('gc-tune').open = true;
-    $('gc-group-scan').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   build();
