@@ -1,0 +1,127 @@
+/* R83 2026-12-20: the Problem section, moved from the home page to the top of /gopher/ (rules copied from
+   the home page's inline styles: page-wide section rules, the step viewer and #problem). */
+  /* Astra C: page-wide */
+  .home-section {
+    padding-block: clamp(3.25rem, 6vw, 5.5rem);
+    --section-gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  .home-section .section-head {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 1rem clamp(1.5rem, 3.5vw, 3rem);
+    margin-bottom: var(--section-gap);
+  }
+  .home-section h2 { max-width: none; font-size: clamp(2rem, 3.7vw, 3rem); text-wrap: balance; }
+  .home-section h2 em { display: block; }
+  .home-section .lead { margin: 0; line-height: 1.5; text-wrap: pretty; }
+  @media (max-width: 54rem) {
+    .home-section .section-head { grid-template-columns: minmax(0, 1fr); }
+    .home-section h2 { font-size: clamp(1.5rem, 7vw, 3rem); font-stretch: 110%; }
+    .home-section .eyebrow { margin-bottom: 1rem; }
+  }
+
+  .pass { position: relative; padding: clamp(2rem, 5vw, 4rem) 0; }
+  .pass-viewer { position: relative; }
+  .pass-grid { width: 100%; display: grid; grid-template-columns: 1.25fr .75fr; gap: 3.5rem; align-items: center; }
+  .pass-title { font-family: var(--mono); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); margin-bottom: 1rem; display: flex; justify-content: space-between; gap: 1rem; }
+  .pass-title .count { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pass-stage { position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--bg-deep); aspect-ratio: 16 / 10; width: 100%; }
+  .pass-stage .layer { position: absolute; inset: 0; opacity: 0; transition: opacity .3s var(--ease-out); }
+  .pass-stage .layer > img, .pass-stage .layer > video { width: 100%; height: 100%; object-fit: cover; }
+  .pass[data-step="0"] .layer[data-step="0"], .pass[data-step="1"] .layer[data-step="1"],
+  .pass[data-step="2"] .layer[data-step="2"], .pass[data-step="3"] .layer[data-step="3"] { opacity: 1; }
+  .layer .layer-tag { position: absolute; left: 1rem; bottom: 1rem; z-index: 4; max-width: calc(100% - 2rem); }
+  .layer .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,16,12,.75), rgba(7,16,12,0) 45%); z-index: 2; pointer-events: none; }
+  .layer.review > img, .layer.report > img { object-fit: contain; background: var(--bg-deep); }
+  .pass-stage .layer.report { display: block; }  /* not the home .report grid */
+  .pass-actions { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-top: 1rem; }
+  .pass-actions[hidden] { display: none; }
+  .pass-actions button { min-height: 2.75rem; padding: .65rem 1rem; border: 1px solid var(--border-hi); border-radius: 999px; color: var(--text); background: var(--card); font: 500 .8rem var(--mono); cursor: pointer; }
+  .pass-actions button:hover:not(:disabled) { border-color: var(--mint); }
+  .pass-actions button:disabled { opacity: .4; cursor: default; }
+  .pass-hint { color: var(--dim); font: .72rem var(--mono); text-align: center; }
+
+  /* Astra C: #problem */
+  #problem h1 { font-size: clamp(1.8rem, 3.45vw, 2.8rem); }
+  #problem .pass { padding: 0; }
+  #problem .pass-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem clamp(1.5rem, 3.5vw, 3rem); align-items: stretch; }
+  #problem .pass-title { margin: 0; align-items: center; color: var(--text); letter-spacing: normal; text-transform: none; }
+  #problem .pass-title h3 { font: 800 clamp(1.125rem, 2vw, 1.6rem)/1.2 var(--display); font-stretch: 118%; letter-spacing: -.02em; }
+  #problem .count, #problem .pass-hint { font: 500 .78rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  #problem .count { color: var(--mint); }
+  #problem .pass-hint { color: var(--muted); text-align: left; align-self: center; }
+  #problem .pass-stage { aspect-ratio: 4 / 3; border-radius: var(--radius-md); }
+  #problem .prob-views, #problem .prob-views figure { margin: 0; height: 100%; }
+  #problem .prob-voices > div, #problem .prob-q { display: flex; flex-direction: column; }
+  #problem .prob-q { flex: 1; margin: 0; }
+  #problem blockquote { flex: 1; }
+  #problem .pass-step-copy { text-wrap: pretty; }
+  #problem .prob-views img { width: 100%; height: 100%; object-fit: contain; }
+  #problem .prob-views figcaption {
+    position: absolute; left: .75rem; top: .75rem;
+    font: .75rem/1.4 var(--mono); color: var(--text);
+    background: rgba(7,16,12,.85); padding: .3rem .55rem; border-radius: var(--radius-sm);
+  }
+  #problem .pass-actions { margin-top: .75rem; gap: .5rem; }
+  #problem .pass-actions button { width: 6rem; padding-inline: .25rem; }
+  #problem .pass-actions button:disabled { opacity: .6; background: transparent; }
+  #problem .pass-schematic-note { color: var(--muted); font-size: .91rem; text-align: center; line-height: 1.3; }
+  #problem .pass-steps { gap: .5rem; }
+  #problem .pass-step {
+    display: grid; grid-template-columns: 2.25rem 1fr; height: 100%; align-items: baseline; align-content: center;
+    padding: 1.15rem 1.4rem; line-height: 1.25;
+  }
+  #problem .pass-step .k { font-size: .88rem; color: var(--muted); margin: 0; }
+  #problem .pass-step-title { font-size: 1.3rem; }
+  #problem .pass-step-copy { grid-column: 2; font-size: 1.05rem; }
+  #problem .pass-step[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); }
+  #problem .pass-step[aria-pressed="true"] :is(.k, .pass-step-title) { color: var(--mint); }
+  #problem .pass-step[aria-pressed="true"] .pass-step-copy { color: var(--text); }
+
+  #problem .prob-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: var(--section-gap);
+    background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
+  }
+  #problem .prob-stats > div { display: flex; flex-direction: column; background: var(--card); padding: 1.4rem 1.2rem .5rem; }
+  #problem .prob-stats b { font: 800 clamp(1.35rem, 2vw, 1.8rem)/1.1 var(--display); font-stretch: 118%; letter-spacing: -.02em; }
+  #problem .prob-stats small { font-size: .94rem; margin: .55rem 0 .25rem; line-height: 1.4; text-wrap: pretty; }
+  #problem .src { margin-top: auto; }
+  #problem .src a { display: flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .82rem; line-height: 1.4; text-underline-offset: .2em; }
+  #problem .src a:hover { color: var(--mint); }
+  #problem .prob-calc { margin-top: 1.1rem; }
+  #problem .prob-calc a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--mint); font-weight: 600; text-underline-offset: .25em; }
+  #problem .prob-calc a:hover { color: var(--mint-hi); }
+  #problem .prob-calc svg { width: 1rem; height: 1rem; flex: none; }
+  #problem .prob-voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: var(--section-gap); }
+  #problem .prob-voices h3 { color: var(--mint); margin-bottom: .65rem; font-size: 1.18rem; }
+  #problem blockquote { margin: 0; font-size: 1.12rem; line-height: 1.45; text-wrap: pretty; }
+  #problem .prob-q figcaption { margin-top: .7rem; font: .78rem var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  @media (max-width: 64rem) {
+    #problem .pass-step { padding: .7rem .85rem; grid-template-columns: 2rem 1fr; }
+    #problem .pass-step-title { font-size: 1.125rem; }
+    #problem .pass-step-copy { font-size: .95rem; line-height: 1.45; }
+    #problem .prob-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 54rem) {
+    #problem h1 { font-size: clamp(1.375rem, 6.45vw, 2.8rem); }
+    #problem .pass-grid { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
+    #problem .pass-hint { display: none; }
+    #problem .pass-title { gap: .5rem; }
+    #problem .pass-title h3 { font-stretch: 105%; }
+    #problem .pass-actions button { width: 5.25rem; flex: none; }
+    #problem .pass-schematic-note { font-size: .825rem; text-wrap: balance; }
+    #problem .prob-voices { grid-template-columns: 1fr; gap: 1.5rem; }
+    #problem blockquote { font-size: 1.02rem; }
+    #problem .prob-q figcaption, #problem .prob-voices h3 { margin-block: .35rem; }
+  }
+  @media (max-width: 32rem) {
+    #problem .prob-stats > div { padding: 1rem .7rem .5rem; }
+    #problem .prob-stats b { font-stretch: 104%; font-size: 5vw; }
+    #problem .prob-stats small { font-size: .875rem; }
+    #problem .src a { font-size: .765rem; }
+  }
+
+  /* As the page's first section and its h1 (sized like the Gopher page's former h1). */
+  #problem.home-section { padding-top: 0; }
+  #problem h1 { max-width: none; font-size: min(4.2vw, 3.4rem); font-stretch: 115%; line-height: 1.04; text-wrap: balance; }
+  #problem h1 em { display: block; }
+  @media (max-width: 54rem) { #problem h1 { font-size: clamp(1.8rem, 9.5vw, 3.4rem); } }

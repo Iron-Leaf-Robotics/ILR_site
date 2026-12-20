@@ -272,10 +272,13 @@
     }
   });
 
-  // Hide the phone results bar while the results themselves are on screen.
+  // Phone results bar: only while the steps are on screen and the results are not (the page has a lot above them).
   var bar = document.getElementById('gc-bar'), res = document.getElementById('gc-results');
   if ('IntersectionObserver' in window && bar && res) {
-    new IntersectionObserver(function (es) { bar.classList.toggle('off', es[0].isIntersecting); }, { threshold: 0.15 }).observe(res);
+    var seen = { form: false, res: false };
+    var show = function () { bar.classList.toggle('off', !seen.form || seen.res); };
+    new IntersectionObserver(function (es) { seen.form = es[0].isIntersecting; show(); }, { threshold: 0 }).observe(form);
+    new IntersectionObserver(function (es) { seen.res = es[0].isIntersecting; show(); }, { threshold: 0.15 }).observe(res);
   }
 
   build();

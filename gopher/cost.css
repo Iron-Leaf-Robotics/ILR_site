@@ -1,15 +1,16 @@
-/* R83 G8: #cost calculator. Layout B: steps left, results sticky right (desktop); steps then results (phone). */
+/* R83 G8: #cost calculator on /gopher/ (layout B, Ryan 2026-12-20): steps left, results sticky right; phone: steps then results. */
 #cost {
   --gc-gap: clamp(1.5rem, 4vw, 3.5rem);
   --gc-cash: #2F9E6B;   /* validated pair on --card (dataviz validator, dark): lightness, chroma, normal-vision PASS; */
   --gc-lost: #B58E22;   /* CVD protan 7.4 = floor band, so the chart also has a legend, labels and a 2px gap. */
-  padding: 0 0 var(--gc-gap);
+  padding-block: var(--gc-gap);
+  border-top: 1px solid var(--border);
   line-height: 1.5;
 }
 #cost p { margin: 0; }
 #cost p, #cost li { text-wrap: pretty; }
 #cost .eyebrow { margin-bottom: .75rem; letter-spacing: .1em; }
-#cost h1 { font-size: clamp(2.4rem, 4.65vw, 4.125rem); }
+#cost .gc-intro h2 { font-size: clamp(1.8rem, 3.45vw, 2.8rem); font-stretch: 125%; line-height: 1.06; max-width: none; }
 #cost h2 { max-width: none; font-size: clamp(1.5rem, 2.5vw, 2.125rem); line-height: 1.12; }
 #cost .gc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
@@ -127,33 +128,23 @@
 /* Phone results bar */
 #cost .gc-bar { display: none; }
 
-#cost .gc-sources { margin-top: var(--gc-gap); padding-top: var(--gc-gap); border-top: 1px solid var(--border); }
+#cost .gc-sources { margin-top: var(--gc-gap); padding-top: 1.25rem; border-top: 1px solid var(--border); }
+#cost .gc-sources > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; cursor: pointer; list-style: none; }
+#cost .gc-sources > summary::-webkit-details-marker { display: none; }
+#cost .gc-sources > summary h2 { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+#cost .gc-sources > summary::after { content: ""; flex: none; width: .55rem; height: .55rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s var(--ease-out); }
+#cost .gc-sources[open] > summary::after { transform: rotate(-135deg); }
 #cost .gc-sources > p { margin-top: .75rem; max-width: 48rem; color: var(--muted); }
 #cost .gc-sources ol { margin: 1.25rem 0 0; padding-left: 1.25rem; display: grid; gap: .6rem; color: var(--muted); font-size: .9375rem; max-width: 60rem; }
 #cost .gc-sources b { color: var(--text); font-weight: 600; }
 #cost .gc-sources a { color: var(--mint); overflow-wrap: anywhere; }
 #cost .gc-ph { color: var(--amber); }
 
-/* Layout C: results first, steps in two columns beneath. */
-.gc-c #cost .gc-grid { grid-template-columns: minmax(0, 1fr); }
-.gc-c #cost .gc-results { position: static; order: -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gc-gap); }
-.gc-c #cost .gc-breakeven { grid-column: 1 / -1; font-size: clamp(1.6rem, 3vw, 2.4rem); }
-.gc-c #cost .gc-stats { grid-column: 1; grid-row: 2 / 4; align-self: start; align-content: start; }
-.gc-c #cost .gc-chart { grid-column: 2; grid-row: 2; border-top: 0; padding-top: 0; }
-.gc-c #cost .gc-scan { grid-column: 2; grid-row: 3; }
-.gc-c #cost .gc-actions { grid-column: 1 / -1; }
-.gc-c #cost .gc-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: start; }
-.gc-c #cost .gc-step + .gc-step { margin-top: 0; }
-.gc-c #cost .gc-body { grid-template-columns: minmax(0, 1fr); }
 
 @media (max-width: 62rem) {
   #cost .gc-intro, #cost .gc-grid { grid-template-columns: minmax(0, 1fr); }
-  #cost h1 { font-size: clamp(2.125rem, 10.5vw, 4rem); }
+  #cost .gc-intro h2 { font-size: clamp(1.375rem, 6.4vw, 2.8rem); font-stretch: 110%; }
   #cost .gc-results { position: static; }
-  .gc-c #cost .gc-results { grid-template-columns: minmax(0, 1fr); }
-  .gc-c #cost .gc-stats, .gc-c #cost .gc-chart, .gc-c #cost .gc-scan, .gc-c #cost .gc-breakeven { grid-column: 1; grid-row: auto; }
-  .gc-c #cost .gc-chart { padding-top: 1rem; border-top: 1px solid var(--border); }
-  .gc-c #cost .gc-steps { grid-template-columns: minmax(0, 1fr); }
   #cost .gc-bar {
     position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); z-index: 40;
     display: flex; align-items: baseline; gap: .6rem; padding: .8rem 1rem; border: 1px solid var(--mint); border-radius: var(--radius-md);
