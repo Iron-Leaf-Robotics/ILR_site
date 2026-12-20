@@ -342,3 +342,4 @@ html.page-locked{overflow:hidden}
 .page-head .tour-again{justify-self:start;margin-top:.4rem}
 @media(prefers-reduced-motion:reduce){.tour-hole{transition:none}.tour-hole::after{animation:none}.tour-card{transition:none}}
 @media print{.tour-layer{display:none!important}}
+.sample-banner-link{color:var(--mint);text-decoration:underline;text-underline-offset:.2em;white-space:nowrap;display:inline-block;padding-block:.35rem;margin-block:-.35rem}

@@ -3282,6 +3282,14 @@ async function load() {
   const sampleBanner = document.querySelector('#sample-banner');
   if (state.farm.farm.banner) {
     sampleBanner.textContent = state.farm.farm.banner;
+    const bl = state.farm.farm.banner_link;
+    if (bl && bl.text && typeof bl.href === 'string' && bl.href.startsWith('/')) {
+      const a = document.createElement('a');
+      a.href = bl.href;
+      a.textContent = bl.text;
+      a.className = 'sample-banner-link';
+      sampleBanner.append(' ', a);
+    }
     sampleBanner.hidden = false;
   }
   document.documentElement.dataset.portalLoadState = 'ready';
