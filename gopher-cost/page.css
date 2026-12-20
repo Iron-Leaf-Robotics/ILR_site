@@ -138,7 +138,7 @@
 .gc-c #cost .gc-grid { grid-template-columns: minmax(0, 1fr); }
 .gc-c #cost .gc-results { position: static; order: -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gc-gap); }
 .gc-c #cost .gc-breakeven { grid-column: 1 / -1; font-size: clamp(1.6rem, 3vw, 2.4rem); }
-.gc-c #cost .gc-stats { grid-column: 1; grid-row: 2 / 4; }
+.gc-c #cost .gc-stats { grid-column: 1; grid-row: 2 / 4; align-self: start; align-content: start; }
 .gc-c #cost .gc-chart { grid-column: 2; grid-row: 2; border-top: 0; padding-top: 0; }
 .gc-c #cost .gc-scan { grid-column: 2; grid-row: 3; }
 .gc-c #cost .gc-actions { grid-column: 1 / -1; }
