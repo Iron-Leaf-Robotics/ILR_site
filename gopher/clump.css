@@ -1,13 +1,13 @@
 /* Astra C: #intro */
-#intro { padding: 0 0 clamp(2.75rem, 5vw, 4.5rem); }
+#intro { padding-block: clamp(2.75rem, 5vw, 4.5rem); border-top: 1px solid var(--border); }
 #intro .gp-hero {
   display: grid;
   grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
   gap: 1.35rem clamp(2rem, 4vw, 3.5rem);
 }
 #intro .gp-heading { align-self: end; }
-#intro h1 { font-size: min(4.2vw, 3.4rem); font-stretch: 115%; line-height: 1.04; }
-#intro h1 em { display: block; }
+#intro h2 { font-size: min(4.2vw, 3.4rem); font-stretch: 115%; line-height: 1.04; }
+#intro h2 em { display: block; }
 #intro .btn { margin-top: 1.65rem; border-radius: 999px; }
 #intro .clump-fig { margin: 0; grid-area: 1 / 2 / 3; align-self: center; }
 #intro .clump-video {
@@ -22,6 +22,6 @@
 @media (max-width: 55rem) {
   #intro .gp-hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   #intro .clump-fig { grid-area: auto; }
-  #intro h1 { font-size: clamp(1.8rem, 9.5vw, 3.4rem); }
+  #intro h2 { font-size: clamp(1.8rem, 9.5vw, 3.4rem); }
   #intro .btn { margin-top: 1.25rem; }
 }
