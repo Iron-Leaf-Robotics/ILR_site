@@ -228,7 +228,8 @@
 
 
     $('gc-breakeven').textContent = r.breakEven.sentence;
-    if ($('gc-breakeven-m')) { $('gc-breakeven-m').textContent = r.breakEven.sentence; $('gc-total-m').textContent = fmt(r.totalYearly); }
+    // C: the phone answer card above the inputs (the inputs are right under it, so no "Change them" link there).
+    if ($('gc-breakeven-m')) { $('gc-breakeven-m').textContent = r.breakEven.sentence; $('gc-for-m').textContent = forText; }
     $('gc-cash').textContent = fmt(r.costThisYear);
     $('gc-lost').textContent = fmt(r.lostCrop);
     $('gc-total').textContent = fmt(r.totalYearly);

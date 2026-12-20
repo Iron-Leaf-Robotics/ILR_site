@@ -168,11 +168,11 @@
     grid-area: ans; display: grid; gap: .75rem; padding: 1.1rem; border: 1px solid var(--border-hi);
     border-radius: var(--radius-md); background: var(--card);
   }
-  #cost .gc-answer-sub { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; padding-top: .75rem; border-top: 1px solid var(--border); font-size: .9375rem; color: var(--muted); }
-  #cost .gc-answer-sub b { margin-left: .35rem; font: 600 1.125rem/1.3 var(--mono); color: var(--text); }
-  #cost .gc-answer-sub a { color: var(--mint); font-size: .875rem; }
-  #cost .gc-results .gc-breakeven { display: none; }
-  #cost .gc-results .gc-stats > div:first-child { border-top: 0; padding-top: 0; }
+  #cost .gc-answer-sub { font-size: .875rem; color: var(--muted); }
+  #cost .gc-answer-sub a { color: var(--mint); white-space: nowrap; }
+  /* The answer card carries the break-even and which block; the card below is the breakdown, with its own heading. */
+  #cost .gc-results .gc-breakeven, #cost .gc-results .gc-for { display: none; }
+  #cost #gc-results-title { position: static; width: auto; height: auto; overflow: visible; clip: auto; font: 700 1.125rem/1.2 var(--display); font-stretch: 110%; color: var(--text); }
   #cost .gc-results { margin-top: 1.25rem; }
   #cost .gc-bar {
     position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); z-index: 40;
