@@ -228,6 +228,7 @@
 
 
     $('gc-breakeven').textContent = r.breakEven.sentence;
+    if ($('gc-breakeven-m')) { $('gc-breakeven-m').textContent = r.breakEven.sentence; $('gc-total-m').textContent = fmt(r.totalYearly); }
     $('gc-cash').textContent = fmt(r.costThisYear);
     $('gc-lost').textContent = fmt(r.lostCrop);
     $('gc-total').textContent = fmt(r.totalYearly);
