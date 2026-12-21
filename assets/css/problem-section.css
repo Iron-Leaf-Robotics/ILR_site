@@ -397,3 +397,8 @@
   #leaf .lv2-pulse .lv2-pulse-toggle { transition: none; }
 }
 /* R83 leaf-v2:end */
+/* R83 G9 leaf: no timeline panel (Ryan 2026-12-20); points full width, all visible */
+#leaf .ps-c.lv2-noviewer .ps-c-viewer { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) {
+  #leaf .ps-c.lv2-noviewer .ps-c-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
