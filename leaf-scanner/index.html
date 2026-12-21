@@ -49,7 +49,7 @@
   <section id="leaf" aria-labelledby="leaf-title">
     <div class="wrap">
 <!-- R83 leaf-v2:problem -->
-      <div class="ps ps-c lv2-noviewer" id="problem" role="region" aria-labelledby="ps-title">
+      <div class="ps ps-c lv2-noviewer" id="problem" role="region" aria-labelledby="ps-title" data-ps-viewer data-step="0">
       <div class="ps-head">
         <div>
           <p class="eyebrow">The problem</p>
@@ -61,7 +61,8 @@
         <div class="ps-c-list-wrap">
           <h3 class="ps-sub">Why it costs more than it looks</h3>
           <ol class="ps-points ps-c-points" id="ps-l-steps">
-            <li class="ps-c-point" data-ps-step="0" data-ps-point="01">
+            <li class="ps-c-point is-active" data-ps-step="0" data-ps-point="01">
+              <button class="ps-c-select" type="button" data-ps-select="0" aria-controls="ps-l-steps" aria-pressed="true" aria-labelledby="ps-l-num-01 ps-l-title-01" aria-describedby="ps-l-copy-01"></button>
               <span class="k" id="ps-l-num-01">01</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-01">Shortfalls cost before they show</span>
@@ -69,6 +70,7 @@
               </div>
             </li>
             <li class="ps-c-point" data-ps-step="1" data-ps-point="02">
+              <button class="ps-c-select" type="button" data-ps-select="1" aria-controls="ps-l-steps" aria-pressed="false" aria-labelledby="ps-l-num-02 ps-l-title-02" aria-describedby="ps-l-copy-02"></button>
               <span class="k" id="ps-l-num-02">02</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-02">One sample stands in for the whole block</span>
@@ -76,6 +78,7 @@
               </div>
             </li>
             <li class="ps-c-point" data-ps-step="2" data-ps-point="03">
+              <button class="ps-c-select" type="button" data-ps-select="2" aria-controls="ps-l-steps" aria-pressed="false" aria-labelledby="ps-l-num-03 ps-l-title-03" aria-describedby="ps-l-copy-03"></button>
               <span class="k" id="ps-l-num-03">03</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-03">The answer comes late</span>
@@ -83,6 +86,7 @@
               </div>
             </li>
             <li class="ps-c-point" data-ps-step="3" data-ps-point="04">
+              <button class="ps-c-select" type="button" data-ps-select="3" aria-controls="ps-l-steps" aria-pressed="false" aria-labelledby="ps-l-num-04 ps-l-title-04" aria-describedby="ps-l-copy-04"></button>
               <span class="k" id="ps-l-num-04">04</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-04">One number hides the patchwork</span>
@@ -90,6 +94,7 @@
               </div>
             </li>
             <li class="ps-c-point" data-ps-step="4" data-ps-point="05">
+              <button class="ps-c-select" type="button" data-ps-select="4" aria-controls="ps-l-steps" aria-pressed="false" aria-labelledby="ps-l-num-05 ps-l-title-05" aria-describedby="ps-l-copy-05"></button>
               <span class="k" id="ps-l-num-05">05</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-05">Too little and too much both cost</span>
@@ -97,6 +102,7 @@
               </div>
             </li>
             <li class="ps-c-point" data-ps-step="5" data-ps-point="06">
+              <button class="ps-c-select" type="button" data-ps-select="5" aria-controls="ps-l-steps" aria-pressed="false" aria-labelledby="ps-l-num-06 ps-l-title-06" aria-describedby="ps-l-copy-06"></button>
               <span class="k" id="ps-l-num-06">06</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-06">Results don&rsquo;t always turn into action</span>
@@ -111,6 +117,11 @@
             <button class="ps-c-dot" type="button" data-ps-jump="3" aria-controls="ps-l-steps" aria-pressed="false" aria-label="04: One number hides the patchwork"></button>
             <button class="ps-c-dot" type="button" data-ps-jump="4" aria-controls="ps-l-steps" aria-pressed="false" aria-label="05: Too little and too much both cost"></button>
             <button class="ps-c-dot" type="button" data-ps-jump="5" aria-controls="ps-l-steps" aria-pressed="false" aria-label="06: Results don&rsquo;t always turn into action"></button>
+          </div>
+          <div class="ps-c-controls lv2-swipe-controls" data-ps-controls hidden>
+            <button class="ps-c-nav" type="button" data-ps-prev aria-controls="ps-l-steps" disabled>Previous</button>
+            <span class="ps-c-count" data-ps-count aria-live="polite" aria-atomic="true">1 of 6</span>
+            <button class="ps-c-nav" type="button" data-ps-next aria-controls="ps-l-steps">Next</button>
           </div>
         </div>
       </div>
