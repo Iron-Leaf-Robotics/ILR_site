@@ -433,6 +433,7 @@
 #leaf .lv2-fit-stats span { color: var(--muted); line-height: 1.35; }
 #leaf .lv2-research { margin-top: clamp(1.75rem, 4vw, 2.75rem); padding: clamp(1.1rem, 2.5vw, 1.6rem); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); }
 #leaf .lv2-research-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+@media (min-width: 54.01rem) { #leaf .lv2-research-hint { display: none; } }
 #leaf .lv2-research-hint { font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
 #leaf .lv2-research h3 { margin: 0 0 1rem; font-size: clamp(1.2rem, 2.2vw, 1.5rem); }
 #leaf .lv2-research-rows { list-style: none; margin: 0 calc(-1 * clamp(1.1rem, 2.5vw, 1.6rem)); padding: 0 clamp(1.1rem, 2.5vw, 1.6rem) .6rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(17rem, 31%); gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(1.1rem, 2.5vw, 1.6rem); overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
