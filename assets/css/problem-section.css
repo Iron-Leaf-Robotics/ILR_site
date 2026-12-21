@@ -414,7 +414,7 @@
 /* R83 leaf-fit */
 #leaf .lv2-fit { margin-top: clamp(3rem, 6vw, 5rem); }
 #leaf .lv2-crops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
-#leaf .lv2-crop { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); overflow: hidden; }
+#leaf .lv2-crop { display: flex; flex-direction: column; min-width: 0; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); overflow: hidden; }
 #leaf .lv2-crop-fig { position: relative; margin: 0; background: #0B1A14; grid-area: auto; align-self: stretch; }
 #leaf .lv2-crop-fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 #leaf .lv2-crop-fig figcaption { position: absolute; left: .75rem; top: .7rem; padding: .15rem .5rem; border-radius: 999px; background: rgba(11, 26, 20, .72); font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
