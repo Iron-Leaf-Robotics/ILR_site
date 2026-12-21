@@ -432,9 +432,11 @@
 #leaf .lv2-fit-stats b { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; font-weight: 600; color: var(--mint); }
 #leaf .lv2-fit-stats span { color: var(--muted); line-height: 1.35; }
 #leaf .lv2-research { margin-top: clamp(1.75rem, 4vw, 2.75rem); padding: clamp(1.1rem, 2.5vw, 1.6rem); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+#leaf .lv2-research-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+#leaf .lv2-research-hint { font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
 #leaf .lv2-research h3 { margin: 0 0 1rem; font-size: clamp(1.2rem, 2.2vw, 1.5rem); }
-#leaf .lv2-research-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.75rem; }
-#leaf .lv2-research-rows li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .9rem; margin: 0; padding: .9rem 0 0; border-top: 1px solid var(--border); }
+#leaf .lv2-research-rows { list-style: none; margin: 0 calc(-1 * clamp(1.1rem, 2.5vw, 1.6rem)); padding: 0 clamp(1.1rem, 2.5vw, 1.6rem) .6rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(17rem, 31%); gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(1.1rem, 2.5vw, 1.6rem); overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+#leaf .lv2-research-rows li { display: grid; grid-template-rows: auto 1fr; align-content: start; gap: .6rem; margin: 0; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: rgba(11, 26, 20, .55); scroll-snap-align: start; }
 #leaf .lv2-research-tag { align-self: start; justify-self: start; padding: .2rem .55rem; border-radius: 999px; border: 1px solid var(--border); font: 500 .68rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
 #leaf .lv2-research-rows li:nth-child(n+3) .lv2-research-tag { color: var(--muted); }
 #leaf .lv2-research-rows b { display: block; margin-bottom: .25rem; color: var(--text); font-weight: 600; }
@@ -443,8 +445,7 @@
 #leaf .lv2-fit-close { margin: clamp(1.25rem, 3vw, 2rem) 0 0; max-width: 44rem; color: var(--muted); line-height: 1.55; }
 @media (max-width: 54rem) {
   #leaf .lv2-crops { grid-template-columns: minmax(0, 1fr); }
-  #leaf .lv2-research-rows { grid-template-columns: minmax(0, 1fr); }
-  #leaf .lv2-research-rows li { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+  #leaf .lv2-research-rows { grid-auto-columns: 82%; }
   #leaf .lv2-fit-stats { gap: .6rem; }
   #leaf .lv2-fit-stats b { font-size: clamp(1.7rem, 8.5vw, 2.4rem); }
   #leaf .lv2-fit-stats span { font-size: .86rem; }
