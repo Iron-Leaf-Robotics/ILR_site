@@ -411,3 +411,41 @@
 }
 /* R83 G9 2026-12-21: clamshell head render is near-square */
 #leaf #lv2-head-render img { aspect-ratio: 1024 / 1000; }
+/* R83 leaf-fit */
+#leaf .lv2-fit { margin-top: clamp(3rem, 6vw, 5rem); }
+#leaf .lv2-crops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+#leaf .lv2-crop { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); overflow: hidden; }
+#leaf .lv2-crop-fig { position: relative; margin: 0; background: #0B1A14; }
+#leaf .lv2-crop-fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+#leaf .lv2-crop-fig figcaption { position: absolute; left: .75rem; top: .7rem; padding: .15rem .5rem; border-radius: 999px; background: rgba(11, 26, 20, .72); font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#leaf .lv2-crop-text { padding: 1rem 1.1rem 1.15rem; }
+#leaf .lv2-crop-text h3 { margin: 0 0 .6rem; font-size: 1.3rem; }
+#leaf .lv2-crop-text dl { margin: 0; display: grid; gap: .45rem; }
+#leaf .lv2-crop-text dl div { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: .75rem; }
+#leaf .lv2-crop-text dt { font: 500 .74rem var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mint); padding-top: .12rem; }
+#leaf .lv2-crop-text dd { margin: 0; color: var(--text); line-height: 1.4; }
+#leaf .lv2-crop-dots, #leaf .lv2-crop-controls { display: none !important; }
+#leaf .lv2-fit-stats { list-style: none; margin: clamp(1.25rem, 3vw, 2rem) 0 0; padding: clamp(1rem, 2.5vw, 1.5rem) 0 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+#leaf .lv2-fit-stats li { display: grid; gap: .3rem; }
+#leaf .lv2-fit-stats b { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; font-weight: 600; color: var(--mint); }
+#leaf .lv2-fit-stats span { color: var(--muted); line-height: 1.35; }
+#leaf .lv2-fit-close { margin: clamp(1.25rem, 3vw, 2rem) 0 0; max-width: 44rem; color: var(--muted); line-height: 1.55; }
+@media (max-width: 54rem) {
+  #leaf .lv2-crops { grid-template-columns: minmax(0, 1fr); }
+  #leaf .lv2-fit-stats { gap: .6rem; }
+  #leaf .lv2-fit-stats b { font-size: clamp(1.7rem, 8.5vw, 2.4rem); }
+  #leaf .lv2-fit-stats span { font-size: .86rem; }
+  #leaf .lv2-fit-b.ps-c-js .lv2-crop { display: none; }
+  #leaf .lv2-fit-b.ps-c-js .lv2-crop.is-active { display: flex; }
+  #leaf .lv2-fit-b.ps-c-js .lv2-crop-dots { display: flex !important; margin-top: .85rem; }
+  #leaf .lv2-fit-b.ps-c-js .lv2-crop-controls { display: flex !important; }
+  #leaf .lv2-fit-b .lv2-crop-fig img { aspect-ratio: 1 / 1; }
+  #leaf .lv2-fit-c .lv2-crops { gap: .75rem; }
+  #leaf .lv2-fit-c .lv2-crop { display: grid; grid-template-columns: 38% minmax(0, 1fr); }
+  #leaf .lv2-fit-c .lv2-crop-fig img { height: 100%; }
+  #leaf .lv2-fit-c .lv2-crop-text { padding: .8rem .85rem; }
+  #leaf .lv2-fit-c .lv2-crop-text h3 { font-size: 1.1rem; margin-bottom: .45rem; }
+  #leaf .lv2-fit-c .lv2-crop-text dl div { grid-template-columns: minmax(0, 1fr); gap: .05rem; }
+  #leaf .lv2-fit-c .lv2-crop-fig figcaption { left: .4rem; top: .4rem; font-size: .6rem; }
+}
+/* /R83 leaf-fit */
