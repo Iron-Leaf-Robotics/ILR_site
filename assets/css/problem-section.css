@@ -424,6 +424,8 @@
 #leaf .lv2-crop-text dl div { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: .75rem; }
 #leaf .lv2-crop-text dt { font: 500 .74rem var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mint); padding-top: .12rem; }
 #leaf .lv2-crop-text dd { margin: 0; color: var(--text); line-height: 1.4; }
+#leaf .lv2-crop-why { margin: .8rem 0 0; padding-top: .75rem; border-top: 1px solid var(--border); color: var(--muted); line-height: 1.5; font-size: .95rem; }
+#leaf .lv2-crop-why b { display: block; margin-bottom: .2rem; color: var(--text); font-weight: 600; }
 #leaf .lv2-crop-dots, #leaf .lv2-crop-controls, #leaf .lv2-crop-select { display: none !important; }
 #leaf .lv2-fit-stats { list-style: none; margin: clamp(1.25rem, 3vw, 2rem) 0 0; padding: clamp(1rem, 2.5vw, 1.5rem) 0 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 #leaf .lv2-fit-stats li { display: grid; gap: .3rem; }
