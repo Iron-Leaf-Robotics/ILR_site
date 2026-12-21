@@ -409,3 +409,5 @@
   #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active .ps-c-title { color: var(--text); }
   #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active .ps-c-copy { color: var(--muted); }
 }
+/* R83 G9 2026-12-21: clamshell head render is near-square */
+#leaf #lv2-head-render img { aspect-ratio: 1024 / 1000; }
