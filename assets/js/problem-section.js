@@ -208,3 +208,112 @@
     init();
   }
 })();
+
+/* R83 leaf-v2:pulse-video */
+(function () {
+  'use strict';
+
+  var videos = Array.prototype.slice.call(document.querySelectorAll('video[data-lv2-video]'));
+  if (!videos.length) return;
+
+  function init(video) {
+    var wrap = video.closest('[data-lv2-video-wrap]') || video.parentNode;
+    var toggle = wrap ? wrap.querySelector('[data-lv2-video-toggle]') : null;
+    var sources = Array.prototype.slice.call(video.querySelectorAll('source[data-lv2-src]'));
+    var media = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var reduced = !!(media && media.matches);
+    var loaded = false;
+    var visible = false;
+    var userPaused = reduced;
+
+    function syncButton() {
+      if (!toggle) return;
+      var playing = !video.paused && !video.ended;
+      toggle.textContent = playing ? 'Pause the loop' : 'Play the loop';
+      toggle.setAttribute('aria-pressed', String(playing));
+    }
+
+    function loadSources() {
+      if (loaded) return;
+      loaded = true;
+      sources.forEach(function (source) {
+        var src = source.getAttribute('data-lv2-src');
+        if (src) source.setAttribute('src', src);
+      });
+      video.preload = 'metadata';
+      video.load();
+    }
+
+    function playVideo() {
+      if (reduced && userPaused) return;
+      loadSources();
+      var attempt = video.play();
+      if (attempt && attempt.catch) {
+        attempt.catch(function () {
+          userPaused = true;
+          syncButton();
+        });
+      }
+    }
+
+    if (reduced) {
+      video.autoplay = false;
+      video.removeAttribute('autoplay');
+    }
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        if (video.paused) {
+          userPaused = false;
+          loadSources();
+          playVideo();
+        } else {
+          userPaused = true;
+          video.pause();
+        }
+      });
+    }
+
+    video.addEventListener('play', syncButton);
+    video.addEventListener('pause', syncButton);
+    video.addEventListener('ended', syncButton);
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          visible = entry.isIntersecting;
+          if (visible) {
+            if (!reduced && !userPaused) playVideo();
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(video);
+    } else if (!reduced) {
+      playVideo();
+    }
+
+    if (media) {
+      var onPreferenceChange = function (event) {
+        reduced = event.matches;
+        if (reduced) {
+          video.autoplay = false;
+          video.removeAttribute('autoplay');
+          userPaused = true;
+          if (!video.paused) video.pause();
+        } else if (visible && !userPaused) {
+          playVideo();
+        }
+        syncButton();
+      };
+      if (media.addEventListener) media.addEventListener('change', onPreferenceChange);
+      else if (media.addListener) media.addListener(onPreferenceChange);
+    }
+
+    syncButton();
+  }
+
+  videos.forEach(init);
+})();
+/* /R83 leaf-v2:pulse-video */

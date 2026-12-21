@@ -129,3 +129,271 @@
   :is(#weeder, #leaf) .ps-c .ps-c-nav,
   :is(#weeder, #leaf) .ps-c .ps-c-dot::before { transition: none; }
 }
+
+/* R83 leaf-v2:start */
+/* Leaf-v2 additions only. Every selector is #leaf-scoped and uses lv2-* classes. */
+
+@keyframes lv2-pin-pulse {
+  0% { transform: scale(.82); opacity: .7; }
+  72%, 100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* Problem section: vertical season timeline in the sticky left stage. */
+#leaf .lv2-timeline-stage {
+  padding: clamp(1.15rem, 2.5vw, 1.65rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raise);
+}
+#leaf .lv2-timeline-stage .lv2-season-vertical {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: .15rem 0 0;
+  padding: 0 0 0 1.5rem;
+  border: 0;
+  border-left: 2px solid var(--border-hi);
+  list-style: none;
+}
+#leaf .lv2-timeline-stage .lv2-season-vertical li {
+  position: relative;
+  padding: .05rem 0 1.35rem;
+  border: 0;
+}
+#leaf .lv2-timeline-stage .lv2-season-vertical li:last-child { padding-bottom: 0; }
+#leaf .lv2-timeline-stage .lv2-season-vertical li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 7px);
+  top: .32rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 3px var(--bg-raise);
+}
+#leaf .lv2-timeline-stage .lv2-season-vertical li:last-child::before { background: var(--amber); }
+#leaf .lv2-timeline-stage .lv2-season-vertical b {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--text);
+  font-size: .95rem;
+  line-height: 1.35;
+}
+#leaf .lv2-timeline-stage .lv2-season-vertical span {
+  display: block;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+/* Variant B: full-width still, always-visible pins, two-column key. */
+#leaf .lv2-b-render .lv2-b-fig {
+  position: static;
+  top: auto;
+  grid-area: auto;
+  align-self: start;
+  margin: 0 0 clamp(1.15rem, 2.5vw, 1.6rem);
+}
+#leaf .lv2-b-render .lv2-b-media {
+  position: relative;
+  background: var(--bg-deep);
+  border-radius: var(--radius-lg);
+}
+#leaf .lv2-b-render .lv2-b-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-deep);
+}
+#leaf .lv2-b-render .lv2-pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bg-deep);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+#leaf .lv2-b-render .lv2-pin-pulse {
+  grid-area: 1 / 1;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--mint);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: lv2-pin-pulse 2.8s var(--ease-out) infinite;
+}
+#leaf .lv2-b-render .lv2-pin-dot {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid rgba(7, 16, 12, .58);
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--bg-deep);
+  font: 600 .68rem/1 var(--mono);
+  letter-spacing: .01em;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .38);
+  transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out);
+}
+#leaf .lv2-b-render .lv2-pin:hover .lv2-pin-dot,
+#leaf .lv2-b-render .lv2-pin:focus-visible .lv2-pin-dot,
+#leaf .lv2-b-render .lv2-pin.is-linked .lv2-pin-dot {
+  transform: scale(1.16);
+  box-shadow: 0 0 0 .34rem var(--mint-soft), 0 2px 16px rgba(0, 0, 0, .42);
+}
+#leaf .lv2-b-render .lv2-pin:hover .lv2-pin-pulse,
+#leaf .lv2-b-render .lv2-pin:focus-visible .lv2-pin-pulse,
+#leaf .lv2-b-render .lv2-pin.is-linked .lv2-pin-pulse { animation-duration: 1.8s; }
+#leaf .lv2-b-render .lv2-pin:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+#leaf .lv2-b-render .lv2-b-key {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.5vw, 1rem);
+  align-items: stretch;
+}
+#leaf .lv2-b-render .lv2-b-item {
+  align-items: start;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  transition: border-color .25s var(--ease-out), background .25s var(--ease-out), box-shadow .25s var(--ease-out);
+}
+#leaf .lv2-b-render .lv2-b-item .k {
+  padding-top: .12rem;
+  color: var(--mint);
+  font: 500 clamp(.82rem, 1.3vw, .95rem)/1.25 var(--mono);
+}
+#leaf .lv2-b-render .lv2-b-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#leaf .lv2-b-render .lv2-b-copy strong {
+  color: var(--text);
+  font-weight: 700;
+}
+#leaf .lv2-b-render .lv2-b-item:hover { border-color: var(--border-hi); }
+#leaf .lv2-b-render .lv2-b-item:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+#leaf .lv2-b-render .lv2-b-item.is-linked {
+  border-color: var(--mint);
+  background: var(--mint-soft);
+  box-shadow: 0 0 0 2px var(--mint-soft);
+}
+
+/* Shared render close line. */
+#leaf .lv2-render .lv2-close {
+  margin: 1.25rem 0 0;
+  padding: .95rem 1.1rem;
+  border-left: 2px solid var(--mint);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--card);
+  color: var(--text);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+/* Pulse loop: video left, copy right; stacked on narrow screens. */
+#leaf .lv2-pulse .lv2-pulse-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+#leaf .lv2-pulse .lv2-pulse-grid > .lv2-pulse-fig,
+#leaf .lv2-pulse .lv2-pulse-grid > .lv2-pulse-copy { min-width: 0; }
+#leaf .lv2-pulse .lv2-pulse-fig {
+  grid-area: auto;
+  align-self: center;
+  position: static;
+  top: auto;
+  margin: 0;
+}
+#leaf .lv2-pulse .lv2-pulse-media {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-deep);
+}
+#leaf .lv2-pulse .lv2-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--bg-deep);
+}
+#leaf .lv2-pulse .lv2-pulse-fig figcaption {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.45;
+}
+#leaf .lv2-pulse .lv2-pulse-copy .eyebrow { margin-bottom: .75rem; }
+#leaf .lv2-pulse .lv2-pulse-toggle {
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .55rem .9rem;
+  border: 1px solid var(--border-hi);
+  border-radius: 999px;
+  background: rgba(7, 16, 12, .86);
+  color: var(--text);
+  font: 500 .74rem/1.2 var(--mono);
+  cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+#leaf .lv2-pulse .lv2-pulse-toggle:hover {
+  border-color: var(--mint);
+  background: var(--bg-raise);
+}
+#leaf .lv2-pulse .lv2-pulse-toggle:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+@media (max-width: 54rem) {
+  #leaf .lv2-b-render .lv2-b-key { grid-template-columns: minmax(0, 1fr); }
+  #leaf .lv2-pulse .lv2-pulse-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  #leaf .lv2-pulse .lv2-pulse-fig { align-self: start; }
+}
+@media (max-width: 30rem) {
+  #leaf .lv2-timeline-stage { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #leaf .lv2-b-render .lv2-pin-pulse {
+    animation: none;
+    opacity: .34;
+    transform: scale(1.06);
+  }
+  #leaf .lv2-b-render .lv2-pin-dot,
+  #leaf .lv2-b-render .lv2-b-item,
+  #leaf .lv2-pulse .lv2-pulse-toggle { transition: none; }
+}
+/* R83 leaf-v2:end */
