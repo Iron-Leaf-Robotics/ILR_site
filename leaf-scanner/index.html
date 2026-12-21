@@ -49,7 +49,7 @@
   <section id="leaf" aria-labelledby="leaf-title">
     <div class="wrap">
 <!-- R83 leaf-v2:problem -->
-      <div class="ps ps-c" id="problem" role="region" aria-labelledby="ps-title" data-ps-viewer data-step="0">
+      <div class="ps ps-c lv2-noviewer" id="problem" role="region" aria-labelledby="ps-title" data-ps-viewer data-step="0">
       <div class="ps-head">
         <div>
           <p class="eyebrow">The problem</p>
@@ -58,25 +58,11 @@
         <p class="lead">A tissue test is a good reading of one sample on one day. The block keeps changing after it.</p>
       </div>
       <div class="ps-c-viewer">
-        <div class="ps-c-stage lv2-timeline-stage" id="ps-l-timeline">
-          <h3 class="ps-sub">A season of tissue testing</h3>
-          <ol class="ps-season lv2-season-vertical" aria-label="A season of tissue testing">
-            <li><b>Bloom</b><span>Grape sampling window in BC</span></li>
-            <li><b>Late July to early August</b><span>Apple and cherry sampling window in BC</span></li>
-            <li><b>About 70 to 100 days after bloom</b><span>Veraison: the steadiest grape reading</span></li>
-            <li><b>Then</b><span>Results come back, often after this season&rsquo;s crop is set</span></li>
-          </ol>
-          <div class="ps-c-controls" data-ps-controls hidden>
-            <button class="ps-c-nav" type="button" data-ps-prev aria-controls="ps-l-steps" disabled>Previous</button>
-            <span class="ps-c-count" data-ps-count aria-live="polite" aria-atomic="true">1 of 6</span>
-            <button class="ps-c-nav" type="button" data-ps-next aria-controls="ps-l-steps">Next</button>
-          </div>
-        </div>
         <div class="ps-c-list-wrap">
           <h3 class="ps-sub">Why it costs more than it looks</h3>
           <ol class="ps-points ps-c-points" id="ps-l-steps">
             <li class="ps-c-point is-active" data-ps-step="0" data-ps-point="01">
-              <button class="ps-c-select" type="button" data-ps-select="0" aria-controls="ps-l-timeline" aria-pressed="true" aria-labelledby="ps-l-num-01 ps-l-title-01" aria-describedby="ps-l-copy-01"></button>
+              <button class="ps-c-select" type="button" data-ps-select="0" aria-controls="ps-l-steps" aria-pressed="true" aria-labelledby="ps-l-num-01 ps-l-title-01" aria-describedby="ps-l-copy-01"></button>
               <span class="k" id="ps-l-num-01">01</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-01">Shortfalls cost before they show</span>
@@ -84,7 +70,7 @@
               </div>
             </li>
             <li class="ps-c-point" data-ps-step="1" data-ps-point="02">
-              <button class="ps-c-select" type="button" data-ps-select="1" aria-controls="ps-l-timeline" aria-pressed="false" aria-labelledby="ps-l-num-02 ps-l-title-02" aria-describedby="ps-l-copy-02"></button>
+              <button class="ps-c-select" type="button" data-ps-select="1" aria-controls="ps-l-steps" aria-pressed="false" aria-labelledby="ps-l-num-02 ps-l-title-02" aria-describedby="ps-l-copy-02"></button>
               <span class="k" id="ps-l-num-02">02</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-02">One sample stands in for the whole block</span>
@@ -92,7 +78,7 @@
               </div>
             </li>
             <li class="ps-c-point" data-ps-step="2" data-ps-point="03">
-              <button class="ps-c-select" type="button" data-ps-select="2" aria-controls="ps-l-timeline" aria-pressed="false" aria-labelledby="ps-l-num-03 ps-l-title-03" aria-describedby="ps-l-copy-03"></button>
+              <button class="ps-c-select" type="button" data-ps-select="2" aria-controls="ps-l-steps" aria-pressed="false" aria-labelledby="ps-l-num-03 ps-l-title-03" aria-describedby="ps-l-copy-03"></button>
               <span class="k" id="ps-l-num-03">03</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-03">The answer comes late</span>
@@ -100,7 +86,7 @@
               </div>
             </li>
             <li class="ps-c-point" data-ps-step="3" data-ps-point="04">
-              <button class="ps-c-select" type="button" data-ps-select="3" aria-controls="ps-l-timeline" aria-pressed="false" aria-labelledby="ps-l-num-04 ps-l-title-04" aria-describedby="ps-l-copy-04"></button>
+              <button class="ps-c-select" type="button" data-ps-select="3" aria-controls="ps-l-steps" aria-pressed="false" aria-labelledby="ps-l-num-04 ps-l-title-04" aria-describedby="ps-l-copy-04"></button>
               <span class="k" id="ps-l-num-04">04</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-04">One number hides the patchwork</span>
@@ -108,7 +94,7 @@
               </div>
             </li>
             <li class="ps-c-point" data-ps-step="4" data-ps-point="05">
-              <button class="ps-c-select" type="button" data-ps-select="4" aria-controls="ps-l-timeline" aria-pressed="false" aria-labelledby="ps-l-num-05 ps-l-title-05" aria-describedby="ps-l-copy-05"></button>
+              <button class="ps-c-select" type="button" data-ps-select="4" aria-controls="ps-l-steps" aria-pressed="false" aria-labelledby="ps-l-num-05 ps-l-title-05" aria-describedby="ps-l-copy-05"></button>
               <span class="k" id="ps-l-num-05">05</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-05">Too little and too much both cost</span>
@@ -116,7 +102,7 @@
               </div>
             </li>
             <li class="ps-c-point" data-ps-step="5" data-ps-point="06">
-              <button class="ps-c-select" type="button" data-ps-select="5" aria-controls="ps-l-timeline" aria-pressed="false" aria-labelledby="ps-l-num-06 ps-l-title-06" aria-describedby="ps-l-copy-06"></button>
+              <button class="ps-c-select" type="button" data-ps-select="5" aria-controls="ps-l-steps" aria-pressed="false" aria-labelledby="ps-l-num-06 ps-l-title-06" aria-describedby="ps-l-copy-06"></button>
               <span class="k" id="ps-l-num-06">06</span>
               <div class="ps-c-copy-wrap">
                 <span class="ps-c-title" id="ps-l-title-06">Results don&rsquo;t always turn into action</span>
@@ -131,6 +117,11 @@
             <button class="ps-c-dot" type="button" data-ps-jump="3" aria-controls="ps-l-steps" aria-pressed="false" aria-label="04: One number hides the patchwork"></button>
             <button class="ps-c-dot" type="button" data-ps-jump="4" aria-controls="ps-l-steps" aria-pressed="false" aria-label="05: Too little and too much both cost"></button>
             <button class="ps-c-dot" type="button" data-ps-jump="5" aria-controls="ps-l-steps" aria-pressed="false" aria-label="06: Results don&rsquo;t always turn into action"></button>
+          </div>
+          <div class="ps-c-controls lv2-swipe-controls" data-ps-controls hidden>
+            <button class="ps-c-nav" type="button" data-ps-prev aria-controls="ps-l-steps" disabled>Previous</button>
+            <span class="ps-c-count" data-ps-count aria-live="polite" aria-atomic="true">1 of 6</span>
+            <button class="ps-c-nav" type="button" data-ps-next aria-controls="ps-l-steps">Next</button>
           </div>
         </div>
       </div>
@@ -197,29 +188,29 @@
           <div class="ps-c-stage">
             <figure class="ps-fig ps-c-fig">
               <div class="ps-render ps-c-render" id="lv2-light-render">
-                <img src="/assets/media/leaf-renders/leaf-light-b-800.webp" srcset="/assets/media/leaf-renders/leaf-light-b-800.webp 800w, /assets/media/leaf-renders/leaf-light-b-1600.webp 1600w" sizes="(max-width: 54rem) 92vw, 680px" width="1600" height="1000" loading="lazy" alt="Illustration of a cut through a grape leaf showing the waxy top skin, chlorophyll, spongy layer, water, vein and pore, with blue, red, near-infrared and water-band light">
+                <img src="/assets/media/leaf-renders/leaf-light-r3-800.webp" srcset="/assets/media/leaf-renders/leaf-light-r3-800.webp 800w, /assets/media/leaf-renders/leaf-light-r3-1600.webp 1600w" sizes="(max-width: 54rem) 92vw, 680px" width="1600" height="1000" loading="lazy" alt="Illustration of a cut through a grape leaf showing the waxy top skin, chlorophyll, spongy layer, water, vein and pore, with blue, red, near-infrared and water-band light">
                 <span class="ps-tag">Illustration, not data</span>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 41.5%; --y: 35.3%;" data-ps-pin="01" data-ps-select-point="01" aria-controls="lv2-light-steps" aria-label="01: Wax and top skin">
+                <button class="ps-pin lv2-pin" type="button" style="--x: 42.7%; --y: 55.9%;" data-ps-pin="01" data-ps-select-point="01" aria-controls="lv2-light-steps" aria-label="01: Wax and top skin">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">01</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 24.8%; --y: 42.2%;" data-ps-pin="02" data-ps-select-point="02" aria-controls="lv2-light-steps" aria-label="02: Chlorophyll">
+                <button class="ps-pin lv2-pin" type="button" style="--x: 22.0%; --y: 62.5%;" data-ps-pin="02" data-ps-select-point="02" aria-controls="lv2-light-steps" aria-label="02: Chlorophyll">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">02</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 45.8%; --y: 59.2%;" data-ps-pin="03" data-ps-select-point="03" aria-controls="lv2-light-steps" aria-label="03: Spongy layer">
+                <button class="ps-pin lv2-pin" type="button" style="--x: 45.7%; --y: 80.0%;" data-ps-pin="03" data-ps-select-point="03" aria-controls="lv2-light-steps" aria-label="03: Spongy layer">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">03</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 78.0%; --y: 57.8%;" data-ps-pin="04" data-ps-select-point="04" aria-controls="lv2-light-steps" aria-label="04: Water">
+                <button class="ps-pin lv2-pin" type="button" style="--x: 81.0%; --y: 79.2%;" data-ps-pin="04" data-ps-select-point="04" aria-controls="lv2-light-steps" aria-label="04: Water">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">04</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 17.1%; --y: 56.4%;" data-ps-pin="05" data-ps-select-point="05" aria-controls="lv2-light-steps" aria-label="05: Vein">
+                <button class="ps-pin lv2-pin" type="button" style="--x: 12.3%; --y: 83.4%;" data-ps-pin="05" data-ps-select-point="05" aria-controls="lv2-light-steps" aria-label="05: Vein">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">05</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 64.1%; --y: 65.9%;" data-ps-pin="06" data-ps-select-point="06" aria-controls="lv2-light-steps" aria-label="06: Pore">
+                <button class="ps-pin lv2-pin" type="button" style="--x: 67.1%; --y: 88.2%;" data-ps-pin="06" data-ps-select-point="06" aria-controls="lv2-light-steps" aria-label="06: Pore">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">06</span>
                 </button>
@@ -302,48 +293,40 @@
             <p class="eyebrow">Planned 2027 design</p>
             <h2 class="ps-h" id="lv2-head-title">The 2027 scanner, <em>opened up</em></h2>
           </div>
-          <p class="lead">A clip holds the leaf flat against a small glass window. Behind it, a ring of LEDs lights the leaf one colour at a time, and sensors in the middle read what comes back.</p>
+          <p class="lead">The leaf sits between two halves. On one side, a ring of LEDs lights it one colour at a time and sensors read the light that comes back. On the other side, more sensors read the light that passes through.</p>
         </div>
         <div class="ps-c-viewer">
           <div class="ps-c-stage">
             <figure class="ps-fig ps-c-fig">
               <div class="ps-render ps-c-render" id="lv2-head-render">
-                <img src="/assets/media/leaf-renders/leaf-head-a-800.webp" srcset="/assets/media/leaf-renders/leaf-head-a-800.webp 800w, /assets/media/leaf-renders/leaf-head-a-1600.webp 1600w" sizes="(max-width: 54rem) 92vw, 680px" width="1600" height="1000" loading="lazy" alt="Illustration of the planned 2027 leaf scanner opened up, showing the clip, glass window, black baffle, ring of LEDs, sensors, main board and back cover">
+                <img src="/assets/media/leaf-renders/leaf-head-r3-800.webp" srcset="/assets/media/leaf-renders/leaf-head-r3-800.webp 640w, /assets/media/leaf-renders/leaf-head-r3-1600.webp 1024w" sizes="(max-width: 54rem) 92vw, 680px" width="1024" height="1000" loading="lazy" alt="Illustration of the planned 2027 leaf scanner, a clamshell opened on a grape leaf: the back jaw with its rear sensors, the spring hinge, the ring of LEDs and front sensors under the leaf, and the main board in the grip, cut away">
                 <span class="ps-tag">Illustration: planned design</span>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 36.2%; --y: 42.1%;" data-ps-pin="01" data-ps-select-point="01" aria-controls="lv2-head-steps" aria-label="01: Clip">
+                <button class="ps-pin lv2-pin" type="button" style="--x: 43.1%; --y: 27.9%;" data-ps-pin="01" data-ps-select-point="01" aria-controls="lv2-head-steps" aria-label="01: Back jaw">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">01</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 44.0%; --y: 41.9%;" data-ps-pin="02" data-ps-select-point="02" aria-controls="lv2-head-steps" aria-label="02: Glass window">
+                <button class="ps-pin lv2-pin" type="button" style="--x: 29.2%; --y: 46.2%;" data-ps-pin="02" data-ps-select-point="02" aria-controls="lv2-head-steps" aria-label="02: Spring hinge">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">02</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 48.6%; --y: 48.9%;" data-ps-pin="03" data-ps-select-point="03" aria-controls="lv2-head-steps" aria-label="03: Black baffle">
+                <button class="ps-pin lv2-pin" type="button" style="--x: 46.2%; --y: 61.3%;" data-ps-pin="03" data-ps-select-point="03" aria-controls="lv2-head-steps" aria-label="03: Ring of 16 LEDs, under the leaf">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">03</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 56.5%; --y: 66.2%;" data-ps-pin="04" data-ps-select-point="04" aria-controls="lv2-head-steps" aria-label="04: Ring of 16 LEDs">
+                <button class="ps-pin lv2-pin" type="button" style="--x: 31.6%; --y: 75.0%;" data-ps-pin="04" data-ps-select-point="04" aria-controls="lv2-head-steps" aria-label="04: Grip">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">04</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 61.6%; --y: 58.8%;" data-ps-pin="05" data-ps-select-point="05" aria-controls="lv2-head-steps" aria-label="05: Sensors">
+                <button class="ps-pin lv2-pin" type="button" style="--x: 54.4%; --y: 79.2%;" data-ps-pin="05" data-ps-select-point="05" aria-controls="lv2-head-steps" aria-label="05: Main board">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">05</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 68.4%; --y: 79.7%;" data-ps-pin="06" data-ps-select-point="06" aria-controls="lv2-head-steps" aria-label="06: Main board">
-                  <span class="ps-pin-pulse" aria-hidden="true"></span>
-                  <span class="ps-pin-dot" aria-hidden="true">06</span>
-                </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 74.1%; --y: 89.6%;" data-ps-pin="07" data-ps-select-point="07" aria-controls="lv2-head-steps" aria-label="07: Back cover">
-                  <span class="ps-pin-pulse" aria-hidden="true"></span>
-                  <span class="ps-pin-dot" aria-hidden="true">07</span>
-                </button>
               </div>
-              <figcaption>Illustration of a planned design, not a built device. The circuit boards are drawn from our design files; the case isn't designed yet and is drawn to our size targets.</figcaption>
+              <figcaption>Illustration of a planned design, not a built device. The front circuit boards are drawn from our design files; the clamshell case and the back sensors aren&rsquo;t designed yet and are drawn to show the idea.</figcaption>
             </figure>
             <div class="ps-c-controls" data-ps-controls hidden>
               <button class="ps-c-nav" type="button" data-ps-prev aria-controls="lv2-head-steps" disabled>Previous</button>
-              <span class="ps-c-count" data-ps-count aria-live="polite" aria-atomic="true">1 of 7</span>
+              <span class="ps-c-count" data-ps-count aria-live="polite" aria-atomic="true">1 of 5</span>
               <button class="ps-c-nav" type="button" data-ps-next aria-controls="lv2-head-steps">Next</button>
             </div>
           </div>
@@ -353,67 +336,49 @@
                 <button class="ps-c-select" type="button" data-ps-select="0" aria-controls="lv2-head-render" aria-pressed="true" aria-labelledby="lv2-head-num-01 lv2-head-step-title-01" aria-describedby="lv2-head-copy-01"></button>
                 <span class="k" id="lv2-head-num-01">01</span>
                 <div class="ps-c-copy-wrap">
-                  <span class="ps-c-title" id="lv2-head-step-title-01">Clip.</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-01">Holds the leaf flat, the same way every scan.</p>
+                  <span class="ps-c-title" id="lv2-head-step-title-01">Back jaw.</span>
+                  <p class="ps-c-copy" id="lv2-head-copy-01">Its sensors read the light that passes through the leaf. Rubber pads press the leaf flat and keep daylight out.</p>
                 </div>
               </li>
               <li class="ps-c-point" data-ps-step="1" data-ps-point="02">
                 <button class="ps-c-select" type="button" data-ps-select="1" aria-controls="lv2-head-render" aria-pressed="false" aria-labelledby="lv2-head-num-02 lv2-head-step-title-02" aria-describedby="lv2-head-copy-02"></button>
                 <span class="k" id="lv2-head-num-02">02</span>
                 <div class="ps-c-copy-wrap">
-                  <span class="ps-c-title" id="lv2-head-step-title-02">Glass window.</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-02">The leaf sits on it.</p>
+                  <span class="ps-c-title" id="lv2-head-step-title-02">Spring hinge.</span>
+                  <p class="ps-c-copy" id="lv2-head-copy-02">A spring closes the two jaws onto the leaf.</p>
                 </div>
               </li>
               <li class="ps-c-point" data-ps-step="2" data-ps-point="03">
                 <button class="ps-c-select" type="button" data-ps-select="2" aria-controls="lv2-head-render" aria-pressed="false" aria-labelledby="lv2-head-num-03 lv2-head-step-title-03" aria-describedby="lv2-head-copy-03"></button>
                 <span class="k" id="lv2-head-num-03">03</span>
                 <div class="ps-c-copy-wrap">
-                  <span class="ps-c-title" id="lv2-head-step-title-03">Black baffle.</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-03">The sensors see only the leaf, never an LED directly.</p>
+                  <span class="ps-c-title" id="lv2-head-step-title-03">Ring of 16 LEDs, under the leaf.</span>
+                  <p class="ps-c-copy" id="lv2-head-copy-03">Narrow colours from about 450 to 1650&nbsp;nm, fired one at a time. Front sensors read the light that comes back; a black baffle stops them seeing an LED directly.</p>
                 </div>
               </li>
               <li class="ps-c-point" data-ps-step="3" data-ps-point="04">
                 <button class="ps-c-select" type="button" data-ps-select="3" aria-controls="lv2-head-render" aria-pressed="false" aria-labelledby="lv2-head-num-04 lv2-head-step-title-04" aria-describedby="lv2-head-copy-04"></button>
                 <span class="k" id="lv2-head-num-04">04</span>
                 <div class="ps-c-copy-wrap">
-                  <span class="ps-c-title" id="lv2-head-step-title-04">Ring of 16 LEDs.</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-04">Narrow colours from about 450 to 1650 nm, fired one at a time.</p>
+                  <span class="ps-c-title" id="lv2-head-step-title-04">Grip.</span>
+                  <p class="ps-c-copy" id="lv2-head-copy-04">A thick shell with rubber corners and ribs. The power and data cable plugs into the bottom.</p>
                 </div>
               </li>
               <li class="ps-c-point" data-ps-step="4" data-ps-point="05">
                 <button class="ps-c-select" type="button" data-ps-select="4" aria-controls="lv2-head-render" aria-pressed="false" aria-labelledby="lv2-head-num-05 lv2-head-step-title-05" aria-describedby="lv2-head-copy-05"></button>
                 <span class="k" id="lv2-head-num-05">05</span>
                 <div class="ps-c-copy-wrap">
-                  <span class="ps-c-title" id="lv2-head-step-title-05">Sensors.</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-05">An InGaAs sensor for the longer infrared, beside a silicon one.</p>
-                </div>
-              </li>
-              <li class="ps-c-point" data-ps-step="5" data-ps-point="06">
-                <button class="ps-c-select" type="button" data-ps-select="5" aria-controls="lv2-head-render" aria-pressed="false" aria-labelledby="lv2-head-num-06 lv2-head-step-title-06" aria-describedby="lv2-head-copy-06"></button>
-                <span class="k" id="lv2-head-num-06">06</span>
-                <div class="ps-c-copy-wrap">
-                  <span class="ps-c-title" id="lv2-head-step-title-06">Main board.</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-06">Runs each scan and sends the readings on.</p>
-                </div>
-              </li>
-              <li class="ps-c-point" data-ps-step="6" data-ps-point="07">
-                <button class="ps-c-select" type="button" data-ps-select="6" aria-controls="lv2-head-render" aria-pressed="false" aria-labelledby="lv2-head-num-07 lv2-head-step-title-07" aria-describedby="lv2-head-copy-07"></button>
-                <span class="k" id="lv2-head-num-07">07</span>
-                <div class="ps-c-copy-wrap">
-                  <span class="ps-c-title" id="lv2-head-step-title-07">Back cover.</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-07">With the power and data socket.</p>
+                  <span class="ps-c-title" id="lv2-head-step-title-05">Main board.</span>
+                  <p class="ps-c-copy" id="lv2-head-copy-05">Runs each scan and sends the readings on.</p>
                 </div>
               </li>
             </ol>
             <div class="ps-c-dots" data-ps-dots>
-              <button class="ps-c-dot" type="button" data-ps-jump="0" aria-controls="lv2-head-steps" aria-pressed="true" aria-label="01: Clip"></button>
-              <button class="ps-c-dot" type="button" data-ps-jump="1" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="02: Glass window"></button>
-              <button class="ps-c-dot" type="button" data-ps-jump="2" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="03: Black baffle"></button>
-              <button class="ps-c-dot" type="button" data-ps-jump="3" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="04: Ring of 16 LEDs"></button>
-              <button class="ps-c-dot" type="button" data-ps-jump="4" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="05: Sensors"></button>
-              <button class="ps-c-dot" type="button" data-ps-jump="5" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="06: Main board"></button>
-              <button class="ps-c-dot" type="button" data-ps-jump="6" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="07: Back cover"></button>
+              <button class="ps-c-dot" type="button" data-ps-jump="0" aria-controls="lv2-head-steps" aria-pressed="true" aria-label="01: Back jaw"></button>
+              <button class="ps-c-dot" type="button" data-ps-jump="1" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="02: Spring hinge"></button>
+              <button class="ps-c-dot" type="button" data-ps-jump="2" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="03: Ring of 16 LEDs, under the leaf"></button>
+              <button class="ps-c-dot" type="button" data-ps-jump="3" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="04: Grip"></button>
+              <button class="ps-c-dot" type="button" data-ps-jump="4" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="05: Main board"></button>
             </div>
           </div>
         </div>
@@ -423,9 +388,9 @@
         <div class="lv2-pulse-grid">
           <figure class="lv2-pulse-fig">
             <div class="lv2-pulse-media" data-lv2-video-wrap>
-              <video class="lv2-video" id="lv2-pulse-video" data-lv2-video autoplay muted loop playsinline preload="metadata" poster="/assets/media/leaf-renders/leaf-pulse-a-poster.webp" width="1280" height="800" aria-label="Illustration of the planned leaf scanner lighting a leaf one colour at a time, with invisible infrared shown in violet">
-                <source data-lv2-src="/assets/media/leaf-renders/leaf-pulse-a.webm" type="video/webm">
-                <source data-lv2-src="/assets/media/leaf-renders/leaf-pulse-a.mp4" type="video/mp4">
+              <video class="lv2-video" id="lv2-pulse-video" data-lv2-video autoplay muted loop playsinline preload="metadata" poster="/assets/media/leaf-renders/leaf-pulse-r3-poster.webp" width="1280" height="800" aria-label="Illustration of the planned leaf scanner lighting a leaf one colour at a time, with light coming back to the front sensors and passing through to the rear sensors; invisible infrared shown in violet">
+                <source data-lv2-src="/assets/media/leaf-renders/leaf-pulse-r3.webm" type="video/webm">
+                <source data-lv2-src="/assets/media/leaf-renders/leaf-pulse-r3.mp4" type="video/mp4">
               </video>
               <span class="ps-tag">Illustration: planned design</span>
               <button class="lv2-pulse-toggle" type="button" data-lv2-video-toggle aria-controls="lv2-pulse-video" aria-pressed="false">Play the loop</button>
@@ -435,7 +400,7 @@
           <div class="lv2-pulse-copy">
             <p class="eyebrow">Planned 2027 design</p>
             <h2 class="ps-h" id="lv2-pulse-title">One colour <em>at a time</em></h2>
-            <p class="lead">The LEDs fire one at a time, and the sensors read what comes back from the leaf after each one. The last eight are infrared, which you can't see; the loop draws them violet.</p>
+            <p class="lead">The LEDs fire one at a time. For each colour, the front sensors read what comes back off the leaf and the rear sensors read what passes through. What reaches neither is what the leaf absorbed. The last eight are infrared, which you can&rsquo;t see; the loop draws them violet.</p>
           </div>
         </div>
       </section>

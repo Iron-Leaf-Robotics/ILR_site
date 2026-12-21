@@ -397,3 +397,17 @@
   #leaf .lv2-pulse .lv2-pulse-toggle { transition: none; }
 }
 /* R83 leaf-v2:end */
+/* R83 G9 leaf: no timeline panel (Ryan 2026-12-20); points full width, all visible */
+#leaf .ps-c.lv2-noviewer .ps-c-viewer { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) {
+  #leaf .ps-c.lv2-noviewer .ps-c-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* R83 G9 leaf Problem: step viewer on phones only; desktop shows all six points (Ryan 2026-12-20) */
+@media (min-width: 54.01rem) {
+  #leaf .ps-c.lv2-noviewer .lv2-swipe-controls, #leaf .ps-c.lv2-noviewer .ps-c-select { display: none !important; }
+  #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active { border-color: var(--border); background: var(--card); }
+  #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active .ps-c-title { color: var(--text); }
+  #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active .ps-c-copy { color: var(--muted); }
+}
+/* R83 G9 2026-12-21: clamshell head render is near-square */
+#leaf #lv2-head-render img { aspect-ratio: 1024 / 1000; }
