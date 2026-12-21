@@ -467,3 +467,22 @@
   #leaf .lv2-fit-c .lv2-crop-fig figcaption { left: .4rem; top: .4rem; font-size: .6rem; }
 }
 /* /R83 leaf-fit */
+/* R83 leaf-labtest */
+#leaf .ps-panels:has(.lt-panel) { grid-template-columns: minmax(0, 1fr); }
+#leaf .lt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+#leaf .lt-hint { font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
+@media (min-width: 72rem) { #leaf .lt-hint { display: none; } }
+#leaf .lt-cards { list-style: none; margin: .4rem calc(-1 * clamp(1.1rem, 2.5vw, 1.6rem)) 0; padding: 0 clamp(1.1rem, 2.5vw, 1.6rem) .6rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr); gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(1.1rem, 2.5vw, 1.6rem); overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+#leaf .lt-card { display: grid; grid-template-rows: auto auto 1fr auto; align-content: start; gap: .55rem; margin: 0; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: rgba(11, 26, 20, .55); scroll-snap-align: start; }
+#leaf .lt-tag { justify-self: start; padding: .2rem .55rem; border-radius: .6rem; border: 1px solid var(--border); font: 500 .68rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mint); }
+#leaf .lt-cant { border-color: var(--border-hi); }
+#leaf .lt-card b { color: var(--text); font-weight: 600; font-size: 1.05rem; }
+#leaf .lt-card p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .95rem; }
+#leaf .lt-card .lt-scan { padding-top: .6rem; border-top: 1px solid var(--border); color: var(--text); }
+#leaf .lt-scan span { display: block; font: 500 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mint); margin-bottom: .2rem; }
+#leaf .lt-neither { margin: .9rem 0 0; padding: .8rem 0 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .95rem; }
+#leaf .lt-neither b { color: var(--text); font-weight: 600; }
+@media (max-width: 54rem) {
+  #leaf .lt-cards { grid-auto-columns: 82%; }
+}
+/* /R83 leaf-labtest */
