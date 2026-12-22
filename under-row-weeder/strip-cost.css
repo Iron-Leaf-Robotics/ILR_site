@@ -1,0 +1,45 @@
+/* R83 G9: strip-cost calculator on /under-row-weeder/. Base styles come from /gopher/cost.css (#cost). */
+#weeder #cost { margin-top: clamp(2.5rem, 5vw, 4.5rem); --sv-a: #2F9E6B; --sv-b: #4F86C6; --sv-c: #B58E22; --sv-d: #B0654A; --sv-e: #8E6BC9; --sv-f: #C0608F; }
+#cost .gc-seg button[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: var(--bg-deep); }
+#cost .sv-sides { min-height: 48px; align-items: center; }
+#cost .sv-h { margin: 0 0 .6rem; font: 700 1.0625rem/1.25 var(--display); font-stretch: 110%; color: var(--text); }
+#cost .sv-stack { display: flex; gap: 2px; height: 1.75rem; margin: .25rem 0 .75rem; }
+#cost .sv-stack span { min-width: 3px; border-radius: 3px; }
+#cost .sv-stack .sv-a, #cost .sv-k.sv-a::before { background: var(--sv-a); }
+#cost .sv-stack .sv-b, #cost .sv-k.sv-b::before { background: var(--sv-b); }
+#cost .sv-stack .sv-c, #cost .sv-k.sv-c::before { background: var(--sv-c); }
+#cost .sv-stack .sv-d, #cost .sv-k.sv-d::before { background: var(--sv-d); }
+#cost .sv-stack .sv-e, #cost .sv-k.sv-e::before { background: var(--sv-e); }
+#cost .sv-stack .sv-f, #cost .sv-k.sv-f::before { background: var(--sv-f); }
+#cost .sv-k { position: relative; padding-left: 1.25rem !important; }
+#cost .sv-k::before { content: ""; position: absolute; left: 0; top: .8rem; width: .7rem; height: .7rem; border-radius: 2px; }
+#cost .sv-ledger { width: 100%; border-collapse: collapse; font-size: .9375rem; color: var(--muted); }
+#cost .sv-ledger th { font-weight: 400; text-align: left; }
+#cost .sv-ledger th, #cost .sv-ledger td { padding: .5rem 0 .5rem .75rem; border-bottom: 1px solid var(--border); }
+#cost .sv-ledger th:first-child { padding-left: 0; }
+#cost .sv-ledger td, #cost .sv-ledger thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+#cost .sv-ledger td { font: 500 1rem/1.3 var(--mono); color: var(--text); }
+#cost .sv-ledger thead th { font-size: .8125rem; color: var(--dim); }
+#cost .sv-ledger tfoot th { color: var(--text); font-weight: 600; }
+#cost .sv-ledger tfoot td { font-weight: 700; }
+#cost .sv-ledger .sv-down { color: var(--mint); }
+#cost .sv-ledger .sv-up { color: var(--amber); }
+#cost .sv-ledger .sv-down::before { content: "\2193\00a0"; }
+#cost .sv-ledger .sv-up::before { content: "\2191\00a0"; }
+#cost .sv-speed { padding: 1rem; border: 1px dashed var(--border-hi); border-radius: var(--radius-md); }
+#cost .sv-speed p { font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+#cost .sv-speed .gc-slider { margin-top: .75rem; }
+#cost .sv-ends { display: flex; justify-content: space-between; gap: 1rem; font: 500 .8125rem/1.3 var(--mono); color: var(--dim); }
+#cost .sv-speed #sv-speed-res { margin-top: .75rem; color: var(--text); }
+#cost .sv-speed b { color: var(--mint); font-weight: 600; }
+#cost .sv-speed .gc-own { margin-top: .6rem; font-size: .8125rem; color: var(--dim); }
+/* The speed question is a side note: under Fine-tune on a desktop, after the breakdown on a phone. */
+#cost .gc-grid { grid-template-rows: auto auto 1fr; grid-template-areas: "core res" "tune res" "spd res"; }
+#cost .sv-speed { grid-area: spd; }
+#cost .gc-intro h2 em { display: block; }
+#cost .gc-est { border-bottom: 0; margin-bottom: 0; }
+@media (max-width: 62rem) {
+  #cost .gc-grid { grid-template-rows: none; grid-template-areas: "ans" "core" "tune" "res" "spd"; }
+  #cost .sv-speed { margin-top: .5rem; }
+  #cost .gc-intro h2 em { display: inline; }
+}
