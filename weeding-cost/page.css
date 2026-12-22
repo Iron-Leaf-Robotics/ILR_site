@@ -1,8 +1,5 @@
-/* R83 G9: strip-cost calculator on /under-row-weeder/. Base styles come from /gopher/cost.css (#cost). */
-#weeder #cost { margin-top: clamp(2.5rem, 5vw, 4.5rem); --sv-a: #2F9E6B; --sv-b: #4F86C6; --sv-c: #B58E22; --sv-d: #B0654A; --sv-e: #8E6BC9; --sv-f: #C0608F; }
-/* Right after the Problem block (its bottom line is the divider); one line above 'What we do' (Ryan 2026-12-21). */
-#weeder .ps + #cost { margin-top: 0; border-top: 0; padding-top: 0; }
-#weeder #cost + .wd-hero { border-top: 1px solid var(--border); padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+/* R83 G9: /weeding-cost/. Base styles: /gopher/cost.css (#cost) and /gopher-cost/page.css (own page, headline, breakdown). */
+#cost { --sv-a: #2F9E6B; --sv-b: #4F86C6; --sv-c: #B58E22; --sv-d: #B0654A; --sv-e: #8E6BC9; --sv-f: #C0608F; }
 #cost .gc-seg button[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: var(--bg-deep); }
 #cost .sv-sides { min-height: 48px; align-items: center; }
 #cost .sv-h { margin: 0 0 .6rem; font: 700 1.0625rem/1.25 var(--display); font-stretch: 110%; color: var(--text); }
@@ -29,7 +26,13 @@
 #cost .sv-ledger .sv-up { color: var(--amber); }
 #cost .sv-ledger .sv-down::before { content: "\2193\00a0"; }
 #cost .sv-ledger .sv-up::before { content: "\2191\00a0"; }
-#cost .sv-speed { padding: 1rem; border: 1px dashed var(--border-hi); border-radius: var(--radius-md); }
+#cost .sv-speed { padding: 0 1rem; border: 1px dashed var(--border-hi); border-radius: var(--radius-md); }
+#cost .sv-speed[open] { padding-bottom: 1rem; }
+#cost .sv-speed > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 56px; cursor: pointer; list-style: none; }
+#cost .sv-speed > summary::-webkit-details-marker { display: none; }
+#cost .sv-speed > summary .sv-h { margin: 0; }
+#cost .sv-speed > summary::after { content: ""; flex: none; width: .55rem; height: .55rem; margin: 0 .25rem .2rem 0; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s var(--ease-out); }
+#cost .sv-speed[open] > summary::after { transform: rotate(-135deg); margin-bottom: -.2rem; }
 #cost .sv-speed p { font-size: .9375rem; line-height: 1.5; color: var(--muted); }
 #cost .sv-speed .gc-slider { margin-top: .75rem; }
 #cost .sv-ends { display: flex; justify-content: space-between; gap: 1rem; font: 500 .8125rem/1.3 var(--mono); color: var(--dim); }
@@ -39,10 +42,8 @@
 /* The speed question is a side note: under Fine-tune on a desktop, after the breakdown on a phone. */
 #cost .gc-grid { grid-template-rows: auto auto 1fr; grid-template-areas: "core res" "tune res" "spd res"; }
 #cost .sv-speed { grid-area: spd; }
-#cost .gc-intro h2 em { display: block; }
 #cost .gc-est { border-bottom: 0; margin-bottom: 0; }
 @media (max-width: 62rem) {
-  #cost .gc-grid { grid-template-rows: none; grid-template-areas: "ans" "core" "tune" "res" "spd"; }
+  #cost .gc-grid { grid-template-rows: none; grid-template-areas: "core" "tune" "res" "spd"; }
   #cost .sv-speed { margin-top: .5rem; }
-  #cost .gc-intro h2 em { display: inline; }
 }

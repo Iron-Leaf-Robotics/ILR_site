@@ -20,8 +20,6 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="/under-row-weeder/page.css">
 <link rel="stylesheet" href="/assets/css/problem-section.css">
-<link rel="stylesheet" href="/gopher/cost.css">
-<link rel="stylesheet" href="/under-row-weeder/strip-cost.css">
 </head>
 
 <body>
@@ -40,7 +38,7 @@
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <nav class="nav-links" id="nav-links" aria-label="Main">
-      <div class="nav-group"><a href="/#what">What we do</a><div class="nav-sub"><div class="nav-sub-inner"><a href="/gopher/">Gopher mounds</a><a href="/gopher-cost/">Gopher cost calculator</a><a href="/under-row-weeder/">Under-row weeder</a><a href="/leaf-scanner/">Leaf scanner</a></div></div></div>
+      <div class="nav-group"><a href="/#what">What we do</a><div class="nav-sub"><div class="nav-sub-inner"><a href="/gopher/">Gopher mounds</a><a href="/gopher-cost/">Gopher cost calculator</a><a href="/under-row-weeder/">Under-row weeder</a><a href="/weeding-cost/">Weeding cost calculator</a><a href="/leaf-scanner/">Leaf scanner</a></div></div></div>
       <a href="/#platform">Platform</a>
       <a href="/#sees">What it sees</a>
       <a href="/sample-report/">Sample report</a>
@@ -146,10 +144,10 @@
         </div>
       </div>
       <div class="ps-panels">
-        <div class="ps-panel">
+        <div class="ps-panel" id="cost">
           <h3 class="ps-sub">What it adds up to</h3>
           <p>None of this shows up as one line in the books. It shows up as stunted young vines, as replants, and as hours spent on the strip.</p>
-          <a class="btn ghost" href="#cost">Work out what your strip costs you <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn ghost" href="/weeding-cost/">Work out what weeding costs you <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
         <div class="ps-panel ps-bridge">
           <h3 class="ps-sub">What we&rsquo;re building</h3>
@@ -173,68 +171,6 @@
         </ol>
       </details>
       </div>
-      <section id="cost" aria-labelledby="cost-title">
-        <header class="gc-intro">
-          <div>
-            <p class="eyebrow">Calculator</p>
-            <h2 id="cost-title">What the strip <em>costs you</em></h2>
-          </div>
-          <p class="lead">Add up a season of under-row weeding: the driving, the clean-up by hand, and the vines, stakes and drip line the tool takes out. Then put in your own guess at what a tool that sees them coming would change.</p>
-        </header>
-
-        <noscript><p class="gc-noscript">The calculator needs JavaScript turned on.</p></noscript>
-
-        <div class="gc-grid">
-          <div class="gc-answer" id="gc-answer">
-            <p class="gc-breakeven" id="gc-breakeven-m"></p>
-            <p class="gc-answer-sub"><span id="gc-for-m"></span> <a href="#gc-results">See the breakdown</a></p>
-          </div>
-          <form class="gc-steps" id="gc-form" autocomplete="off" novalidate></form>
-
-          <aside class="gc-results" id="gc-results" aria-labelledby="gc-results-title">
-            <h2 id="gc-results-title" class="gc-sr">The breakdown</h2>
-            <p class="gc-breakeven" id="gc-breakeven" aria-live="polite"></p>
-            <p class="gc-for" id="gc-for"></p>
-            <dl class="gc-stats"><div class="gc-total"><dt>The strip costs you a year, later crop loss included</dt><dd id="gc-total"></dd><small id="gc-peracre"></small></div></dl>
-            <div><h3 class="sv-h">Where the money goes today</h3><div class="sv-stack" id="sv-where" aria-hidden="true"></div>
-            <table class="sv-ledger" id="sv-ledger"></table></div>
-            <div class="gc-est" id="gc-est" role="group" aria-labelledby="gc-est-t"><p class="gc-est-t" id="gc-est-t">Your own estimate of the kit</p></div>
-            <dl class="gc-stats">
-              <div><dt>Costs saved</dt><dd id="sv-saved"></dd><small>Fewer replants and repairs, minus the extra clean-up.</small></div>
-              <div><dt>Running better</dt><dd id="sv-better"></dd><small>Crop you keep because those vines stay in the ground. Farm-gate value, before picking costs.</small></div>
-              <div class="gc-total"><dt>Worth to you a year</dt><dd id="sv-net"></dd></div>
-              <div class="gc-total"><dt>Over five seasons</dt><dd id="sv-five"></dd><small id="sv-most"></small></div>
-            </dl>
-            <p class="gc-own">These are your numbers, not our results: the kit is in development and we haven&rsquo;t measured any savings. Passes and driving stay the same here.</p>
-
-            <div class="gc-actions">
-              <button type="button" class="btn ghost" id="gc-copy">Copy my numbers</button>
-              <p class="gc-copied" id="gc-copied" role="status"></p>
-            </div>
-          </aside>
-
-          <div class="sv-speed" role="group" aria-labelledby="sv-speed-h">
-            <h3 class="sv-h" id="sv-speed-h">Do you slow down to protect your vines?</h3>
-            <p>Your tool sets the top speed, and the kit won&rsquo;t change that. If you run slower than the tool allows, this is what the time is worth. In French trials, going faster was the main reason tools wounded more vines.</p>
-            <div class="gc-field gc-slider" id="sv-speed-wrap">
-              <label for="sv-speed">Speed you&rsquo;d trust <output id="sv-speed-out" for="sv-speed"></output></label>
-              <input id="sv-speed" name="kitSpeed" type="range" step="0.1">
-              <div class="sv-ends"><span id="sv-speed-min"></span><span id="sv-speed-max"></span></div>
-            </div>
-            <p id="sv-speed-res" aria-live="polite"></p>
-            <p class="gc-own">Your estimate, not something we&rsquo;ve measured, so it isn&rsquo;t in the total.</p>
-          </div>
-        </div>
-
-        <a class="gc-bar off" href="#gc-results" id="gc-bar" aria-label="See your results"><span>A year</span><b id="gc-bar-total"></b><span id="gc-bar-be"></span></a>
-
-        <details class="gc-sources">
-          <summary><h2 id="gc-sources-title">Where the starting numbers come from</h2></summary>
-          <p>Public averages, makers&rsquo; figures and, where we found none, our own round numbers. Use your own where you have them.</p>
-          <ul id="gc-sources"></ul>
-          <p id="gc-placeholders"></p>
-        </details>
-      </section>
       <div class="wd-side wd-hero">
         <div class="wd-text">
           <div class="wd-status">
@@ -361,6 +297,7 @@
           <li><a href="/gopher/">Gopher mounds</a></li>
           <li><a href="/gopher-cost/">Gopher cost calculator</a></li>
           <li><a href="/under-row-weeder/">Under-row weeder</a></li>
+          <li><a href="/weeding-cost/">Weeding cost calculator</a></li>
           <li><a href="/leaf-scanner/">Leaf scanner</a></li>
           <li><a href="/#platform">Platform</a></li>
           <li><a href="/#sees">What it sees</a></li>
@@ -392,11 +329,6 @@
 <script src="/under-row-weeder/clip.js" defer></script>
 <script src="/under-row-weeder/viewer.js" defer></script>
 <script src="/assets/js/problem-section.js" defer></script>
-<script src="/gopher/gopher_cost.js" defer></script>
-<script src="/gopher/cost-defaults.js" defer></script>
-<script src="/under-row-weeder/strip_value.js" defer></script>
-<script src="/under-row-weeder/strip-defaults.js" defer></script>
-<script src="/under-row-weeder/strip-calc.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15e10db8485a4055a0745e1057180f8e"}'></script>
 </body>

@@ -1,5 +1,5 @@
-/* R83 G9: strip-cost calculator UI on /under-row-weeder/#cost. Maths in strip_value.js (unit-tested in ilr-ops
- * evidence/R83/weeder-value); starting numbers in strip-defaults.js. Styles: /gopher/cost.css plus strip-cost.css. */
+/* R83 G9: weeding-cost calculator UI on /weeding-cost/ (own page, few first questions, 2026-12-21). Maths in strip_value.js (unit-tested in ilr-ops
+ * evidence/R83/weeder-value); starting numbers in strip-defaults.js. Styles: /gopher/cost.css, /gopher-cost/page.css, page.css. */
 (function () {
   'use strict';
   var S = window.StripValue, D = window.StripDefaults, C = window.GopherCostDefaults, form = document.getElementById('gc-form');
@@ -7,23 +7,23 @@
   var m = S.money, $ = function (id) { return document.getElementById(id); };
   var CORE = [
     { k: 'crop', choices: function () { return map(C.crops); }, label: 'Crop' },
-    { k: 'tool', choices: function () { return map(D.tools); }, label: 'Your under-row tool' },
     { k: 'acres', label: 'Acres you weed', unit: 'ac', step: 0.5 },
-    { k: 'passes', label: 'Passes a season', unit: 'passes', step: 1 },
-    { k: 'speed', label: 'Your speed today', unit: 'km/h', step: 0.5 },
-    { k: 'hitsPerAcre', label: 'Vines your tool kills', unit: 'an acre a year', step: 1, out: 'hits' },
-    { k: 'handHours', label: 'Hand clean-up after the tool', unit: 'hours an acre a year', step: 0.5, wide: true },
-    { k: 'hours', outOnly: true }
+    { k: 'passes', label: 'Weeding passes a season', unit: 'passes', step: 1 },
+    { k: 'hitsPerAcre', label: 'Vines your tool kills per acre in a year', unit: 'vines', step: 1, hint: 'A rough guess is fine.', out: 'hits', wide: true }
   ];
   var TUNE = [
-    { id: 'drive', title: 'Driving', fields: [
+    { id: 'drive', title: 'Driving and clean-up', fields: [
+      { k: 'tool', choices: function () { return map(D.tools); }, label: 'Your under-row tool' },
+      { k: 'speed', label: 'Your speed today', unit: 'km/h', step: 0.5 },
       { k: 'toolLimit', label: 'Your tool\u2019s top speed', unit: 'km/h', step: 0.5, hint: 'From its manual. The speed slider stops here.' },
       { k: 'sides', choices: function () { return [['1', 'One side'], ['2', 'Both sides']]; }, label: 'Weeds in one drive' },
       { k: 'turnPct', label: 'Turning at the row ends', unit: '% on top', step: 5 },
       { k: 'rowFt', label: 'Row spacing', unit: 'ft', step: 0.5 },
       { k: 'labour', label: 'Field wage', pre: '$', unit: 'an hour', step: 0.25, hint: 'Hand clean-up and replanting.' },
       { k: 'driver', label: 'Tractor driver', pre: '$', unit: 'an hour', step: 0.25 },
-      { k: 'tractor', label: 'Tractor fuel and repairs', pre: '$', unit: 'an hour', step: 0.25 }
+      { k: 'tractor', label: 'Tractor fuel and repairs', pre: '$', unit: 'an hour', step: 0.25 },
+      { k: 'handHours', label: 'Hand clean-up after the tool', unit: 'hours an acre a year', step: 0.5, wide: true },
+      { k: 'hours', outOnly: true }
     ] },
     { id: 'replant', title: 'A replant and its crop', fields: [
       { k: 'plantPrice', label: 'Price of one vine', pre: '$', step: 0.25 },
@@ -85,11 +85,11 @@
 
   function build() {
     var core = el('div', { class: 'gc-core', id: 'gc-core', role: 'group', 'aria-labelledby': 'gc-core-title' });
-    core.appendChild(el('h3', { class: 'gc-st', id: 'gc-core-title' }, 'Your strip today'));
+    core.appendChild(el('h3', { class: 'gc-st', id: 'gc-core-title' }, 'Your block'));
     core.appendChild(body(CORE));
     form.appendChild(core);
     var tune = el('details', { class: 'gc-tune', id: 'gc-tune' });
-    tune.appendChild(el('summary', {}, '<span class="gc-st">Fine-tune</span><span class="gc-sum">' + TUNE.map(function (s) { return s.title; }).join(' \u00b7 ') + '</span>'));
+    tune.appendChild(el('summary', {}, '<span class="gc-st">Fine-tune <small>optional</small></span><span class="gc-sum">' + TUNE.map(function (s) { return s.title; }).join(' \u00b7 ') + '</span>'));
     TUNE.forEach(function (s) {
       var g = el('div', { class: 'gc-group', role: 'group', 'aria-labelledby': 'gc-g-' + s.id });
       g.appendChild(el('h3', { class: 'gc-gt', id: 'gc-g-' + s.id }, s.title));
@@ -122,13 +122,19 @@
     var c = C.crops[state.crop], cap = c.plantWord.charAt(0).toUpperCase() + c.plantWord.slice(1);
     $('gc-yieldPerAcre-unit').textContent = c.yieldUnit;
     $('gc-pricePerUnit-unit').textContent = 'a ' + c.priceUnit;
-    form.querySelector('label[for="gc-hitsPerAcre"]').textContent = cap + ' your tool kills';
+    form.querySelector('label[for="gc-hitsPerAcre"]').textContent = cap + ' your tool kills per acre in a year';
+    $('gc-hitsPerAcre-unit').textContent = c.plantWord;
     form.querySelector('label[for="gc-plantPrice"]').textContent = 'Price of one ' + c.plantOne;
     $('gc-saveHitsPct-t').textContent = cap + ' it misses that your tool kills today';
   }
   function hrs(x) { var r = Math.round(x); return r.toLocaleString('en-CA') + (r === 1 ? ' hour' : ' hours'); }
   function kmh(x) { return (Math.round(x * 10) / 10) + ' km/h'; }
   function signed(x) { var s = m(Math.abs(x)); return Math.round(x) === 0 ? '$0' : (x > 0 ? '+' : '\u2212') + s; }
+
+  function nth(n) {
+    var t = n % 100;
+    return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  }
 
   function render() {
     var r = S.compute(state), o = r.inputs, t = r.today, c = C.crops[state.crop];
@@ -139,18 +145,17 @@
     var all = Math.round(r.plantsPerAcre * o.acres), over = all && o.acres * state.hitsPerAcre > all + 0.5;
     $('gc-out-hits').textContent = over ? 'These blocks hold ' + all.toLocaleString('en-CA') + ' ' + c.plantWord + ', so we count ' + all.toLocaleString('en-CA') + '.' : all ? '= ' + o.hits.toLocaleString('en-CA') + ' a year, ' + (100 * o.hits / all).toFixed(1) + '% of your ' + c.plantWord : '';
     EST.forEach(function (f) { $('gc-' + f.k + '-out').textContent = Math.round(state[f.k]) + '%'; });
-    var forText = o.acres + (o.acres === 1 ? ' acre' : ' acres') + ' of ' + c.label.toLowerCase() + ', with ' + (Object.keys(edited).length || Object.keys(own[state.crop]).length ? 'your' : 'the starting') + ' numbers and your estimate below. Counts fewer repairs and the extra clean-up too.';
-    $('gc-breakeven').textContent = $('gc-breakeven-m').textContent = r.headline;
-    $('gc-for').textContent = $('gc-for-m').textContent = forText;
-    $('gc-total').textContent = m(r.total);
-    $('gc-peracre').textContent = o.acres ? m(r.perAcre) + ' an acre' : '';
+    var mine = Object.keys(edited).length || Object.keys(own[state.crop]).length, some = r.total > 0, age = Math.max(1, Math.round(parseFloat(state.blockAge) || 1));
+    $('gc-cost').innerHTML = some ? 'Weeding under the row costs you about <b>' + m(r.total) + '</b> a year.' : 'No weeding costs entered yet.';
+    $('gc-what').textContent = some ? 'That is driving, clean-up, repairs and replants, plus the crop you lose while new ' + c.plantWord + ' grow in.' : '';
+    $('gc-for').textContent = (o.acres && some ? m(r.perAcre) + ' an acre, for ' : 'For ') + o.acres + (o.acres === 1 ? ' acre' : ' acres') + ' of ' + c.label.toLowerCase() + ' in their ' + nth(age) + ' season, with ' + (mine ? 'your' : 'our starting') + ' numbers.';
+    $('gc-breakeven').textContent = r.headline;
     $('sv-saved').textContent = signed(r.costsSaved);
     $('sv-better').textContent = signed(r.better);
     $('sv-net').textContent = signed(r.net);
     $('sv-five').textContent = signed(r.fiveNet);
     $('sv-most').textContent = 'Counts only crop the saved ' + c.plantWord + ' grow in those five seasons. We haven\u2019t set a price for the kit.';
     $('gc-bar-total').textContent = m(r.total);
-    $('gc-bar-be').textContent = 'With the kit ' + signed(r.net);
     breakdown(r);
     speed(r);
   }
@@ -209,7 +214,7 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
   $('gc-copy').addEventListener('click', function () {
-    var text = S.summary(state, S.compute(state), 'https://www.ironleafrobotics.ca/under-row-weeder/#cost');
+    var text = S.summary(state, S.compute(state), 'https://www.ironleafrobotics.ca/weeding-cost/');
     var done = function () { $('gc-copied').textContent = 'Copied. Paste it into an email or a note.'; };
     var fallback = function () {
       var ta = el('textarea', { readonly: '', style: 'position:fixed;top:-100px;opacity:0' });
@@ -226,10 +231,10 @@
     var seen = {}, watch = function (id, t) {
       new IntersectionObserver(function (es) {
         seen[id] = es[0].isIntersecting;
-        bar.classList.toggle('off', !(seen['gc-core'] || seen['gc-tune']) || seen['gc-results'] || seen['gc-answer']);
+        bar.classList.toggle('off', !(seen['gc-core'] || seen['gc-tune']) || seen['gc-results'] || seen['gc-cost']);
       }, { threshold: t }).observe($(id));
     };
-    watch('gc-core', 0); watch('gc-tune', 0); watch('gc-results', 0.15); watch('gc-answer', 0.5);
+    watch('gc-core', 0); watch('gc-tune', 0); watch('gc-results', 0.15); watch('gc-cost', 0.5);
   }
   D.sources.forEach(function (s) {
     var ext = s.url.charAt(0) !== '/';
