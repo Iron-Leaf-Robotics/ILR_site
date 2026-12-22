@@ -140,3 +140,16 @@ html.wcv-lock, html.wcv-lock body { overflow: hidden; }
 #weeder .wd-lidarv { aspect-ratio: 16 / 9; object-fit: cover; object-position: center; display: block; }
 
 #weeder .wd-h2 { text-wrap: balance; }
+
+/* The card to the weeding calculator, right below the problem (Ryan 2026-12-21); same look as the gopher page's card. */
+#weeder .wd-calc { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 6rem); align-items: center; scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
+#weeder .wd-calc h2 { font-size: clamp(1.7rem, 3.3vw, 2.6rem); max-width: none; margin-bottom: 1rem; text-wrap: balance; }
+#weeder .wd-calc .eyebrow { margin-bottom: .85rem; }
+#weeder .wd-calc .lead { margin: 0; line-height: 1.5; text-wrap: pretty; }
+#weeder .wd-calc-go { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .4rem 1rem; padding: clamp(1.1rem, 2.25vw, 2rem); border: 1px solid var(--border-hi); border-radius: var(--radius-md); background: var(--card); text-decoration: none; }
+#weeder .wd-calc-go strong { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.2; letter-spacing: -.02em; }
+#weeder .wd-calc-go span { grid-column: 1; font: .9rem/1.5 var(--mono); color: var(--muted); }
+#weeder .wd-calc-go svg { grid-area: 1 / 2 / 3; width: 1.6rem; height: 1.6rem; color: var(--mint); }
+#weeder .wd-calc-go:is(:hover, :focus-visible) { border-color: var(--mint); background: var(--card-hi); }
+#weeder .wd-calc + .wd-hero { margin-top: clamp(2.75rem, 5vw, 4.5rem); padding-top: clamp(2.75rem, 5vw, 4.5rem); border-top: 1px solid var(--border); }
+@media (max-width: 52rem) { #weeder .wd-calc { grid-template-columns: 1fr; gap: 1.5rem; } }
