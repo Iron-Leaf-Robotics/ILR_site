@@ -139,7 +139,7 @@
     var all = Math.round(r.plantsPerAcre * o.acres), over = all && o.acres * state.hitsPerAcre > all + 0.5;
     $('gc-out-hits').textContent = over ? 'These blocks hold ' + all.toLocaleString('en-CA') + ' ' + c.plantWord + ', so we count ' + all.toLocaleString('en-CA') + '.' : all ? '= ' + o.hits.toLocaleString('en-CA') + ' a year, ' + (100 * o.hits / all).toFixed(1) + '% of your ' + c.plantWord : '';
     EST.forEach(function (f) { $('gc-' + f.k + '-out').textContent = Math.round(state[f.k]) + '%'; });
-    var forText = o.acres + (o.acres === 1 ? ' acre' : ' acres') + ' of ' + c.label.toLowerCase() + ', with ' + (Object.keys(edited).length || Object.keys(own[state.crop]).length ? 'your' : 'the starting') + ' numbers and your estimate below.';
+    var forText = o.acres + (o.acres === 1 ? ' acre' : ' acres') + ' of ' + c.label.toLowerCase() + ', with ' + (Object.keys(edited).length || Object.keys(own[state.crop]).length ? 'your' : 'the starting') + ' numbers and your estimate below. Counts fewer repairs and the extra clean-up too.';
     $('gc-breakeven').textContent = $('gc-breakeven-m').textContent = r.headline;
     $('gc-for').textContent = $('gc-for-m').textContent = forText;
     $('gc-total').textContent = m(r.total);

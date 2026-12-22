@@ -23,6 +23,7 @@
 
 #leaf .lf-proj {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
   row-gap: 1.25rem;
   margin-block: var(--lf-gap);
   padding-block: var(--lf-gap);

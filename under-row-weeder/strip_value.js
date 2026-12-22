@@ -78,7 +78,7 @@
     if (!r.net) return 'These estimates leave your yearly costs where they are today.';
     if (r.net < 0) return 'At these numbers the extra clean-up would cost more than the kit saves.';
     if (!r.saved) return 'Fewer repairs, after the extra clean-up, would be worth ' + G.money(r.net) + ' a year to you.';
-    return 'If the kit saves ' + r.saved + ' of the ' + o.hits + ' ' + (o.hits === 1 ? one : many) + ' your tool kills a year, that\u2019s worth ' + G.money(r.net) + ' a year to you, with fewer repairs and the extra clean-up counted.';
+    return 'If the kit saves ' + r.saved + ' of the ' + o.hits + ' ' + (o.hits === 1 ? one : many) + ' your tool kills a year, that\u2019s worth ' + G.money(r.net) + ' a year to you.';
   }
 
   function summary(i, r, url) {
