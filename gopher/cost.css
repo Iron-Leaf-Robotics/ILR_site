@@ -88,10 +88,9 @@
 
 /* Results */
 #cost .gc-results { position: sticky; top: calc(var(--nav-h) + 1rem); display: grid; gap: 1.25rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--border-hi); border-radius: var(--radius-lg); background: var(--card); }
-/* Desktop: the card is taller than a laptop window, so it keeps to the window and scrolls inside; the break-even
-   and the yearly rows stay in view while the grower works through Fine-tune. */
+/* The card is taller than most windows: its answer line stays under the menu while the rest scrolls by. */
 @media (min-width: 62.01rem) {
-  #cost .gc-results { max-height: calc(100vh - var(--nav-h) - 2rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border-hi) transparent; }
+  #cost .gc-results .gc-breakeven { position: sticky; top: var(--nav-h); z-index: 2; margin: -.75rem 0 -.5rem; padding: .75rem 0 .5rem; background: var(--card); }
 }
 #cost .gc-breakeven { font: 800 clamp(1.45rem, 2.3vw, 1.9rem)/1.2 var(--display); font-stretch: 112%; letter-spacing: -.015em; color: var(--text); text-wrap: balance; }
 #cost .gc-stats { display: grid; gap: 0; margin: 0; }
@@ -190,3 +189,6 @@
   #cost .gc-results { padding: 1.1rem; border-radius: var(--radius-md); }
   #cost .gc-actions .btn { width: 100%; justify-content: center; }
 }
+
+#cost h2 { text-wrap: balance; }
+#cost .gc-scan .gc-hint { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.45; }

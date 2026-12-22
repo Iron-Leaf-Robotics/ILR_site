@@ -94,7 +94,7 @@
             </div>
           </div>
           <ol class="pass-steps" data-pass-steps aria-label="Stages of gopher damage">
-            <li class="on"><button class="pass-step" type="button" id="prob-step-1" data-pass-select="0" aria-controls="prob-stage" aria-pressed="true" disabled><span class="k">01</span><span class="pass-step-title">A fresh mound</span><span class="pass-step-copy">A gopher pushes up a fresh mound beside the row. The young tree's roots are still whole.</span></button></li>
+            <li class="on"><button class="pass-step" type="button" id="prob-step-1" data-pass-select="0" aria-controls="prob-stage" aria-pressed="true" disabled><span class="k">01</span><span class="pass-step-title">A fresh mound</span><span class="pass-step-copy">A gopher pushes up a fresh mound beside the row. The young tree&rsquo;s roots are still whole.</span></button></li>
             <li><button class="pass-step" type="button" id="prob-step-2" data-pass-select="1" aria-controls="prob-stage" aria-pressed="false" disabled><span class="k">02</span><span class="pass-step-title">Roots being eaten</span><span class="pass-step-copy">The burrow reaches the young tree. Its roots are being eaten, but the top still looks healthy.</span></button></li>
             <li><button class="pass-step" type="button" id="prob-step-3" data-pass-select="2" aria-controls="prob-stage" aria-pressed="false" disabled><span class="k">03</span><span class="pass-step-title">Too late</span><span class="pass-step-copy">The roots are gone. Only now does the tree wilt.</span></button></li>
           </ol>
@@ -130,7 +130,7 @@
           <p class="eyebrow">Calculator</p>
           <h2 id="cost-title">What gophers <em>cost you</em></h2>
         </div>
-        <p class="lead">Count more than the vine or tree: stakes, planting, watering, the crop a replant doesn't grow, drip repairs and the hours spent finding mounds. Put in your own numbers; the starting ones come from public sources listed below.</p>
+        <p class="lead">Count more than the vine or tree: stakes, planting, watering, the crop a replant doesn&rsquo;t grow, drip repairs and the hours spent finding mounds. Put in your own numbers; the starting ones are public figures where we found them and round numbers where we didn&rsquo;t.</p>
       </header>
 
       <noscript><p class="gc-noscript">The calculator needs JavaScript turned on.</p></noscript>
@@ -151,8 +151,8 @@
           <p class="gc-for" id="gc-for"></p>
           <dl class="gc-stats">
             <div><dt>Cost this year</dt><dd id="gc-cash"></dd></div>
-            <div><dt>Crop lost</dt><dd id="gc-lost"></dd><small>What this year's replants won't grow while they catch up, plus set-back plants. Farm-gate value, before picking costs.</small></div>
-            <div class="gc-total"><dt>One year of gophers</dt><dd id="gc-total"></dd><small id="gc-peracre"></small></div>
+            <div><dt>Crop lost</dt><dd id="gc-lost"></dd><small>What this year&rsquo;s replants won&rsquo;t grow while they catch up, plus set-back plants. Farm-gate value, before picking costs.</small></div>
+            <div class="gc-total"><dt>One year of gophers, later crop loss included</dt><dd id="gc-total"></dd><small id="gc-peracre"></small></div>
           </dl>
 
           <figure class="gc-chart" aria-labelledby="gc-chart-cap">
@@ -168,17 +168,18 @@
               <div><dt>Scan cost a season</dt><dd id="gc-scancost"></dd></div>
             </dl>
             <div class="gc-est" id="gc-est" role="group" aria-labelledby="gc-est-t"><p class="gc-est-t" id="gc-est-t">Your own estimate</p></div>
-            <dl>
+            <p class="gc-hint" id="gc-est-hint">Move the sliders to see what your own estimate would be worth after the scan cost.</p>
+            <dl id="gc-est-out" hidden>
               <div><dt>Your savings estimate a year</dt><dd id="gc-savings"></dd></div>
               <div><dt>After the scan cost, a year</dt><dd id="gc-net"></dd></div>
               <div><dt>After the scan cost, over five years</dt><dd id="gc-net5"></dd></div>
             </dl>
-            <p class="gc-own">The savings come from your two sliders: fewer plants lost and less time finding mounds. Drip repairs and trapping hours stay the same. Iron Leaf Robotics hasn't measured how much scanning reduces losses.</p>
+            <p class="gc-own">The savings come from your two sliders: fewer plants lost and less time finding mounds. Drip repairs and trapping hours stay the same. The five-year figure counts only crop you get back within the five years. This is your estimate, not a measured result.</p>
           </div>
 
           <div class="gc-actions">
             <button type="button" class="btn ghost" id="gc-copy">Copy my numbers</button>
-            <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScWQ05YVNO7_ySvHavxUcIZu4r_3shU-KBV1TaoWA6df8CXnA/viewform" target="_blank" rel="noopener">Book a free field demo (opens a form)
+            <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScWQ05YVNO7_ySvHavxUcIZu4r_3shU-KBV1TaoWA6df8CXnA/viewform" target="_blank" rel="noopener" aria-label="Book a free field demo (opens a form)">Book a free field demo
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <p class="gc-copied" id="gc-copied" role="status"></p>
           </div>
@@ -189,7 +190,7 @@
 
       <details class="gc-sources">
         <summary><h2 id="gc-sources-title">Where the starting numbers come from</h2></summary>
-        <p>They are public averages, not your farm: use your own numbers where you have them.</p>
+        <p>Public figures where we found them, round numbers where we didn&rsquo;t. Use your own where you have them.</p>
         <ul id="gc-sources"></ul>
         <p id="gc-placeholders"></p>
       </details>
@@ -199,7 +200,7 @@
   <section id="intro">
     <div class="wrap gp-hero">
       <div class="gp-heading">
-        <p class="eyebrow">Gopher scouting</p>
+        <div class="eyebrow gp-status"><a href="/#what">What we do</a> <span class="chip mint"><span class="dot"></span>In use now</span></div>
         <h2>Gopher mounds, <em>row by row</em></h2>
       </div>
       <figure class="clump-fig">
@@ -210,7 +211,7 @@
         <figcaption><span>One pass, Nov 2026.</span> Boxes drawn by a person on one frame every half second, and moved smoothly between those frames.</figcaption>
       </figure>
       <div class="gp-copy">
-        <p class="lead">The cart's cameras record each row it passes, and we mark mounds as it goes. Each mark lands on the report map with its row, its distance along the row and, where the camera caught it, a photo.</p>
+        <p class="lead">The cart&rsquo;s cameras record each row it passes, and we mark mounds as it goes. Each mark lands on the report map with its row, its distance along the row and, where the camera caught it, a photo.</p>
         <a class="btn primary" href="/sample-report/">Open the sample report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
@@ -227,7 +228,7 @@
             <span class="strip-box plain" style="left:36.37%;top:35.73%;width:20.15%;height:11.15%"><i>about a week</i></span>
             <span class="strip-box" style="left:43.94%;top:61.44%;width:24.93%;height:27.04%"><i>fresh</i></span>
           </div>
-          <figcaption>A frame from the cart's camera, taken where we marked a mound.</figcaption>
+          <figcaption>A frame from the cart&rsquo;s camera, taken where we marked a mound.</figcaption>
         </figure>
         <figure>
           <h3><span>02</span>The mark</h3>
@@ -258,13 +259,17 @@
       <div>
         <p class="eyebrow">Sample report</p>
         <h2>Open the full report</h2>
-        <p class="lead">An anonymous copy of a real field report. The grower's name and geographic coordinates have been removed.</p>
+        <p class="lead">An anonymous copy of a real field report. The grower&rsquo;s name and geographic coordinates have been removed.</p>
       </div>
       <a class="gp-report" href="/sample-report/">
         <strong>Orchard A, two visits</strong>
         <span>Oct + Nov 2026</span>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
+    </div>
+    <div class="wrap gp-end">
+      <a class="btn primary" href="/#contact">Book a free field demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn ghost" href="/#what">Back to what we do</a>
     </div>
   </section>
 </main>
@@ -279,6 +284,9 @@
       <div>
         <h4>Site</h4>
         <ul>
+          <li><a href="/gopher/">Gopher mounds</a></li>
+          <li><a href="/under-row-weeder/">Under-row weeder</a></li>
+          <li><a href="/leaf-scanner/">Leaf scanner</a></li>
           <li><a href="/#platform">Platform</a></li>
           <li><a href="/#sees">What it sees</a></li>
           <li><a href="/sample-report/">Sample report</a></li>

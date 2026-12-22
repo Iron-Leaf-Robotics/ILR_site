@@ -21,6 +21,7 @@
  *   when that crop is lost (years 1-5, then "later"), so the bars plus "later" add up to the five-year total.
  * - Savings are the grower's own estimate: the same model with fewer plant losses (slider 1) and fewer hours spent
  *   finding mounds (slider 2; trapping hours are not reduced), minus the scan cost. Nothing here is an ILR result.
+ *   The five-year saving counts only the crop that comes back inside the five years.
  * - Break-even: the fewest plants a year that, saved, cover the scan cost in the same model (bundles included).
  */
 (function (root) {
@@ -106,6 +107,10 @@
       ? Math.round(clamp01(num(i.killedPct, 0) / 100) * o.totalPlants)
       : Math.round(nonneg(i.killed));
     o.setBack = Math.round(nonneg(i.setBack));
+    if (o.totalPlants > 0) {   // can't lose more plants than the block holds
+      o.killed = Math.min(o.killed, o.totalPlants);
+      o.setBack = Math.min(o.setBack, o.totalPlants - o.killed);
+    }
     o.setBackLoss = clamp01(num(i.setBackLossPct, 0) / 100);
     o.firstCrop = Math.max(1, Math.round(num(i.firstCrop, 1)));
     o.fullCrop = Math.max(o.firstCrop, Math.round(num(i.fullCrop, o.firstCrop)));
@@ -164,20 +169,20 @@
   }
 
   // When the crop loss lands: years 1-5 of the same damage each year, then "later".
-  function landing(o, damage) {
-    var V = o.plantValue, A = o.blockAge, K = o.killed;
+  function landing(o, damage, K, setBack) {
+    var V = o.plantValue, A = o.blockAge;
     var f = function (t) { return yieldShare(t, o.firstCrop, o.fullCrop, o.ramp); };
     var years = [], landed = 0;
     for (var n = 1; n <= 5; n++) {
       var share = 0;
       for (var j = 1; j < n; j++) share += f(A + n - 1) - f(n - j);  // cohort j, replanted in year j+1
-      var lost = K * V * share + o.setBack * o.setBackLoss * V * f(A + n - 1);
+      var lost = Math.round(K * V * share + setBack * o.setBackLoss * V * f(A + n - 1));
       var cash = damage[n - 1].cash;
       years.push({ year: n, cash: cash, lost: lost, total: cash + lost });
       landed += cash + lost;
     }
     var total = damage.reduce(function (s, d) { return s + d.total; }, 0);
-    return { years: years, later: Math.max(0, total - landed) };
+    return { years: years, landed: landed, later: Math.max(0, total - landed) };
   }
 
   function breakEven(o, base, scanCost) {
@@ -193,20 +198,25 @@
     return { plants: null, of: k, sentence: 'Even saving all ' + k + ' ' + w + ' you lose a year would not cover the scans at these numbers.' };
   }
 
+  // Whole dollars, so the rows on the page add up to their totals.
+  function whole(y) { y.cash = Math.round(y.cash); y.lost = Math.round(y.lost); y.total = y.cash + y.lost; }
+
   function compute(inputs) {
     var o = normalise(inputs || {});
     var r = reduced(o);
     var base = yearModel(o, o.killed, o.setBack, o.findHours, o.blockAge);
     var withScan = yearModel(o, r.killed, r.setBack, r.findHours, o.blockAge);
     var scanCost = o.acres * o.scanPrice * o.scansPerSeason;
+    var even = breakEven(o, base, scanCost);   // before rounding
+    [base, withScan].forEach(whole);
     var damage = [], damageScan = [];
     for (var j = 0; j < 5; j++) {
       damage.push(yearModel(o, o.killed, o.setBack, o.findHours, o.blockAge + j));
       damageScan.push(yearModel(o, r.killed, r.setBack, r.findHours, o.blockAge + j));
     }
+    damage.concat(damageScan).forEach(whole);
     var fiveYear = damage.reduce(function (s, d) { return s + d.total; }, 0);
-    var fiveYearScan = damageScan.reduce(function (s, d) { return s + d.total; }, 0);
-    var land = landing(o, damage);
+    var land = landing(o, damage, o.killed, o.setBack), landScan = landing(o, damageScan, r.killed, r.setBack);
     var savings = base.total - withScan.total;
     return {
       inputs: o,
@@ -225,9 +235,10 @@
       scanCost: scanCost,
       savings: savings,
       netYearly: savings - scanCost,
-      fiveYearNet: (fiveYear - fiveYearScan) - 5 * scanCost,
+      landed: land.landed,
+      fiveYearNet: (land.landed - landScan.landed) - 5 * scanCost,   // only what lands inside the five years
       withScan: withScan,
-      breakEven: breakEven(o, base, scanCost)
+      breakEven: even
     };
   }
 
@@ -240,7 +251,7 @@
 
   var CROP_NAMES = { grapes: 'grapes', apples: 'apples', cherries: 'cherries' };
 
-  function summaryText(inputs, r, url) {
+  function summaryText(inputs, r, url, estimated) {
     var o = r.inputs, d = r.detail;
     var crop = CROP_NAMES[inputs && inputs.crop] || 'plants';
     var L = [];
@@ -250,10 +261,10 @@
     L.push('One replant: ' + cents(d.perPlant) + ' (plant, stake, tube, shipping, planting, watering)');
     L.push('Cost this year (replants, drip repairs, finding and trapping time): ' + money(r.costThisYear));
     L.push('Crop lost while replants catch up, plus set-back plants (farm gate, before picking costs): ' + money(r.lostCrop));
-    L.push('One year of gophers: ' + money(r.totalYearly) + ' (' + money(r.perAcre) + ' an acre)');
+    L.push('One year of gophers: ' + money(r.totalYearly) + ' (' + money(r.perAcre) + ' an acre), counting crop lost in later years');
     L.push('Five years: ' + money(r.fiveYear));
     L.push('Scanning: ' + o.scansPerSeason + ' scans a season at ' + cents(o.scanPrice) + ' an acre = ' + money(r.scanCost) + ' a season');
-    L.push('My savings estimate (' + Math.round(o.saveLossShare * 100) + '% of plant losses caught early, ' + Math.round(o.saveTimeShare * 100) + '% of mound-finding time saved): ' + money(r.savings) + ' a year, ' + money(r.netYearly) + ' after scan cost; five years ' + money(r.fiveYearNet) + ' after scan cost');
+    if (estimated !== false) L.push('My savings estimate (' + Math.round(o.saveLossShare * 100) + '% of plant losses caught early, ' + Math.round(o.saveTimeShare * 100) + '% of mound-finding time saved): ' + money(r.savings) + ' a year, ' + money(r.netYearly) + ' after scan cost; ' + money(r.fiveYearNet) + ' after scan cost within five years');
     L.push(r.breakEven.sentence);
     L.push('These are my estimates. Iron Leaf Robotics has not measured a reduction in losses.');
     if (url) L.push(url);

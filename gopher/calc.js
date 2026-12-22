@@ -57,7 +57,7 @@
     { k: 'saveTimePct', type: 'slider', label: 'Mound-finding time a map saves you' }
   ];
 
-  var state = {}, edited = {};
+  var state = {}, edited = {}, estimated = false;   // estimated: the grower has moved a savings slider
   var el = function (tag, attrs, html) {
     var e = document.createElement(tag);
     for (var a in attrs || {}) e.setAttribute(a, attrs[a]);
@@ -67,13 +67,14 @@
   var fmt = G.money, fmtc = G.cents;
   var $ = function (id) { return document.getElementById(id); };
 
-  // Switching crop keeps the shared fields and anything the grower changed; untouched crop numbers reset.
+  // Switching crop keeps the shared fields. Prices, yields, spacing and the like belong to one crop: each keeps its own edits.
+  var own = { grapes: {}, apples: {}, cherries: {} };
+  function mine() { return Object.keys(own[state.crop]).length > 0 || Object.keys(edited).length > 0; }
   function loadCrop(crop) {
     var p = D.crops[crop] || D.crops.grapes;
     var next = Object.assign({}, D.common, p.values);
-    Object.keys(state).forEach(function (k) {
-      if (k in D.common || edited[k]) next[k] = state[k];
-    });
+    Object.keys(state).forEach(function (k) { if (k in D.common) next[k] = state[k]; });
+    Object.assign(next, own[crop]);
     next.crop = crop; next.plantWord = p.plantWord; next.ramp = p.ramp;
     next.killedMode = state.killedMode || D.common.killedMode;
     state = next;
@@ -204,7 +205,7 @@
     seg('[data-mode]', 'data-mode', o.killedMode);
     form.querySelector('.gc-pct').hidden = o.killedMode !== 'pct';
     $('gc-killed').closest('.gc-in').hidden = o.killedMode === 'pct';
-    $('gc-out-ppa').innerHTML = '<b>' + o.ppa.toLocaleString('en-CA') + '</b> ' + crop.plantWord + ' an acre at ' + o.rowFt + ' by ' + o.plantFt + ' ft &middot; <b>' + o.totalPlants.toLocaleString('en-CA') + '</b> in these blocks';
+    $('gc-out-ppa').innerHTML = !o.ppa ? 'Enter your row and plant spacing under Fine-tune.' : '<b>' + o.ppa.toLocaleString('en-CA') + '</b> ' + crop.plantWord + ' an acre at ' + o.rowFt + ' by ' + o.plantFt + ' ft &middot; <b>' + o.totalPlants.toLocaleString('en-CA') + '</b> in these blocks';
     // Name what one replant counts, not where it is set.
     var parts = [];
     if (o.stake > 0) parts.push('stake');
@@ -216,9 +217,10 @@
       ? ' with the ' + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0])
       : ': the ' + crop.plantOne + ' alone, no stake, guard or planting time added');
     var forText = o.acres + (o.acres === 1 ? ' acre' : ' acres') + ' of ' + crop.label.toLowerCase() + ' in leaf ' + o.blockAge +
-      ', with ' + (Object.keys(edited).length ? 'your' : 'the starting') + ' numbers.';
+      ', with ' + (mine() ? 'your' : 'the starting') + ' numbers.';
     $('gc-for').innerHTML = forText + ' <a href="#gc-core">Change them</a>';
     $('gc-out-killed').textContent = o.killedMode === 'pct' ? '= ' + o.killed.toLocaleString('en-CA') + ' ' + crop.plantWord + ' a year' : (o.totalPlants ? '= ' + (100 * o.killed / o.totalPlants).toFixed(1) + '% of your ' + crop.plantWord : '');
+    if (o.totalPlants && o.killedMode !== 'pct' && Number(state.killed) > o.totalPlants) $('gc-out-killed').textContent = 'These blocks hold ' + o.totalPlants.toLocaleString('en-CA') + ' ' + crop.plantWord + ', so we count ' + o.totalPlants.toLocaleString('en-CA') + '.';
     $('gc-out-effective').textContent = d.waste > 0
       ? 'Buying ' + d.bought + ' to replace ' + o.killed + ' makes each one cost you ' + fmtc(d.effectivePlantPrice) + '.'
       : 'No leftover plants at ' + o.killed + '.';
@@ -283,7 +285,11 @@
   // Inputs live in the form and (the two savings sliders) in the results card.
   form.closest('.gc-grid').addEventListener('input', function (e) {
     var i = e.target;
-    if (i.name) { state[i.name] = i.value; edited[i.name] = true; }
+    if (i.name) {
+      state[i.name] = i.value;
+      if (i.name in D.crops[state.crop].values) own[state.crop][i.name] = i.value; else edited[i.name] = true;
+    }
+    if (/^save(Loss|Time)Pct$/.test(i.name)) { estimated = true; $('gc-est-out').hidden = false; $('gc-est-hint').hidden = true; }
     render();
   });
   form.addEventListener('click', function (e) {
@@ -295,7 +301,7 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
   $('gc-copy').addEventListener('click', function () {
-    var text = G.summaryText(state, G.compute(state), SHARE_URL);
+    var text = G.summaryText(state, G.compute(state), SHARE_URL, estimated);
     var done = function () { $('gc-copied').textContent = 'Copied. Paste it into an email or a note.'; };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
     else fallback();

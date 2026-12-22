@@ -36,6 +36,9 @@
 #leaf figure { grid-area: 1 / 2 / 3 / 3; align-self: center; }
 #leaf figure .eyebrow { letter-spacing: .06em; }
 #leaf figure img { width: 100%; height: auto; }
+#leaf .lf-chart:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+/* On a phone the chart keeps readable lettering and scrolls sideways. */
+@media (max-width: 54rem) { #leaf .lf-chart { overflow-x: auto; } #leaf .lf-chart img { width: 40rem; max-width: none; } }
 #leaf figcaption { margin-top: .75rem; font-size: .9375rem; line-height: 1.45; }
 
 #leaf .lf-compare { align-items: start; margin-top: 2rem; row-gap: 2rem; }
@@ -58,11 +61,8 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-top: 1rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border-hi);
+  gap: 1rem;
+  margin-top: 2rem;
 }
 #leaf .lf-end p { max-width: 48rem; font-size: 1rem; }
 
