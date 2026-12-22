@@ -20,7 +20,7 @@ window.StripDefaults = {
     { what: 'Passes', text: '4, from a standard list of 4 to 5 under-vine cultivations a year (Germany).', title: 'Strub and others, OENO One (2021)', url: '' },
     { what: 'Blade or hoe speed', text: 'the slider stops at 6 km/h. Makers list 4 to 6 km/h (Boisselet Cutmatic), up to 8 (Braun LUV) and up to 10 (Clemens Radius SL); we start from the lowest.', title: 'Boisselet Cutmatic', url: '' },
     { what: 'Powered tiller speed', text: 'the slider stops at 3.5 km/h, the limit a dealer catalogue gives Clemens Radius tools with powered attachments.', title: 'BayWa vineyard catalogue 2024/25 (German)', url: '' },
-    { what: 'Spacing, plant prices and crop', text: 'the same public figures as the gopher calculator.', title: 'Gopher calculator sources', url: '/gopher/#cost' }
+    { what: 'Spacing, plant prices and crop', text: 'the same public figures as the gopher calculator.', title: 'Gopher calculator sources', url: '/gopher-cost/' }
   ],
   placeholders: 'The vines your tool kills start at 10 an acre a year, about 0.5% of a vineyard, and trees start at the same share. That is our own round number, not a published figure. We also found no published figure for how many stakes and drip lines an under-row tool breaks, what those repairs cost, today\u2019s driving speed, turning time or the age of your block. Those start at round numbers; put in your own.'
 };
