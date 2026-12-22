@@ -1,4 +1,4 @@
-/* R83 G8: calculator UI on /gopher/#cost. Maths lives in gopher_cost.js (unit-tested in ilr-ops evidence/R83/gopher-cost);
+/* R83 G8: calculator UI on /gopher-cost/ (v4 2026-12-21: own page, three first numbers). Maths lives in gopher_cost.js (unit-tested in ilr-ops evidence/R83/gopher-cost);
  * starting numbers and sources in cost-defaults.js. v2 2026-12-20 after Fable's review; v3 (Fable item 7, Ryan
  * "2: yes"): five core inputs in "Your block", everything else under a closed "Fine-tune". */
 (function () {
@@ -6,28 +6,28 @@
   var G = window.GopherCost, D = window.GopherCostDefaults;
   var form = document.getElementById('gc-form');
   if (!G || !D || !form) return;
-  var SHARE_URL = 'https://www.ironleafrobotics.ca/gopher/#cost';
+  var SHARE_URL = 'https://www.ironleafrobotics.ca/gopher-cost/';
 
-  // The five numbers a grower knows; the answer moves most with these.
+  // The first view asks three things (feedback 2026-12-21: five were confusing); everything else is under Fine-tune.
   var CORE = [
     { k: 'crop', type: 'crop', label: 'Crop' },
-    { k: 'acres', label: 'Acres', unit: 'ac', step: 0.5, hint: 'The blocks you would want scanned.' },
-    { k: 'blockAge', label: 'Block\u2019s leaf this season', unit: 'leaf', step: 1, hint: 'Counting the planting year as first leaf.' },
-    { k: 'plantPrice', label: 'Price of one vine', unit: '$', step: 0.25, out: 'replant' },
-    { k: 'killed', type: 'killed', label: 'Plants killed a year', unit: 'plants', step: 1 },
-    { k: 'ppa', type: 'out' }
+    { k: 'acres', label: 'Acres', unit: 'ac', step: 0.5, hint: 'Sets what scanning would cost.' },
+    { k: 'killed', type: 'killed', label: 'Vines gophers kill in a year', unit: 'vines', step: 1, hint: 'A rough guess is fine.' }
   ];
   // Everything else starts from a public number or a placeholder. A hint only where the label can't carry it.
   var STEPS = [
-    { id: 'crop', title: 'Spacing and crop', fields: [
+    { id: 'crop', title: 'Block and crop', fields: [
+      { k: 'blockAge', label: 'Block\u2019s leaf this season', unit: 'leaf', step: 1, hint: 'Counting the planting year as first leaf.' },
       { k: 'rowFt', label: 'Row spacing', unit: 'ft', step: 0.5 },
       { k: 'plantFt', label: 'Plant spacing', unit: 'ft', step: 0.5 },
+      { k: 'ppa', type: 'out' },
       { k: 'firstCrop', label: 'First crop, in leaf', unit: '', step: 1 },
       { k: 'fullCrop', label: 'Full crop, in leaf', unit: '', step: 1, out: 'ramp' },
       { k: 'yieldPerAcre', label: 'Yield an acre at full crop', unit: 'yield', step: 0.1 },
       { k: 'pricePerUnit', label: 'Price', unit: 'price', step: 0.01, out: 'value' }
     ] },
-    { id: 'replant', title: 'The rest of a replant', fields: [
+    { id: 'replant', title: 'Replanting', fields: [
+      { k: 'plantPrice', label: 'Price of one vine', unit: '$', step: 0.25, out: 'replant' },
       { k: 'stake', label: 'Stake', unit: '$', step: 0.25 },
       { k: 'tube', label: 'Grow tube or guard', unit: '$', step: 0.25 },
       { k: 'shipShare', label: 'Shipping, duty, royalty', unit: '$', step: 0.25, hint: 'Your share per plant.' },
@@ -116,7 +116,7 @@
     form.appendChild(core);
 
     var tune = el('details', { class: 'gc-tune', id: 'gc-tune' });
-    tune.appendChild(el('summary', {}, '<span class="gc-st">Fine-tune</span><span class="gc-sum">' +
+    tune.appendChild(el('summary', {}, '<span class="gc-st">Fine-tune <small>optional</small></span><span class="gc-sum">' +
       STEPS.map(function (s) { return s.title; }).join(' \u00b7 ') + '</span>'));
     STEPS.forEach(function (s) {
       var g = el('div', { class: 'gc-group', id: 'gc-group-' + s.id, role: 'group', 'aria-labelledby': 'gc-group-' + s.id + '-t' });
@@ -150,22 +150,17 @@
       } else if (f.type === 'out') {
         body.appendChild(el('p', { class: 'gc-out gc-wide', id: 'gc-out-ppa' }));
       } else if (f.type === 'killed') {
-        // Count or share: the pills sit on the label's row, above the box they change; the price label beside it
-        // gets the same row height so the two boxes line up.
+        // Count or share: one quiet switch under the box.
         var w2 = numberInput(f);
         w2.classList.add('gc-killed');
-        var lrow = el('div', { class: 'gc-lrow' });
-        var tog = el('div', { class: 'gc-seg gc-small', role: 'radiogroup', 'aria-label': 'Count or share' });
-        tog.appendChild(el('button', { type: 'button', role: 'radio', 'data-mode': 'count' }, 'Count'));
-        tog.appendChild(el('button', { type: 'button', role: 'radio', 'data-mode': 'pct', 'aria-label': 'Share of plants' }, 'Share'));
-        lrow.appendChild(w2.querySelector('label'));
-        lrow.appendChild(tog);
-        w2.insertBefore(lrow, w2.firstChild);
         var pct = el('div', { class: 'gc-in gc-pct' });
-        pct.appendChild(el('input', { id: 'gc-killedPct', name: 'killedPct', type: 'number', inputmode: 'decimal', min: '0', max: '100', step: '0.1', 'aria-label': 'Share of plants killed a year' }));
+        pct.appendChild(el('input', { id: 'gc-killedPct', name: 'killedPct', type: 'number', inputmode: 'decimal', min: '0', max: '100', step: '0.1', 'aria-label': 'Share of plants gophers kill in a year' }));
         pct.appendChild(el('span', { class: 'gc-unit' }, '% of plants'));
-        w2.appendChild(pct);
-        w2.appendChild(el('p', { class: 'gc-out', id: 'gc-out-killed' }));
+        w2.insertBefore(pct, w2.querySelector('.gc-hint'));
+        var under = el('div', { class: 'gc-under' });
+        under.appendChild(el('p', { class: 'gc-out', id: 'gc-out-killed' }));
+        under.appendChild(el('button', { type: 'button', class: 'gc-switch', 'data-mode': 'pct' }));
+        w2.appendChild(under);
         body.appendChild(w2);
       } else if (f.type === 'slider') {
         var id = 'gc-' + f.k;
@@ -190,6 +185,9 @@
     $('gc-yieldPerAcre-unit').textContent = crop.yieldUnit;
     $('gc-pricePerUnit-unit').textContent = 'a ' + crop.priceUnit;
     form.querySelector('label[for="gc-plantPrice"]').textContent = 'Price of one ' + crop.plantOne;
+    var many = crop.plantWord.charAt(0).toUpperCase() + crop.plantWord.slice(1);
+    form.querySelector('label[for="gc-killed"]').textContent = many + ' gophers kill in a year';
+    $('gc-killed-unit').textContent = crop.plantWord;
   }
 
   function seg(sel, attr, val) {
@@ -198,11 +196,18 @@
     });
   }
 
+  function nth(n) {
+    var t = n % 100;
+    return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  }
+
   function render() {
     var r = G.compute(state);
     var o = r.inputs, d = r.detail, crop = D.crops[state.crop];
     seg('[data-crop]', 'data-crop', state.crop);
-    seg('[data-mode]', 'data-mode', o.killedMode);
+    var sw = form.querySelector('[data-mode]'), pctOn = o.killedMode === 'pct';
+    sw.setAttribute('data-mode', pctOn ? 'count' : 'pct');
+    sw.textContent = pctOn ? 'Enter a number instead' : 'Enter a % instead';
     form.querySelector('.gc-pct').hidden = o.killedMode !== 'pct';
     $('gc-killed').closest('.gc-in').hidden = o.killedMode === 'pct';
     $('gc-out-ppa').innerHTML = !o.ppa ? 'Enter your row and plant spacing under Fine-tune.' : '<b>' + o.ppa.toLocaleString('en-CA') + '</b> ' + crop.plantWord + ' an acre at ' + o.rowFt + ' by ' + o.plantFt + ' ft &middot; <b>' + o.totalPlants.toLocaleString('en-CA') + '</b> in these blocks';
@@ -216,9 +221,8 @@
     $('gc-out-replant').innerHTML = '= <b>' + fmtc(d.perPlant) + '</b> a replant' + (parts.length
       ? ' with the ' + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0])
       : ': the ' + crop.plantOne + ' alone, no stake, guard or planting time added');
-    var forText = o.acres + (o.acres === 1 ? ' acre' : ' acres') + ' of ' + crop.label.toLowerCase() + ' in leaf ' + o.blockAge +
-      ', with ' + (mine() ? 'your' : 'the starting') + ' numbers.';
-    $('gc-for').innerHTML = forText + ' <a href="#gc-core">Change them</a>';
+    $('gc-for').textContent = 'For ' + o.acres + (o.acres === 1 ? ' acre' : ' acres') + ' of ' + crop.label.toLowerCase() + ' in ' +
+      'their ' + nth(o.blockAge) + ' season, with ' + (mine() ? 'your' : 'our starting') + ' numbers.';
     $('gc-out-killed').textContent = o.killedMode === 'pct' ? '= ' + o.killed.toLocaleString('en-CA') + ' ' + crop.plantWord + ' a year' : (o.totalPlants ? '= ' + (100 * o.killed / o.totalPlants).toFixed(1) + '% of your ' + crop.plantWord : '');
     if (o.totalPlants && o.killedMode !== 'pct' && Number(state.killed) > o.totalPlants) $('gc-out-killed').textContent = 'These blocks hold ' + o.totalPlants.toLocaleString('en-CA') + ' ' + crop.plantWord + ', so we count ' + o.totalPlants.toLocaleString('en-CA') + '.';
     $('gc-out-effective').textContent = d.waste > 0
@@ -230,8 +234,8 @@
 
 
     $('gc-breakeven').textContent = r.breakEven.sentence;
-    // C: the phone answer card above the inputs (the inputs are right under it, so no "Change them" link there).
-    if ($('gc-breakeven-m')) { $('gc-breakeven-m').textContent = r.breakEven.sentence; $('gc-for-m').textContent = forText; }
+    $('gc-cost').innerHTML = r.totalYearly > 0 ? 'Gophers cost you about <b>' + fmt(r.totalYearly) + '</b> a year.' : 'No gopher costs entered yet.';
+    $('gc-what').textContent = r.totalYearly > 0 ? 'That is replanting, repairs and crew time, plus the crop you lose while new ' + crop.plantWord + ' grow in.' : '';
     $('gc-cash').textContent = fmt(r.costThisYear);
     $('gc-lost').textContent = fmt(r.lostCrop);
     $('gc-total').textContent = fmt(r.totalYearly);
@@ -242,7 +246,6 @@
     $('gc-net').textContent = fmt(r.netYearly);
     $('gc-net5').textContent = fmt(r.fiveYearNet);
     $('gc-bar-total').textContent = fmt(r.totalYearly);
-    $('gc-bar-be').textContent = r.breakEven.plants ? 'Break-even ' + r.breakEven.plants + ' ' + (r.breakEven.plants === 1 ? crop.plantOne : crop.plantWord) : '';
     chart(r);
   }
 
@@ -316,7 +319,7 @@
   build();
 
   // Phone results bar: only while the inputs are on screen and no answer is.
-  var bar = $('gc-bar'), res = $('gc-results'), ans = $('gc-answer');
+  var bar = $('gc-bar'), res = $('gc-results'), ans = $('gc-cost');
   if ('IntersectionObserver' in window && bar && res) {
     var seen = { core: false, tune: false, res: false, ans: false };
     var show = function () { bar.classList.toggle('off', !(seen.core || seen.tune) || seen.res || seen.ans); };

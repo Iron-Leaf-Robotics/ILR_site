@@ -10,7 +10,7 @@
     "grouping": "block",
     "timezone": "America/Vancouver",
     "banner": "Sample report from a real orchard visit. The farm's name and location are removed.",
-    "banner_link": {"text": "What do gophers cost you?", "href": "/gopher/#cost"}
+    "banner_link": {"text": "What do gophers cost you?", "href": "/gopher-cost/"}
   },
   "features": {
     "stakes": false,
