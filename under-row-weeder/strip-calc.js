@@ -157,8 +157,8 @@
   // One bar of today's costs; the table under it is its key, with the same costs beside the grower's kit estimate.
   function breakdown(r) {
     var t = r.today, c = r.change, rows = [['Driving', t.driving, 0, 'a'], ['Hand clean-up', t.hand, c.hand, 'b']];
-    if (t.spray) rows.push(['Strip sprays', t.spray, 0, 'b']);
-    rows.push(['Replants', t.replants, c.replants, 'c'], ['Stake and drip repairs', t.repairs, c.repairs, 'c'], ['Crop lost while replants catch up', t.lost, c.lost, 'd']);
+    if (t.spray) rows.push(['Strip sprays', t.spray, 0, 'f']);
+    rows.push(['Replants', t.replants, c.replants, 'c'], ['Stake and drip repairs', t.repairs, c.repairs, 'e'], ['Crop lost while replants catch up', t.lost, c.lost, 'd']);
     $('sv-where').innerHTML = rows.map(function (x) { return x[1] > 0 ? '<span class="sv-' + x[3] + '" style="flex:' + x[1].toFixed(2) + '"></span>' : ''; }).join('');
     $('sv-ledger').innerHTML = '<thead><tr><th scope="col">A year</th><th scope="col">Today</th><th scope="col">With the kit</th></tr></thead><tbody>' + rows.map(function (x) {
       var d = Math.round(x[2]);

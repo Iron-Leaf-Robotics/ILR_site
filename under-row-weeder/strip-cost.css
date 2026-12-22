@@ -1,5 +1,5 @@
 /* R83 G9: strip-cost calculator on /under-row-weeder/. Base styles come from /gopher/cost.css (#cost). */
-#weeder #cost { margin-top: clamp(2.5rem, 5vw, 4.5rem); --sv-a: #2F9E6B; --sv-b: #4F86C6; --sv-c: #B58E22; --sv-d: #B0654A; }
+#weeder #cost { margin-top: clamp(2.5rem, 5vw, 4.5rem); --sv-a: #2F9E6B; --sv-b: #4F86C6; --sv-c: #B58E22; --sv-d: #B0654A; --sv-e: #8E6BC9; --sv-f: #C0608F; }
 #cost .gc-seg button[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: var(--bg-deep); }
 #cost .sv-sides { min-height: 48px; align-items: center; }
 #cost .sv-h { margin: 0 0 .6rem; font: 700 1.0625rem/1.25 var(--display); font-stretch: 110%; color: var(--text); }
@@ -9,6 +9,8 @@
 #cost .sv-stack .sv-b, #cost .sv-k.sv-b::before { background: var(--sv-b); }
 #cost .sv-stack .sv-c, #cost .sv-k.sv-c::before { background: var(--sv-c); }
 #cost .sv-stack .sv-d, #cost .sv-k.sv-d::before { background: var(--sv-d); }
+#cost .sv-stack .sv-e, #cost .sv-k.sv-e::before { background: var(--sv-e); }
+#cost .sv-stack .sv-f, #cost .sv-k.sv-f::before { background: var(--sv-f); }
 #cost .sv-k { position: relative; padding-left: 1.25rem !important; }
 #cost .sv-k::before { content: ""; position: absolute; left: 0; top: .8rem; width: .7rem; height: .7rem; border-radius: 2px; }
 #cost .sv-ledger { width: 100%; border-collapse: collapse; font-size: .9375rem; color: var(--muted); }
