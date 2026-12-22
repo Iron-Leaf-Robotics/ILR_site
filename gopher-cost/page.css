@@ -1,0 +1,35 @@
+/* R83 G8: /gopher-cost/, the calculator on its own page (2026-12-21). Loads after /gopher/cost.css, which the weeder
+ * calculator shares; only what differs is here. */
+#cost.gc-page { border-top: 0; padding-top: 0; }
+#cost h1 { margin: 0; max-width: none; font-size: clamp(1.8rem, 3.45vw, 2.8rem); font-stretch: 125%; line-height: 1.06; text-wrap: balance; }
+#cost .gc-tune .gc-st small { margin-left: .35rem; font: 500 .8125rem/1 var(--body); color: var(--dim); }
+#cost .gc-under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
+#cost .gc-switch { min-height: 44px; padding: 0; border: 0; background: none; color: var(--mint); font: 500 .875rem/1.2 var(--body); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+
+/* The answer: the yearly cost first, then when scanning pays. */
+#cost .gc-results { gap: 1rem; }
+#cost h2.gc-cost { margin: 0; font: 800 clamp(1.5rem, 2.4vw, 2rem)/1.18 var(--display); font-stretch: 112%; letter-spacing: -.015em; color: var(--text); text-wrap: balance; }
+#cost .gc-cost b { color: var(--mint); font-weight: inherit; }
+#cost .gc-what { color: var(--muted); font-size: .9375rem; }
+#cost .gc-what:empty { display: none; }
+#cost .gc-results .gc-breakeven { display: block; position: static; margin: 0; padding: .9rem 0 0; border-top: 1px solid var(--border); font: 700 clamp(1.125rem, 1.6vw, 1.3rem)/1.3 var(--display); font-stretch: 108%; letter-spacing: -.01em; }
+#cost .gc-results .gc-for { display: block; }
+#cost .gc-more { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+#cost .gc-more > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; cursor: pointer; list-style: none; font-weight: 600; color: var(--text); }
+#cost .gc-more > summary::-webkit-details-marker { display: none; }
+#cost .gc-more > summary::after { content: ""; width: .55rem; height: .55rem; margin: 0 .25rem .2rem 0; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s var(--ease-out); }
+#cost .gc-more[open] > summary::after { transform: rotate(-135deg); margin-bottom: -.2rem; }
+#cost .gc-more-in { display: grid; gap: 1.25rem; padding-bottom: 1rem; }
+#cost .gc-back { margin-top: 2rem; }
+#cost .gc-bar span:last-child { margin-left: 0; color: inherit; }
+body:has(.nav-toggle[aria-expanded="true"]) #cost .gc-bar { display: none; }  /* it covered 'Book a demo' in the open menu */
+
+/* The breakdown is taller than most windows: the yearly cost stays under the menu while it scrolls by. */
+@media (min-width: 62.01rem) {
+  #cost h2.gc-cost { position: sticky; top: var(--nav-h); z-index: 2; margin: -.75rem 0 -.5rem; padding: .75rem 0 .5rem; background: var(--card); }
+}
+@media (max-width: 62rem) {
+  #cost h1 { font-size: clamp(1.75rem, 8vw, 2.8rem); font-stretch: 110%; }
+  #cost .gc-grid { grid-template-areas: "core" "tune" "res"; margin-top: 1.5rem; }
+  #cost .gc-results { margin-top: .5rem; }
+}

@@ -42,3 +42,5 @@
 /* Final review 2026-12-21: the page ends with the next step, like the weeder and leaf pages. */
 #reports .gp-end { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); }
 #intro .gp-status { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+/* The calculator has its own page (2026-12-21); this is the way in, right above the booking button. */
+#reports .gp-cost { margin-top: clamp(2.25rem, 5vw, 4rem); scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
