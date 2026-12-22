@@ -3,24 +3,24 @@
 #main .eyebrow { margin-bottom: .85rem; }
 #main .lead { margin: 0; line-height: 1.5; text-wrap: pretty; }
 
-/* Astra C: #reports */
-#reports {
+/* Astra C: :is(#reports, #cost) */
+:is(#reports, #cost) {
   border-top: 1px solid var(--border);
   padding-block: clamp(2.75rem, 5vw, 4.5rem);
 }
-#reports .wrap {
+:is(#reports, #cost) .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: clamp(2rem, 7vw, 6rem);
   align-items: center;
 }
-#reports h2 {
+:is(#reports, #cost) h2 {
   font-size: clamp(1.7rem, 3.3vw, 2.6rem);
   max-width: none;
   margin-bottom: 1rem;
   text-wrap: balance;
 }
-#reports .gp-report {
+:is(#reports, #cost) .gp-report {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -31,16 +31,15 @@
   background: var(--card);
   text-decoration: none;
 }
-#reports strong { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.2; letter-spacing: -.02em; }
-#reports .gp-report span { grid-column: 1; font: .9rem/1.5 var(--mono); color: var(--muted); }
-#reports .gp-report svg { grid-area: 1 / 2 / 3; width: 1.6rem; height: 1.6rem; color: var(--mint); }
-#reports .gp-report:is(:hover, :focus-visible) { border-color: var(--mint); background: var(--card-hi); }
+:is(#reports, #cost) strong { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.2; letter-spacing: -.02em; }
+:is(#reports, #cost) .gp-report span { grid-column: 1; font: .9rem/1.5 var(--mono); color: var(--muted); }
+:is(#reports, #cost) .gp-report svg { grid-area: 1 / 2 / 3; width: 1.6rem; height: 1.6rem; color: var(--mint); }
+:is(#reports, #cost) .gp-report:is(:hover, :focus-visible) { border-color: var(--mint); background: var(--card-hi); }
 @media (max-width: 52rem) {
-  #reports .wrap { grid-template-columns: 1fr; gap: 1.5rem; }
+  :is(#reports, #cost) .wrap { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 
 /* Final review 2026-12-21: the page ends with the next step, like the weeder and leaf pages. */
 #reports .gp-end { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); }
 #intro .gp-status { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-/* The calculator has its own page (2026-12-21); this is the way in, right above the booking button. */
-#reports .gp-cost { margin-top: clamp(2.25rem, 5vw, 4rem); scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
+#cost { scroll-margin-top: var(--nav-h); }
