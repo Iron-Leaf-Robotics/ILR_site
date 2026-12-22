@@ -2,14 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.ironleafrobotics.ca/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://www.ironleafrobotics.ca/privacy.html</loc>
-    <lastmod>2026-10-09</lastmod>
+    <loc>https://www.ironleafrobotics.ca/gopher/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ironleafrobotics.ca/under-row-weeder/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ironleafrobotics.ca/leaf-scanner/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://www.ironleafrobotics.ca/sample-report/</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ironleafrobotics.ca/privacy.html</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

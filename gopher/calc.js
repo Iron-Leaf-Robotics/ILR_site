@@ -274,7 +274,7 @@
     ul.innerHTML = '';
     D.sources.forEach(function (s) {
       var li = el('li');
-      li.innerHTML = '<b>' + s.what + ':</b> ' + s.text + (s.url ? ' <a href="' + s.url + '" target="_blank" rel="noopener">' + s.title + '</a>' : '');
+      li.innerHTML = '<b>' + s.what + ':</b> ' + s.text + (s.url ? ' <a href="' + s.url + '" target="_blank" rel="noopener">' + s.title + '</a>' : s.title ? ' ' + s.title + '.' : '');
       ul.appendChild(li);
     });
     $('gc-placeholders').textContent = D.placeholders;

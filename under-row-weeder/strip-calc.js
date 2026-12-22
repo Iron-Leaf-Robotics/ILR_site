@@ -231,7 +231,7 @@
   }
   D.sources.forEach(function (s) {
     var ext = s.url.charAt(0) !== '/';
-    $('gc-sources').appendChild(el('li', {}, '<b>' + s.what + ':</b> ' + s.text + ' <a href="' + s.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + s.title + '</a>'));
+    $('gc-sources').appendChild(el('li', {}, '<b>' + s.what + ':</b> ' + s.text + ' ' + (s.url ? '<a href="' + s.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + s.title + '</a>' : s.title + '.')));
   });
   $('gc-placeholders').textContent = D.placeholders;
   load('grapes'); fill(); render();
