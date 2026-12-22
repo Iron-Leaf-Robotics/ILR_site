@@ -102,12 +102,15 @@
     $('gc-est').appendChild(b);
   }
 
-  // Switching crop keeps what the grower typed; untouched crop numbers reset.
+  // Switching crop keeps the shared numbers. Prices, yields and spacing belong to one crop: each keeps its own edits.
+  var PER_CROP = ['rowFt', 'plantFt', 'plantPrice', 'extras', 'plantMin', 'yieldPerAcre', 'pricePerUnit', 'hitsPerAcre'];
+  var own = { grapes: {}, apples: {}, cherries: {} };
   function load(crop) {
     var v = C.crops[crop].values, next = Object.assign({}, D.common, {
       rowFt: v.rowFt, plantFt: v.plantFt, plantPrice: v.plantPrice, extras: Math.round((v.stake + v.tube) * 100) / 100, plantMin: v.plantMin,
       yieldPerAcre: v.yieldPerAcre, pricePerUnit: v.pricePerUnit, hitsPerAcre: D.hits[crop], toolLimit: D.tools[D.common.tool].limit });
     Object.keys(edited).forEach(function (k) { next[k] = state[k]; });
+    Object.assign(next, own[crop]);
     if (!edited.toolLimit) next.toolLimit = D.tools[next.tool].limit;
     next.crop = crop; next.firstCrop = v.firstCrop; next.fullCrop = v.fullCrop; next.ramp = C.crops[crop].ramp;
     next.plantWord = C.crops[crop].plantWord; next.plantOne = C.crops[crop].plantOne;
@@ -133,10 +136,10 @@
       b.setAttribute('aria-pressed', String(state[b.getAttribute('data-set')]) === b.getAttribute('data-v') ? 'true' : 'false');
     });
     $('gc-out-hours').innerHTML = '<b>' + hrs(r.hours) + '</b> on the tractor a season, <b>' + (Math.round(r.hoursPerPass * 10) / 10) + '</b> an acre each pass';
-    var all = r.plantsPerAcre * o.acres;
-    $('gc-out-hits').textContent = all ? '= ' + o.hits.toLocaleString('en-CA') + ' a year, ' + (100 * o.hits / all).toFixed(1) + '% of your ' + c.plantWord : '';
+    var all = Math.round(r.plantsPerAcre * o.acres), over = all && o.acres * state.hitsPerAcre > all + 0.5;
+    $('gc-out-hits').textContent = over ? 'These blocks hold ' + all.toLocaleString('en-CA') + ' ' + c.plantWord + ', so we count ' + all.toLocaleString('en-CA') + '.' : all ? '= ' + o.hits.toLocaleString('en-CA') + ' a year, ' + (100 * o.hits / all).toFixed(1) + '% of your ' + c.plantWord : '';
     EST.forEach(function (f) { $('gc-' + f.k + '-out').textContent = Math.round(state[f.k]) + '%'; });
-    var forText = o.acres + (o.acres === 1 ? ' acre' : ' acres') + ' of ' + c.label.toLowerCase() + ', with ' + (Object.keys(edited).length ? 'your' : 'the starting') + ' numbers and your estimate below.';
+    var forText = o.acres + (o.acres === 1 ? ' acre' : ' acres') + ' of ' + c.label.toLowerCase() + ', with ' + (Object.keys(edited).length || Object.keys(own[state.crop]).length ? 'your' : 'the starting') + ' numbers and your estimate below. Counts fewer repairs and the extra clean-up too.';
     $('gc-breakeven').textContent = $('gc-breakeven-m').textContent = r.headline;
     $('gc-for').textContent = $('gc-for-m').textContent = forText;
     $('gc-total').textContent = m(r.total);
@@ -145,9 +148,7 @@
     $('sv-better').textContent = signed(r.better);
     $('sv-net').textContent = signed(r.net);
     $('sv-five').textContent = signed(r.fiveNet);
-    $('sv-most').textContent = r.fiveNet > 0
-      ? 'So ' + m(r.fiveNet) + ' is the most a kit could cost you and still pay for itself in five years. We haven\u2019t set a price.'
-      : 'At these numbers a kit wouldn\u2019t pay for itself at any price.';
+    $('sv-most').textContent = 'Counts only crop the saved ' + c.plantWord + ' grow in those five seasons. We haven\u2019t set a price for the kit.';
     $('gc-bar-total').textContent = m(r.total);
     $('gc-bar-be').textContent = 'With the kit ' + signed(r.net);
     breakdown(r);
@@ -184,7 +185,8 @@
     var i = e.target;
     if (!i.name) return;
     state[i.name] = i.value;
-    if (i.name !== 'kitSpeed') edited[i.name] = true;
+    if (PER_CROP.indexOf(i.name) >= 0) own[state.crop][i.name] = i.value;
+    else if (i.name !== 'kitSpeed') edited[i.name] = true;
     if (i.name === 'speed') state.kitSpeed = i.value;
     render();
   });
@@ -231,7 +233,7 @@
   }
   D.sources.forEach(function (s) {
     var ext = s.url.charAt(0) !== '/';
-    $('gc-sources').appendChild(el('li', {}, '<b>' + s.what + ':</b> ' + s.text + ' <a href="' + s.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + s.title + '</a>'));
+    $('gc-sources').appendChild(el('li', {}, '<b>' + s.what + ':</b> ' + s.text + ' ' + (s.url ? '<a href="' + s.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + s.title + '</a>' : s.title + '.')));
   });
   $('gc-placeholders').textContent = D.placeholders;
   load('grapes'); fill(); render();

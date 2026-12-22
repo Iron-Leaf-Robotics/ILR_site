@@ -133,10 +133,10 @@ p { margin: 0 0 1rem; }
 .prov.none::before { background: var(--dim); }
 .prov.hand::before { border: 1.5px dashed var(--mint); }
 .prov.model-reviewed::before { border: 1.5px solid var(--amber); }
-.prov.model-unreviewed::before { border: 1.5px solid var(--red); }
+.prov.model-unreviewed::before { border: 1.5px solid var(--amber); }
 .prov.hand { color: var(--mint); }
 .prov.model-reviewed { color: var(--amber); }
-.prov.model-unreviewed { color: var(--red); }
+.prov.model-unreviewed { color: var(--amber); }
 
 /* ---------- Nav ---------- */
 .nav {
@@ -314,3 +314,10 @@ dialog.lightbox dd { margin: 0; color: var(--muted); }
   .nav-sub-inner { display: flex; flex-direction: column; }
   .nav-sub a { padding-left: 1.1rem; font-size: .98rem; }
 }
+
+/* Final review 2026-12-21: one picture-tag style on every page (top left, mono capitals). */
+#weeder .wd-concept, #problem .prob-views figcaption, #leaf .lv2-crop-fig figcaption, :is(#weeder, #leaf) .ps-tag {
+  padding: .3rem .6rem; border: 0; border-radius: 999px; background: rgba(7, 16, 12, .82); color: var(--text);
+  font: 500 .7rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+}
+@media (max-width: 54rem) { .hero .vf i:nth-child(n+3) { display: none; } }
