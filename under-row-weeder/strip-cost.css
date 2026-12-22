@@ -1,5 +1,8 @@
 /* R83 G9: strip-cost calculator on /under-row-weeder/. Base styles come from /gopher/cost.css (#cost). */
 #weeder #cost { margin-top: clamp(2.5rem, 5vw, 4.5rem); --sv-a: #2F9E6B; --sv-b: #4F86C6; --sv-c: #B58E22; --sv-d: #B0654A; --sv-e: #8E6BC9; --sv-f: #C0608F; }
+/* Right after the Problem block (its bottom line is the divider); one line above 'What we do' (Ryan 2026-12-21). */
+#weeder .ps + #cost { margin-top: 0; border-top: 0; padding-top: 0; }
+#weeder #cost + .wd-hero { border-top: 1px solid var(--border); padding-top: clamp(2.5rem, 5vw, 4.5rem); }
 #cost .gc-seg button[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: var(--bg-deep); }
 #cost .sv-sides { min-height: 48px; align-items: center; }
 #cost .sv-h { margin: 0 0 .6rem; font: 700 1.0625rem/1.25 var(--display); font-stretch: 110%; color: var(--text); }
