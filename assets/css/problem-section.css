@@ -1,0 +1,495 @@
+/* R83 G9 (2026-12-20): Problem section, variant C — step viewer.
+   Complete replacement for problem-section.css; selectors stay scoped by #weeder / #leaf. */
+:is(#weeder, #leaf) .ps { padding-block: clamp(2.5rem, 5vw, 4.5rem); border-block: 1px solid var(--border); margin-block: clamp(2rem, 4vw, 3rem); }
+:is(#weeder, #leaf) .ps:first-child { margin-top: 0; border-top: 0; padding-top: clamp(1rem, 3vw, 2rem); }
+:is(#weeder, #leaf) .ps p, :is(#weeder, #leaf) .ps figure, :is(#weeder, #leaf) .ps h3, :is(#weeder, #leaf) .ps h4 { text-wrap: pretty; }
+#leaf .ps-fig { grid-area: auto; align-self: start; }
+#weeder .ps + .wd-block { margin-top: 0; border-top: 0; }
+#leaf .lf-title { font-size: clamp(2.4rem, 4.65vw, 4.125rem); }
+@media (max-width: 54rem) { #leaf .lf-title { font-size: clamp(2.125rem, 10.5vw, 4rem); font-stretch: normal; } }
+:is(#weeder, #leaf) .ps-head { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 3.5vw, 3rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 3rem); }
+:is(#weeder, #leaf) .ps-h { margin: 0; font-size: clamp(2rem, 3.7vw, 3rem); line-height: 1.05; text-wrap: balance; }
+:is(#weeder, #leaf) .ps-h em { display: block; font-style: normal; color: var(--mint); }
+:is(#weeder, #leaf) .ps-head .lead { margin: 0; color: var(--muted); line-height: 1.5; text-wrap: pretty; }
+:is(#weeder, #leaf) .ps-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+:is(#weeder, #leaf) .ps-fig { margin: 0; position: sticky; top: calc(var(--nav-h) + 1rem); }
+:is(#weeder, #leaf) .ps-fig img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg-deep); }
+:is(#weeder, #leaf) .ps-tag { position: absolute; left: .75rem; top: .75rem; z-index: 3; padding: .3rem .6rem; border-radius: 999px; background: rgba(7, 16, 12, .78); color: var(--text); font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+:is(#weeder, #leaf) .ps-fig figcaption { margin-top: .75rem; color: var(--muted); font-size: .85rem; line-height: 1.45; }
+:is(#weeder, #leaf) .ps-sub { margin: 0 0 1rem; font-family: var(--mono); font-size: .76rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
+:is(#weeder, #leaf) .ps-points { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+:is(#weeder, #leaf) .ps-points li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: .75rem; padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+:is(#weeder, #leaf) .ps-points .k { font: 500 .8rem var(--mono); color: var(--mint); padding-top: .15rem; }
+:is(#weeder, #leaf) .ps-points h4 { margin: 0 0 .35rem; font-size: 1.05rem; line-height: 1.25; color: var(--text); }
+:is(#weeder, #leaf) .ps-points p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .95rem; }
+:is(#weeder, #leaf) .ps-m { display: inline-block; margin-left: .2rem; padding: 0 .3rem; border-radius: 4px; background: var(--mint-soft); color: var(--mint); font: 500 .62rem/1.5 var(--mono); vertical-align: .35em; text-decoration: none; }
+:is(#weeder, #leaf) .ps-m:hover { background: var(--mint); color: var(--bg-deep); }
+:is(#weeder, #leaf) .ps-link { color: var(--mint); white-space: nowrap; }
+:is(#weeder, #leaf) .ps-season { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; counter-reset: s; }
+:is(#weeder, #leaf) .ps-season li { position: relative; padding: 1rem 1.1rem 1rem 1.1rem; border-top: 2px solid var(--border-hi); }
+:is(#weeder, #leaf) .ps-season li::before { content: ""; position: absolute; top: -6px; left: 1.1rem; width: 10px; height: 10px; border-radius: 50%; background: var(--mint); }
+:is(#weeder, #leaf) .ps-season li:last-child::before { background: var(--amber); }
+:is(#weeder, #leaf) .ps-season b { display: block; margin-bottom: .3rem; color: var(--text); font-size: .95rem; }
+:is(#weeder, #leaf) .ps-season span { color: var(--muted); font-size: .88rem; line-height: 1.45; }
+:is(#weeder, #leaf) .ps-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+:is(#weeder, #leaf) .ps-panel { padding: clamp(1.1rem, 2.5vw, 1.6rem); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-raise); }
+:is(#weeder, #leaf) .ps-panel p { margin: 0 0 1rem; color: var(--muted); line-height: 1.55; }
+:is(#weeder, #leaf) .ps-panel p:last-child { margin-bottom: 0; }
+:is(#weeder, #leaf) .ps-bridge { border-color: var(--border-hi); }
+:is(#weeder, #leaf) .ps-status { color: var(--text) !important; }
+:is(#weeder, #leaf) .ps-status .chip { margin-right: .4rem; vertical-align: .1em; }
+:is(#weeder, #leaf) .ps-cc { margin: 0 0 1rem; display: grid; gap: .6rem; }
+:is(#weeder, #leaf) .ps-cc div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: .75rem; }
+:is(#weeder, #leaf) .ps-cc dt { font: 500 .78rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--mint); padding-top: .15rem; }
+:is(#weeder, #leaf) .ps-cc div + div dt { color: var(--amber); }
+:is(#weeder, #leaf) .ps-cc dd { margin: 0; color: var(--text); line-height: 1.5; }
+:is(#weeder, #leaf) .ps-sources { margin-top: 1.5rem; color: var(--muted); font-size: .85rem; }
+:is(#weeder, #leaf) .ps-sources summary { cursor: pointer; font: 500 .76rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); min-height: 2.75rem; display: flex; align-items: center; gap: .5rem; list-style: none; }
+:is(#weeder, #leaf) .ps-sources summary::-webkit-details-marker { display: none; }
+:is(#weeder, #leaf) .ps-sources summary::after { content: "+"; display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border: 1px solid var(--border-hi); border-radius: 50%; color: var(--mint); font-size: .9rem; letter-spacing: 0; }
+:is(#weeder, #leaf) .ps-sources[open] summary::after { content: "\2212"; }
+:is(#weeder, #leaf) .ps-season-h { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+:is(#weeder, #leaf) .ps-sources ol { list-style: none; margin: .5rem 0 0; padding: 0; columns: 2; column-gap: 2rem; }
+:is(#weeder, #leaf) .ps-sources li { break-inside: avoid; margin-bottom: .4rem; line-height: 1.45; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+:is(#weeder, #leaf) .ps-sources li:target { color: var(--text); }
+:is(#weeder, #leaf) .ps-sources b { font-family: var(--mono); color: var(--mint); font-weight: 500; margin-right: .3rem; }
+:is(#weeder, #leaf) .ps-sources a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-hi); }
+
+/* Variant C: sticky annotated render + active point; phone shows one point at a time once JS adds .ps-c-js. */
+@keyframes ps-pin-pulse {
+  0% { transform: scale(.82); opacity: .7; }
+  72%, 100% { transform: scale(1.65); opacity: 0; }
+}
+:is(#weeder, #leaf) .ps-c .ps-c-viewer { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem clamp(1.5rem, 3.5vw, 3rem); align-items: start; }
+:is(#weeder, #leaf) .ps-c .ps-c-stage { position: sticky; top: calc(var(--nav-h) + 1rem); align-self: start; min-width: 0; }
+:is(#weeder, #leaf) .ps-c .ps-c-fig { position: static; top: auto; margin: 0; }
+:is(#weeder, #leaf) .ps-c .ps-render { position: relative; background: var(--bg-deep); border-radius: var(--radius-md); }
+:is(#weeder, #leaf) .ps-c .ps-render img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-deep); }
+:is(#weeder, #leaf) .ps-c .ps-pin { position: absolute; left: var(--x); top: var(--y); z-index: 4; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--bg-deep); cursor: pointer; transform: translate(-50%, -50%); }
+:is(#weeder, #leaf) .ps-c .ps-pin-pulse { grid-area: 1 / 1; width: 2rem; height: 2rem; border: 1px solid var(--mint); border-radius: 50%; opacity: 0; pointer-events: none; }
+:is(#weeder, #leaf) .ps-c .ps-pin-dot { grid-area: 1 / 1; display: grid; place-items: center; width: 2rem; height: 2rem; border: 2px solid rgba(7, 16, 12, .58); border-radius: 50%; background: var(--muted); color: var(--bg-deep); font: 600 .68rem/1 var(--mono); opacity: .78; box-shadow: 0 2px 10px rgba(0, 0, 0, .3); transition: transform .25s var(--ease-out), opacity .25s var(--ease-out), background .25s, box-shadow .25s var(--ease-out); }
+:is(#weeder, #leaf) .ps-c .ps-pin.is-dim .ps-pin-dot { opacity: .75; background: var(--muted); transform: scale(.86); box-shadow: none; }
+:is(#weeder, #leaf) .ps-c .ps-pin.is-active .ps-pin-dot { background: var(--mint); opacity: 1; transform: scale(1.16); box-shadow: 0 0 0 .34rem var(--mint-soft), 0 2px 16px rgba(0, 0, 0, .42); }
+:is(#weeder, #leaf) .ps-c .ps-pin.is-active .ps-pin-pulse { animation: ps-pin-pulse 2.5s var(--ease-out) infinite; }
+:is(#weeder, #leaf) .ps-c .ps-pin:hover .ps-pin-dot,
+:is(#weeder, #leaf) .ps-c .ps-pin:focus-visible .ps-pin-dot { background: var(--mint); opacity: 1; transform: scale(1.14); box-shadow: 0 0 0 .3rem var(--mint-soft), 0 2px 14px rgba(0, 0, 0, .4); }
+:is(#weeder, #leaf) .ps-c .ps-pin:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+:is(#weeder, #leaf) .ps-c .ps-c-controls { display: none; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .65rem; margin-top: 1rem; }
+:is(#weeder, #leaf) .ps-c.ps-c-js .ps-c-controls { display: grid; }
+:is(#weeder, #leaf) .ps-c .ps-c-controls[hidden] { display: none !important; }
+:is(#weeder, #leaf) .ps-c .ps-c-nav { min-height: 2.75rem; padding: .62rem .95rem; border: 1px solid var(--border-hi); border-radius: 999px; background: var(--card); color: var(--text); font: 500 .78rem var(--mono); cursor: pointer; transition: border-color .2s, background .2s, opacity .2s; }
+:is(#weeder, #leaf) .ps-c .ps-c-nav:hover:not(:disabled) { border-color: var(--mint); background: var(--bg-raise); }
+:is(#weeder, #leaf) .ps-c .ps-c-nav:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+:is(#weeder, #leaf) .ps-c .ps-c-nav:disabled { opacity: .38; cursor: default; }
+:is(#weeder, #leaf) .ps-c .ps-c-count { color: var(--mint); font: 500 .78rem/1.4 var(--mono); letter-spacing: .06em; font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+:is(#weeder, #leaf) .ps-c .ps-c-list-wrap { min-width: 0; }
+:is(#weeder, #leaf) .ps-c .ps-c-points { gap: .55rem; }
+:is(#weeder, #leaf) .ps-c .ps-c-points .ps-c-point { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: .75rem; min-width: 0; padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); transition: border-color .25s var(--ease-out), background .25s var(--ease-out); }
+:is(#weeder, #leaf) .ps-c.ps-c-js .ps-c-point:hover { border-color: var(--border-hi); }
+:is(#weeder, #leaf) .ps-c.ps-c-js .ps-c-point.is-active { border-color: var(--mint); background: var(--mint-soft); }
+:is(#weeder, #leaf) .ps-c .ps-c-copy-wrap { min-width: 0; }
+:is(#weeder, #leaf) .ps-c .ps-c-points .k { padding-top: .16rem; font: 500 .86rem var(--mono); color: var(--mint); }
+:is(#weeder, #leaf) .ps-c .ps-c-title { display: block; margin: 0 0 .35rem; font: 800 clamp(1.08rem, 1.55vw, 1.32rem)/1.22 var(--display); font-stretch: 112%; letter-spacing: -.015em; color: var(--text); transition: color .2s; }
+:is(#weeder, #leaf) .ps-c .ps-c-copy { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.5; transition: color .2s; }
+:is(#weeder, #leaf) .ps-c.ps-c-js .ps-c-point.is-active .ps-c-title { color: var(--mint); }
+:is(#weeder, #leaf) .ps-c.ps-c-js .ps-c-point.is-active .ps-c-copy { color: var(--text); }
+:is(#weeder, #leaf) .ps-c .ps-c-select { display: none; position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+:is(#weeder, #leaf) .ps-c.ps-c-js .ps-c-select { display: block; }
+:is(#weeder, #leaf) .ps-c .ps-c-select:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+:is(#weeder, #leaf) .ps-c .ps-c-points .ps-m,
+:is(#weeder, #leaf) .ps-c .ps-c-points .ps-link { position: relative; z-index: 2; }
+:is(#weeder, #leaf) .ps-c .ps-c-dots { display: none; justify-content: center; align-items: center; flex-wrap: wrap; gap: .05rem; margin-top: .6rem; }
+:is(#weeder, #leaf) .ps-c .ps-c-dot { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+:is(#weeder, #leaf) .ps-c .ps-c-dot::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--border-hi); transition: transform .2s var(--ease-out), background .2s, box-shadow .2s; }
+:is(#weeder, #leaf) .ps-c .ps-c-dot:hover::before { background: var(--muted); }
+:is(#weeder, #leaf) .ps-c .ps-c-dot[aria-pressed="true"]::before { background: var(--mint); transform: scale(1.3); box-shadow: 0 0 0 .25rem var(--mint-soft); }
+:is(#weeder, #leaf) .ps-c .ps-c-dot:focus-visible { outline: 2px solid var(--mint); outline-offset: 1px; }
+
+@media (max-width: 54rem) {
+  :is(#weeder, #leaf) .ps-head, :is(#weeder, #leaf) .ps-body, :is(#weeder, #leaf) .ps-panels { grid-template-columns: minmax(0, 1fr); }
+  :is(#weeder, #leaf) .ps-h { font-size: clamp(1.6rem, 7.5vw, 3rem); }
+  :is(#weeder, #leaf) .ps-fig { position: relative; top: auto; }
+  :is(#weeder, #leaf) .ps-season { grid-template-columns: minmax(0, 1fr); gap: 0; border-left: 2px solid var(--border-hi); margin-left: .3rem; }
+  :is(#weeder, #leaf) .ps-season li { border-top: 0; padding: .5rem 0 1rem 1.1rem; }
+  :is(#weeder, #leaf) .ps-season li::before { top: .75rem; left: -6px; }
+  :is(#weeder, #leaf) .ps-sources ol { columns: 1; }
+  :is(#weeder, #leaf) .ps-c .ps-c-viewer { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  :is(#weeder, #leaf) .ps-c .ps-c-stage { position: static; top: auto; }
+  :is(#weeder, #leaf) .ps-c.ps-c-js .ps-c-points { gap: .6rem; }
+  :is(#weeder, #leaf) .ps-c.ps-c-js .ps-c-point { display: none; }
+  :is(#weeder, #leaf) .ps-c.ps-c-js .ps-c-point.is-active { display: grid; }
+  :is(#weeder, #leaf) .ps-c.ps-c-js .ps-c-dots { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#weeder, #leaf) .ps-c .ps-pin.is-active .ps-pin-pulse { animation: none; opacity: .34; transform: scale(1.06); }
+  :is(#weeder, #leaf) .ps-c .ps-pin-dot,
+  :is(#weeder, #leaf) .ps-c .ps-c-points .ps-c-point,
+  :is(#weeder, #leaf) .ps-c .ps-c-title,
+  :is(#weeder, #leaf) .ps-c .ps-c-copy,
+  :is(#weeder, #leaf) .ps-c .ps-c-nav,
+  :is(#weeder, #leaf) .ps-c .ps-c-dot::before { transition: none; }
+}
+
+/* R83 leaf-v2:start */
+/* Leaf-v2 additions only. Every selector is #leaf-scoped and uses lv2-* classes. */
+
+@keyframes lv2-pin-pulse {
+  0% { transform: scale(.82); opacity: .7; }
+  72%, 100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* Problem section: vertical season timeline in the sticky left stage. */
+#leaf .lv2-timeline-stage {
+  padding: clamp(1.15rem, 2.5vw, 1.65rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raise);
+}
+#leaf .lv2-timeline-stage .lv2-season-vertical {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: .15rem 0 0;
+  padding: 0 0 0 1.5rem;
+  border: 0;
+  border-left: 2px solid var(--border-hi);
+  list-style: none;
+}
+#leaf .lv2-timeline-stage .lv2-season-vertical li {
+  position: relative;
+  padding: .05rem 0 1.35rem;
+  border: 0;
+}
+#leaf .lv2-timeline-stage .lv2-season-vertical li:last-child { padding-bottom: 0; }
+#leaf .lv2-timeline-stage .lv2-season-vertical li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 7px);
+  top: .32rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 3px var(--bg-raise);
+}
+#leaf .lv2-timeline-stage .lv2-season-vertical li:last-child::before { background: var(--amber); }
+#leaf .lv2-timeline-stage .lv2-season-vertical b {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--text);
+  font-size: .95rem;
+  line-height: 1.35;
+}
+#leaf .lv2-timeline-stage .lv2-season-vertical span {
+  display: block;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+/* Variant B: full-width still, always-visible pins, two-column key. */
+#leaf .lv2-b-render .lv2-b-fig {
+  position: static;
+  top: auto;
+  grid-area: auto;
+  align-self: start;
+  margin: 0 0 clamp(1.15rem, 2.5vw, 1.6rem);
+}
+#leaf .lv2-b-render .lv2-b-media {
+  position: relative;
+  background: var(--bg-deep);
+  border-radius: var(--radius-lg);
+}
+#leaf .lv2-b-render .lv2-b-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-deep);
+}
+#leaf .lv2-b-render .lv2-pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bg-deep);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+#leaf .lv2-b-render .lv2-pin-pulse {
+  grid-area: 1 / 1;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--mint);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: lv2-pin-pulse 2.8s var(--ease-out) infinite;
+}
+#leaf .lv2-b-render .lv2-pin-dot {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid rgba(7, 16, 12, .58);
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--bg-deep);
+  font: 600 .68rem/1 var(--mono);
+  letter-spacing: .01em;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .38);
+  transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out);
+}
+#leaf .lv2-b-render .lv2-pin:hover .lv2-pin-dot,
+#leaf .lv2-b-render .lv2-pin:focus-visible .lv2-pin-dot,
+#leaf .lv2-b-render .lv2-pin.is-linked .lv2-pin-dot {
+  transform: scale(1.16);
+  box-shadow: 0 0 0 .34rem var(--mint-soft), 0 2px 16px rgba(0, 0, 0, .42);
+}
+#leaf .lv2-b-render .lv2-pin:hover .lv2-pin-pulse,
+#leaf .lv2-b-render .lv2-pin:focus-visible .lv2-pin-pulse,
+#leaf .lv2-b-render .lv2-pin.is-linked .lv2-pin-pulse { animation-duration: 1.8s; }
+#leaf .lv2-b-render .lv2-pin:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+#leaf .lv2-b-render .lv2-b-key {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.5vw, 1rem);
+  align-items: stretch;
+}
+#leaf .lv2-b-render .lv2-b-item {
+  align-items: start;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  transition: border-color .25s var(--ease-out), background .25s var(--ease-out), box-shadow .25s var(--ease-out);
+}
+#leaf .lv2-b-render .lv2-b-item .k {
+  padding-top: .12rem;
+  color: var(--mint);
+  font: 500 clamp(.82rem, 1.3vw, .95rem)/1.25 var(--mono);
+}
+#leaf .lv2-b-render .lv2-b-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#leaf .lv2-b-render .lv2-b-copy strong {
+  color: var(--text);
+  font-weight: 700;
+}
+#leaf .lv2-b-render .lv2-b-item:hover { border-color: var(--border-hi); }
+#leaf .lv2-b-render .lv2-b-item:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+#leaf .lv2-b-render .lv2-b-item.is-linked {
+  border-color: var(--mint);
+  background: var(--mint-soft);
+  box-shadow: 0 0 0 2px var(--mint-soft);
+}
+
+/* Shared render close line. */
+#leaf .lv2-render .lv2-close {
+  margin: 1.25rem 0 0;
+  padding: .95rem 1.1rem;
+  border-left: 2px solid var(--mint);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--card);
+  color: var(--text);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+/* Pulse loop: video left, copy right; stacked on narrow screens. */
+#leaf .lv2-pulse .lv2-pulse-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+#leaf .lv2-pulse .lv2-pulse-grid > .lv2-pulse-fig,
+#leaf .lv2-pulse .lv2-pulse-grid > .lv2-pulse-copy { min-width: 0; }
+#leaf .lv2-pulse .lv2-pulse-fig {
+  grid-area: auto;
+  align-self: center;
+  position: static;
+  top: auto;
+  margin: 0;
+}
+#leaf .lv2-pulse .lv2-pulse-media {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-deep);
+}
+#leaf .lv2-pulse .lv2-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--bg-deep);
+}
+#leaf .lv2-pulse .lv2-pulse-fig figcaption {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.45;
+}
+#leaf .lv2-pulse .lv2-pulse-copy .eyebrow { margin-bottom: .75rem; }
+#leaf .lv2-pulse .lv2-pulse-toggle {
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .55rem .9rem;
+  border: 1px solid var(--border-hi);
+  border-radius: 999px;
+  background: rgba(7, 16, 12, .86);
+  color: var(--text);
+  font: 500 .74rem/1.2 var(--mono);
+  cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+#leaf .lv2-pulse .lv2-pulse-toggle:hover {
+  border-color: var(--mint);
+  background: var(--bg-raise);
+}
+#leaf .lv2-pulse .lv2-pulse-toggle:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+@media (max-width: 54rem) {
+  #leaf .lv2-b-render .lv2-b-key { grid-template-columns: minmax(0, 1fr); }
+  #leaf .lv2-pulse .lv2-pulse-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  #leaf .lv2-pulse .lv2-pulse-fig { align-self: start; }
+}
+@media (max-width: 30rem) {
+  #leaf .lv2-timeline-stage { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #leaf .lv2-b-render .lv2-pin-pulse {
+    animation: none;
+    opacity: .34;
+    transform: scale(1.06);
+  }
+  #leaf .lv2-b-render .lv2-pin-dot,
+  #leaf .lv2-b-render .lv2-b-item,
+  #leaf .lv2-pulse .lv2-pulse-toggle { transition: none; }
+}
+/* R83 leaf-v2:end */
+/* R83 G9 leaf: no timeline panel (Ryan 2026-12-20); points full width, all visible */
+#leaf .ps-c.lv2-noviewer .ps-c-viewer { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) {
+  #leaf .ps-c.lv2-noviewer .ps-c-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* R83 G9 leaf Problem: step viewer on phones only; desktop shows all six points (Ryan 2026-12-20) */
+@media (min-width: 54.01rem) {
+  #leaf .ps-c.lv2-noviewer .lv2-swipe-controls, #leaf .ps-c.lv2-noviewer .ps-c-select { display: none !important; }
+  #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active { border-color: var(--border); background: var(--card); }
+  #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active .ps-c-title { color: var(--text); }
+  #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active .ps-c-copy { color: var(--muted); }
+}
+/* R83 G9 2026-12-21: clamshell head render is near-square */
+#leaf #lv2-head-render img { aspect-ratio: 1024 / 1000; }
+/* R83 leaf-fit */
+#leaf .lv2-fit { margin-top: clamp(3rem, 6vw, 5rem); }
+#leaf .lv2-crops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+#leaf .lv2-crop { display: flex; flex-direction: column; min-width: 0; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); overflow: hidden; }
+#leaf .lv2-crop-fig { position: relative; margin: 0; background: #0B1A14; grid-area: auto; align-self: stretch; }
+#leaf .lv2-crop-fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+#leaf .lv2-crop-fig figcaption { position: absolute; left: .75rem; top: .7rem; padding: .15rem .5rem; border-radius: 999px; background: rgba(11, 26, 20, .72); font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#leaf .lv2-crop-text { padding: 1rem 1.1rem 1.15rem; }
+#leaf .lv2-crop-text h3 { margin: 0 0 .6rem; font-size: 1.3rem; }
+#leaf .lv2-crop-text dl { margin: 0; display: grid; gap: .45rem; }
+#leaf .lv2-crop-text dl div { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: .75rem; }
+#leaf .lv2-crop-text dt { font: 500 .74rem var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mint); padding-top: .12rem; }
+#leaf .lv2-crop-text dd { margin: 0; color: var(--text); line-height: 1.4; }
+#leaf .lv2-crop-why { margin: .8rem 0 0; padding-top: .75rem; border-top: 1px solid var(--border); color: var(--muted); line-height: 1.5; font-size: .95rem; }
+#leaf .lv2-crop-why b { display: block; margin-bottom: .2rem; color: var(--text); font-weight: 600; }
+#leaf .lv2-crop-dots, #leaf .lv2-crop-controls, #leaf .lv2-crop-select { display: none !important; }
+#leaf .lv2-fit-stats { list-style: none; margin: clamp(1.25rem, 3vw, 2rem) 0 0; padding: clamp(1rem, 2.5vw, 1.5rem) 0 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+#leaf .lv2-fit-stats li { display: grid; gap: .3rem; }
+#leaf .lv2-fit-stats b { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; font-weight: 600; color: var(--mint); }
+#leaf .lv2-fit-stats span { color: var(--muted); line-height: 1.35; }
+#leaf .lv2-research { margin-top: clamp(1.75rem, 4vw, 2.75rem); padding: clamp(1.1rem, 2.5vw, 1.6rem); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+#leaf .lv2-research-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+@media (min-width: 54.01rem) { #leaf .lv2-research-hint { display: none; } }
+#leaf .lv2-research-hint { font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
+#leaf .lv2-research h3 { margin: 0 0 1rem; font-size: clamp(1.2rem, 2.2vw, 1.5rem); }
+#leaf .lv2-research-rows { list-style: none; margin: 0 calc(-1 * clamp(1.1rem, 2.5vw, 1.6rem)); padding: 0 clamp(1.1rem, 2.5vw, 1.6rem) .6rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(17rem, 31%); gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(1.1rem, 2.5vw, 1.6rem); overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+#leaf .lv2-research-rows li { display: grid; grid-template-rows: auto 1fr; align-content: start; gap: .6rem; margin: 0; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: rgba(11, 26, 20, .55); scroll-snap-align: start; }
+#leaf .lv2-research-tag { align-self: start; justify-self: start; padding: .2rem .55rem; border-radius: 999px; border: 1px solid var(--border); font: 500 .68rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
+#leaf .lv2-research-rows li:nth-child(n+3) .lv2-research-tag { color: var(--muted); }
+#leaf .lv2-research-rows b { display: block; margin-bottom: .25rem; color: var(--text); font-weight: 600; }
+#leaf .lv2-research-rows p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .95rem; }
+#leaf .lv2-research-close { margin: 1.1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--border); color: var(--text); line-height: 1.5; }
+#leaf .lv2-fit-close { margin: clamp(1.25rem, 3vw, 2rem) 0 0; max-width: 44rem; color: var(--muted); line-height: 1.55; }
+@media (max-width: 54rem) {
+  #leaf .lv2-crops { grid-template-columns: minmax(0, 1fr); }
+  #leaf .lv2-research-rows { grid-auto-columns: 82%; }
+  #leaf .lv2-fit-stats { gap: .6rem; }
+  #leaf .lv2-fit-stats b { font-size: clamp(1.7rem, 8.5vw, 2.4rem); }
+  #leaf .lv2-fit-stats span { font-size: .86rem; }
+  #leaf .lv2-fit-b.ps-c-js .lv2-crop { display: none; }
+  #leaf .lv2-fit-b.ps-c-js .lv2-crop.is-active { display: flex; }
+  #leaf .lv2-fit-b.ps-c-js .lv2-crop-dots { display: flex !important; margin-top: .85rem; }
+  #leaf .lv2-fit-b.ps-c-js .lv2-crop-controls { display: grid !important; }
+  #leaf .lv2-fit-b .lv2-crop-fig img { aspect-ratio: 1 / 1; }
+  #leaf .lv2-fit-c .lv2-crops { gap: .75rem; }
+  #leaf .lv2-fit-c .lv2-crop { display: grid; grid-template-columns: 36% minmax(0, 1fr); align-items: stretch; }
+  #leaf .lv2-fit-c .lv2-crop-fig { height: 100%; min-height: 8.5rem; }
+  #leaf .lv2-fit-c .lv2-crop-fig img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-fit: cover; }
+  #leaf .lv2-fit-c .lv2-crop-fig figcaption { z-index: 1; }
+  #leaf .lv2-fit-c .lv2-crop-text { align-self: center; }
+  #leaf .lv2-fit-c .lv2-crop-text { padding: .8rem .85rem; }
+  #leaf .lv2-fit-c .lv2-crop-text h3 { font-size: 1.1rem; margin-bottom: .45rem; }
+  #leaf .lv2-fit-c .lv2-crop-text dl div { grid-template-columns: minmax(0, 1fr); gap: .05rem; }
+  #leaf .lv2-fit-c .lv2-crop-fig figcaption { left: .4rem; top: .4rem; font-size: .6rem; }
+}
+/* /R83 leaf-fit */
+/* R83 leaf-labtest */
+#leaf .ps-panels:has(.lt-panel) { grid-template-columns: minmax(0, 1fr); }
+#leaf .lt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+#leaf .lt-hint { font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
+@media (min-width: 72rem) { #leaf .lt-hint { display: none; } }
+#leaf .lt-cards { list-style: none; margin: .4rem calc(-1 * clamp(1.1rem, 2.5vw, 1.6rem)) 0; padding: 0 clamp(1.1rem, 2.5vw, 1.6rem) .6rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr); gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(1.1rem, 2.5vw, 1.6rem); overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+#leaf .lt-card { display: grid; grid-template-rows: auto auto 1fr auto; align-content: start; gap: .55rem; margin: 0; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: rgba(11, 26, 20, .55); scroll-snap-align: start; }
+#leaf .lt-tag { justify-self: start; padding: .2rem .55rem; border-radius: .6rem; border: 1px solid var(--border); font: 500 .68rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mint); }
+#leaf .lt-cant { border-color: var(--border-hi); }
+#leaf .lt-card b { color: var(--text); font-weight: 600; font-size: 1.05rem; }
+#leaf .lt-card p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .95rem; }
+#leaf .lt-card .lt-scan { padding-top: .6rem; border-top: 1px solid var(--border); color: var(--text); }
+#leaf .lt-scan span { display: block; font: 500 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mint); margin-bottom: .2rem; }
+#leaf .lt-neither { margin: .9rem 0 0; padding: .8rem 0 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .95rem; }
+#leaf .lt-neither b { color: var(--text); font-weight: 600; }
+@media (max-width: 54rem) {
+  #leaf .lt-cards { grid-auto-columns: 82%; }
+}
+/* /R83 leaf-labtest */
+
+/* Final review 2026-12-21 */
+:is(#weeder, #leaf) .ps-nb { white-space: nowrap; }
+#leaf .lv2-pulse-copy .lead { margin-top: 1.25rem; }
+/* One divider between two sections, not two with an empty band between them. */
+#leaf .lv2-render + .lv2-render { border-top: 0; padding-top: 0; }
+#leaf .lv2-render + .lf-proj { border-top: 0; margin-top: 0; padding-top: 0; }

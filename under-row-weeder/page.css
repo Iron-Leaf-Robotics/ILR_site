@@ -135,3 +135,8 @@ html.wcv-lock, html.wcv-lock body { overflow: hidden; }
   #why li { grid-template-columns: 5.25rem 1fr; }
   #why .wd-stats { border-top: 1px solid var(--border); }
 }
+
+/* R83 2026-12-16 LiDAR fly-through (R81 v9): one 16:9 box, centred, never a tall crop (it cuts off the row ends). */
+#weeder .wd-lidarv { aspect-ratio: 16 / 9; object-fit: cover; object-position: center; display: block; }
+
+#weeder .wd-h2 { text-wrap: balance; }

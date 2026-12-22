@@ -38,3 +38,7 @@
 @media (max-width: 52rem) {
   #reports .wrap { grid-template-columns: 1fr; gap: 1.5rem; }
 }
+
+/* Final review 2026-12-21: the page ends with the next step, like the weeder and leaf pages. */
+#reports .gp-end { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); }
+#intro .gp-status { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }

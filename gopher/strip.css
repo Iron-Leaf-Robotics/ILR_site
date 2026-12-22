@@ -36,7 +36,7 @@
 #strip .strip-frame img, #strip .strip-map img { width: 100%; height: auto; }
 #strip .strip-box {
   position: absolute;
-  border: 2px solid var(--amber);
+  border: 2px solid var(--red);
   border-radius: 4px;
   box-shadow: 0 0 0 1px rgba(0,0,0,.4);
 }
@@ -47,13 +47,13 @@
   margin-bottom: 3px;
   font: 500 .75rem/1 var(--mono);
   color: var(--bg-deep);
-  background: var(--amber);
+  background: var(--red);
   padding: .2rem .35rem;
   border-radius: 3px;
   white-space: nowrap;
 }
-#strip .strip-box.plain { border-color: var(--text); }
-#strip .strip-box.plain i { background: var(--text); }
+#strip .strip-box.plain { border-color: var(--amber); }
+#strip .strip-box.plain i { background: var(--amber); }
 @media (prefers-reduced-motion: no-preference) {
   #strip .play .strip-box { animation: strip-review .45s var(--ease-out) both; }
   #strip .play .strip-box + .strip-box { animation-delay: .18s; }

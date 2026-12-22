@@ -103,82 +103,6 @@
     .home-section .eyebrow { margin-bottom: 1rem; }
   }
 
-  /* Astra C: #problem */
-  #problem h2 { font-size: clamp(1.8rem, 3.45vw, 2.8rem); }
-  #problem .pass { padding: 0; }
-  #problem .pass-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem clamp(1.5rem, 3.5vw, 3rem); align-items: stretch; }
-  #problem .pass-title { margin: 0; align-items: center; color: var(--text); letter-spacing: normal; text-transform: none; }
-  #problem .pass-title h3 { font: 800 clamp(1.125rem, 2vw, 1.6rem)/1.2 var(--display); font-stretch: 118%; letter-spacing: -.02em; }
-  #problem .count, #problem .pass-hint { font: 500 .78rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-  #problem .count { color: var(--mint); }
-  #problem .pass-hint { color: var(--muted); text-align: left; align-self: center; }
-  #problem .pass-stage { aspect-ratio: 4 / 3; border-radius: var(--radius-md); }
-  #problem .prob-views, #problem .prob-views figure { margin: 0; height: 100%; }
-  #problem .prob-voices > div, #problem .prob-q { display: flex; flex-direction: column; }
-  #problem .prob-q { flex: 1; margin: 0; }
-  #problem blockquote { flex: 1; }
-  #problem .pass-step-copy { text-wrap: pretty; }
-  #problem .prob-views img { width: 100%; height: 100%; object-fit: contain; }
-  #problem .prob-views figcaption {
-    position: absolute; left: .75rem; top: .75rem;
-    font: .75rem/1.4 var(--mono); color: var(--text);
-    background: rgba(7,16,12,.85); padding: .3rem .55rem; border-radius: var(--radius-sm);
-  }
-  #problem .pass-actions { margin-top: .75rem; gap: .5rem; }
-  #problem .pass-actions button { width: 6rem; padding-inline: .25rem; }
-  #problem .pass-actions button:disabled { opacity: .6; background: transparent; }
-  #problem .pass-schematic-note { color: var(--muted); font-size: .91rem; text-align: center; line-height: 1.3; }
-  #problem .pass-steps { gap: .5rem; }
-  #problem .pass-step {
-    display: grid; grid-template-columns: 2.25rem 1fr; height: 100%; align-items: baseline; align-content: center;
-    padding: 1.15rem 1.4rem; line-height: 1.25;
-  }
-  #problem .pass-step .k { font-size: .88rem; color: var(--muted); margin: 0; }
-  #problem .pass-step-title { font-size: 1.3rem; }
-  #problem .pass-step-copy { grid-column: 2; font-size: 1.05rem; }
-  #problem .pass-step[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); }
-  #problem .pass-step[aria-pressed="true"] :is(.k, .pass-step-title) { color: var(--mint); }
-  #problem .pass-step[aria-pressed="true"] .pass-step-copy { color: var(--text); }
-
-  #problem .prob-stats {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: var(--section-gap);
-    background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
-  }
-  #problem .prob-stats > div { display: flex; flex-direction: column; background: var(--card); padding: 1.4rem 1.2rem .5rem; }
-  #problem .prob-stats b { font: 800 clamp(1.35rem, 2vw, 1.8rem)/1.1 var(--display); font-stretch: 118%; letter-spacing: -.02em; }
-  #problem .prob-stats small { font-size: .94rem; margin: .55rem 0 .25rem; line-height: 1.4; text-wrap: pretty; }
-  #problem .src { margin-top: auto; }
-  #problem .src a { display: flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .82rem; line-height: 1.4; text-underline-offset: .2em; }
-  #problem .src a:hover { color: var(--mint); }
-  #problem .prob-voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: var(--section-gap); }
-  #problem .prob-voices h3 { color: var(--mint); margin-bottom: .65rem; font-size: 1.18rem; }
-  #problem blockquote { margin: 0; font-size: 1.12rem; line-height: 1.45; text-wrap: pretty; }
-  #problem .prob-q figcaption { margin-top: .7rem; font: .78rem var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
-  @media (max-width: 64rem) {
-    #problem .pass-step { padding: .7rem .85rem; grid-template-columns: 2rem 1fr; }
-    #problem .pass-step-title { font-size: 1.125rem; }
-    #problem .pass-step-copy { font-size: .95rem; line-height: 1.45; }
-    #problem .prob-stats { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 54rem) {
-    #problem h2 { font-size: clamp(1.375rem, 6.45vw, 2.8rem); }
-    #problem .pass-grid { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
-    #problem .pass-hint { display: none; }
-    #problem .pass-title { gap: .5rem; }
-    #problem .pass-title h3 { font-stretch: 105%; }
-    #problem .pass-actions button { width: 5.25rem; flex: none; }
-    #problem .pass-schematic-note { font-size: .825rem; text-wrap: balance; }
-    #problem .prob-voices { grid-template-columns: 1fr; gap: 1.5rem; }
-    #problem blockquote { font-size: 1.02rem; }
-    #problem .prob-q figcaption, #problem .prob-voices h3 { margin-block: .35rem; }
-  }
-  @media (max-width: 32rem) {
-    #problem .prob-stats > div { padding: 1rem .7rem .5rem; }
-    #problem .prob-stats b { font-stretch: 104%; font-size: 5vw; }
-    #problem .prob-stats small { font-size: .875rem; }
-    #problem .src a { font-size: .765rem; }
-  }
-
   /* Astra C: #what */
   #what .what-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
   #what .what-card {
@@ -596,7 +520,7 @@
   /* Ryan 2026-12-12 (picked C): as you scroll, the steps appear rather than only lighting up */
   @media (min-width: 54.01rem) and (prefers-reduced-motion: no-preference) {
     .rm-grow.pin .roadmap li { transition: opacity .45s, transform .45s var(--ease-out, ease-out); }
-    .rm-grow.pin.ready .roadmap li:not(.seen) { opacity: 0; transform: translateY(14px); pointer-events: none; }
+    .rm-grow.pin.ready .roadmap li:not(.seen):not(:focus-visible) { opacity: 0; transform: translateY(14px); pointer-events: none; }
   }
   .rm-grow.pin { height: 260vh; }
   .rm-grow.pin .rm-pin { position: sticky; top: calc(var(--nav-h) + 1rem); }
@@ -643,7 +567,6 @@
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <nav class="nav-links" id="nav-links" aria-label="Main">
-      <a href="#problem">Problem</a>
       <div class="nav-group"><a href="#what">What we do</a><div class="nav-sub"><div class="nav-sub-inner"><a href="/gopher/">Gopher mounds</a><a href="/under-row-weeder/">Under-row weeder</a><a href="/leaf-scanner/">Leaf scanner</a></div></div></div>
       <a href="#platform">Platform</a>
       <a href="#sees">What it sees</a>
@@ -675,7 +598,7 @@
         <span class="line-mask" aria-hidden="true" style="--i:1"><span>by <em>a crew that</em></span></span>
         <span class="line-mask" aria-hidden="true" style="--i:2"><span><em>never misses.</em></span></span>
       </h1>
-      <p class="lead reveal" style="--i:4">Robots that monitor and tend to every tree &amp; vine. Today, that is a human-pushed sensor cart that records the rows it passes and ties each gopher mark to a place in the block. In the spring, we will mount it on the equipment already driving through the rows to improve the mechanical weeder systems already in use alongside our gopher detections. The handheld leaf scanner kicks off our canopy health roadmap.</p>
+      <p class="lead reveal" style="--i:4">Robots that monitor and tend to every tree &amp; vine. Today, that is a human-pushed sensor cart that records the rows it passes and ties each gopher mark to a place in the block. In the spring, we plan to mount it on the equipment already driving through the rows, to improve the mechanical weeders already in use alongside our gopher detections. The handheld leaf scanner kicks off our canopy health roadmap.</p>
       <div class="actions reveal" style="--i:5">
         <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScWQ05YVNO7_ySvHavxUcIZu4r_3shU-KBV1TaoWA6df8CXnA/viewform" target="_blank" rel="noopener">Book a free field demo
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -694,80 +617,12 @@
     </div>
   </section>
 
-  <!-- ========== Problem ========== -->
-  <section id="problem" class="home-section">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="reveal">
-          <p class="eyebrow"><span class="num">01</span>The problem</p>
-          <h2>By the time a tree wilts, <em>it may be too late to save.</em></h2>
-        </div>
-        <p class="lead reveal" style="--i:1">Gophers feed on roots underground and are rarely seen. The early sign above ground is a fresh mound.</p>
-      </div>
-      <div class="pass prob-pass" data-pass data-step="0">
-        <div class="pass-grid">
-          <div class="pass-title"><h3>What happens underground</h3><span class="count" data-pass-count aria-live="polite" aria-atomic="true">1 of 3</span></div>
-          <span class="pass-hint">Choose any step</span>
-          <div class="pass-viewer">
-            <div class="pass-stage" id="prob-stage" role="region" aria-labelledby="prob-step-1">
-              <div class="layer" data-step="0" aria-hidden="false">
-                <div class="prob-views">
-                  <figure><img src="/assets/media/problem/problem-1-q34-720.webp" srcset="/assets/media/problem/problem-1-q34-720.webp 720w, /assets/media/problem/problem-1-q34-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="Apple row seen from above the front, with the soil cut away along the row: a young replant between mature trees, its roots whole; a gopher tunnel, shown in amber through the ground, comes along the far side of the trees toward it and ends at one fresh mound in the grass, ringed"><figcaption>Cutaway, tunnels in amber</figcaption></figure>
-                </div>
-              </div>
-              <div class="layer" data-step="1" aria-hidden="true" inert>
-                <div class="prob-views">
-                  <figure><img src="/assets/media/problem/problem-2-q34-720.webp" srcset="/assets/media/problem/problem-2-q34-720.webp 720w, /assets/media/problem/problem-2-q34-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="The same row: the tunnel has reached the young tree and feeding tunnels wrap its roots, which are being eaten; its leaves are still green; a fresh mound, ringed, sits beside it and the first mound is now a week old"><figcaption>Cutaway, tunnels in amber</figcaption></figure>
-                </div>
-              </div>
-              <div class="layer" data-step="2" aria-hidden="true" inert>
-                <div class="prob-views">
-                  <figure><img src="/assets/media/problem/problem-3-q34-720.webp" srcset="/assets/media/problem/problem-3-q34-720.webp 720w, /assets/media/problem/problem-3-q34-1200.webp 1200w" sizes="(max-width: 54rem) 92vw, 640px" width="1200" height="900" loading="lazy" decoding="async" alt="The same row: the young tree's roots are gone and its leaves hang limp and dull; the tunnels all end at it, with fresh mounds beside it, ringed, an older mound further along, and the burrow moving on past the next tree"><figcaption>Cutaway, tunnels in amber</figcaption></figure>
-                </div>
-              </div>
-            </div>
-            <div class="pass-actions" data-pass-actions hidden>
-              <button type="button" data-pass-prev disabled aria-controls="prob-stage">Previous</button>
-              <span class="pass-schematic-note">Illustration, not to scale</span>
-              <button type="button" data-pass-next aria-controls="prob-stage">Next</button>
-            </div>
-          </div>
-          <ol class="pass-steps" data-pass-steps aria-label="Stages of gopher damage">
-            <li class="on"><button class="pass-step" type="button" id="prob-step-1" data-pass-select="0" aria-controls="prob-stage" aria-pressed="true" disabled><span class="k">01</span><span class="pass-step-title">A fresh mound</span><span class="pass-step-copy">A gopher pushes up a fresh mound beside the row. The young tree's roots are still whole.</span></button></li>
-            <li><button class="pass-step" type="button" id="prob-step-2" data-pass-select="1" aria-controls="prob-stage" aria-pressed="false" disabled><span class="k">02</span><span class="pass-step-title">Roots being eaten</span><span class="pass-step-copy">The burrow reaches the young tree. Its roots are being eaten, but the top still looks healthy.</span></button></li>
-            <li><button class="pass-step" type="button" id="prob-step-3" data-pass-select="2" aria-controls="prob-stage" aria-pressed="false" disabled><span class="k">03</span><span class="pass-step-title">Too late</span><span class="pass-step-copy">The roots are gone. Only now does the tree wilt.</span></button></li>
-          </ol>
-        </div>
-      </div>
-      <div class="stats prob-stats reveal">
-        <div><b>14&ndash;23%</b><small>of a vineyard&rsquo;s crop lost to rodents a year without control (4&ndash;5% with it)</small><span class="src"><a href="https://escholarship.org/uc/item/4j3552qj" target="_blank" rel="noopener">California wine-grape growers, 2012</a></span></div>
-        <div><b>US$428&ndash;811</b><small>of crop per acre a year saved by controlling rodents in vineyards</small><span class="src"><a href="https://escholarship.org/uc/item/4j3552qj" target="_blank" rel="noopener">California wine-grape growers, 2012</a></span></div>
-        <div><b>8 seasons</b><small>for a replacement apple tree to reach full crop</small><span class="src"><a href="https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/animal-and-crops/crop-production/2021_tree_fruit_acreage_and_maturity_report.pdf" target="_blank" rel="noopener">BC Ministry of Agriculture, 2021</a></span></div>
-        <div><b>Not insured</b><small>Rodents are not among the insured causes of tree loss in BC</small><span class="src"><a href="https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs/redirect-production-insurance/tree-fruits" target="_blank" rel="noopener">BC Production Insurance, 2026</a></span></div>
-      </div>
-      <div class="prob-voices reveal">
-        <div>
-          <h3>Found late</h3>
-          <figure class="prob-q"><blockquote>&ldquo;Sometimes it&rsquo;s weeks before I go to that very corner of the orchard.&rdquo;</blockquote><figcaption>Paynters Fruit Market</figcaption></figure>
-        </div>
-        <div>
-          <h3>Young trees die</h3>
-          <figure class="prob-q"><blockquote>&ldquo;Usually it&rsquo;s on the younger plants. Root damage, and then you can&rsquo;t ever get a plant established.&rdquo;</blockquote><figcaption>Intrigue Wines</figcaption></figure>
-        </div>
-        <div>
-          <h3>It never ends</h3>
-          <figure class="prob-q"><blockquote>&ldquo;I&rsquo;ve caught about 500&hellip; You need to do it daily to be on the ball.&rdquo;</blockquote><figcaption>Waldhof Family Estate</figcaption></figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ========== What we do (R4 2026-11-01) ========== -->
   <section id="what" class="band home-section" aria-labelledby="what-title">
     <div class="wrap">
       <div class="section-head">
         <div class="reveal">
-          <p class="eyebrow"><span class="num">02</span>What we do</p>
+          <p class="eyebrow"><span class="num">01</span>What we do</p>
           <h2 id="what-title">Row-by-row field data, <em>checked by a person.</em></h2>
         </div>
         <p class="lead reveal" style="--i:1">We collect it with a human-pushed sensor cart. A leaf scanner is in bench testing.</p>
@@ -780,10 +635,10 @@
           </div>
           <div class="body">
             <span class="chip mint"><span class="dot"></span>Prototype model</span>
-            <p>Ground cameras record each row. An early model flags frames that may show mounds; a person confirms or rejects each one before it counts.</p>
+            <p>We mark mounds as the cart passes. A person checks each photo before it goes in your report; an early model helps sort them.</p>
             <div class="caption">
               <span class="chip prov model-reviewed">Model output, checked by a person</span>
-              <p class="cap">Okanagan orchard, October 2026. Model output; prototype, not validated. Demo-only model, trained on footage that includes this pass.</p>
+              <p class="cap">Okanagan orchard, October 2026. Prototype model, not validated.</p>
             </div>
           </div>
         </li>
@@ -796,8 +651,8 @@
             <span class="chip amber"><span class="dot"></span>In development</span>
             <p>A tractor-mounted, vision-guided under-row weeding kit, in development. First grower pilots are planned for spring 2027.</p>
             <div class="caption">
-              <span class="chip prov model-unreviewed">Model output, not yet checked</span>
-              <p class="cap">What an under-row weeder has to see and avoid: our prototype weeder model in training outlines trunks (yellow), posts (green) and drip line (blue). Okanagan vineyard, November 2026, a farm in its training footage. Not validated.</p>
+              <span class="chip prov model-unreviewed">Prototype in training</span>
+              <p class="cap">What an under-row weeder has to see and avoid: trunks (yellow), posts (green) and drip line (blue). Okanagan vineyard, November 2026. Prototype model, not validated.</p>
             </div>
           </div>
         </li>
@@ -808,7 +663,7 @@
           </div>
           <div class="body">
             <span class="chip amber"><span class="dot"></span>Bench prototype</span>
-            <p>Reads relative leaf reflectance across 18 bands, 410&ndash;940 nm. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027.</p>
+            <p>Reads relative leaf reflectance across 18 bands, 410&ndash;940 nm. No nutrient values until it&rsquo;s paired with lab tests, planned for 2027.</p>
             <div class="caption">
               <p class="cap">One apple leaf, bench reading, October 2026. Raw relative reflectance.</p>
             </div>
@@ -823,8 +678,8 @@
     <div class="wrap">
       <header class="platform-intro reveal">
         <div>
-          <p class="eyebrow"><span class="num">03</span>The platform</p>
-          <h2 id="platform-title">One pass down the row. <em>Know what's in it.</em></h2>
+          <p class="eyebrow"><span class="num">02</span>The platform</p>
+          <h2 id="platform-title">One pass down the row. <em>Know what&rsquo;s in it.</em></h2>
         </div>
         <p class="lead">The sensor kit records the ground along the row. Every finding comes back tied to a place in the block.</p>
       </header>
@@ -874,14 +729,14 @@
               <button class="pass-step" type="button" id="pass-step-2" data-pass-select="1" aria-controls="pass-stage" aria-pressed="false" disabled>
                 <span class="k">02</span>
                 <span class="pass-step-title">Record</span>
-                <span class="pass-step-copy">The cameras, lidar and GPS record the row. We mark anything worth a closer look.</span>
+                <span class="pass-step-copy">The cameras, LiDAR and GPS record the row, and we mark mounds as we go.</span>
               </button>
             </li>
             <li>
               <button class="pass-step" type="button" id="pass-step-3" data-pass-select="2" aria-controls="pass-stage" aria-pressed="false" disabled>
                 <span class="k">03</span>
                 <span class="pass-step-title">Review</span>
-                <span class="pass-step-copy">A person looks at each marked mound's photos and confirms or rejects it; an early model helps sort them.</span>
+                <span class="pass-step-copy">A person looks at each marked mound&rsquo;s photos and confirms or rejects it; an early model helps sort them.</span>
               </button>
             </li>
             <li>
@@ -918,7 +773,7 @@
             <div><dt>Platform</dt><dd>Human-pushed cart, about 0.9 × 1.2 m and 30 kg</dd></div>
             <div><dt>Row width</dt><dd>At least 1.5 m clear between canopy</dd></div>
             <div><dt>Cameras</dt><dd>Colour ground cameras and monochrome navigation cameras. Near-infrared cameras are planned.</dd></div>
-            <div><dt>Lidar, GPS, IMU</dt><dd>Shape and location data so each finding maps back to a row and position</dd></div>
+            <div><dt>LiDAR, GPS, IMU</dt><dd>Shape and location data so each finding maps back to a row and position</dd></div>
             <div><dt>Power</dt><dd>LiPo battery pack today; a LiFePO4 pack is planned</dd></div>
             <div><dt>In the block</dt><dd>A phone provides the data link; no Wi-Fi or external power needed in the block</dd></div>
           </dl>
@@ -934,10 +789,10 @@
     <div class="wrap">
       <div class="section-head">
         <div class="reveal">
-          <p class="eyebrow"><span class="num">04</span>What the cart sees</p>
+          <p class="eyebrow"><span class="num">03</span>What the cart sees</p>
           <h2>What the cameras <em>are learning to find.</em></h2>
         </div>
-        <p class="lead reveal" style="--i:1">Our first models rank gopher-mound frames and test box detection. Under-row weeder vision is in development; canopy work is on the roadmap.</p>
+        <p class="lead reveal" style="--i:1">Our first models help sort gopher-mound photos. Under-row weeder vision is in development; canopy work is on the roadmap.</p>
       </div>
 
       <div class="tabs reveal" role="tablist" aria-label="Finding types">
@@ -968,12 +823,12 @@
           <div class="sees-media">
             <video data-inview muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-vision/weeder-vision-poster.webp" aria-label="A vineyard row seen from the cart, with the prototype weeder model's outlines on trunks, posts and drip line"><source src="/assets/media/weeder-vision/weeder-vision-720.webm" type="video/webm"><source src="/assets/media/weeder-vision/weeder-vision-720.mp4" type="video/mp4"></video>
           </div>
-          <figcaption><span class="chip prov model-unreviewed">Model output, not yet checked</span></figcaption>
+          <figcaption><span class="chip prov model-unreviewed">Prototype in training</span></figcaption>
         </figure>
         <div class="sees-copy">
           <span class="chip amber"><span class="dot"></span>In development</span>
           <h3>Under-row weeder</h3>
-          <p>An under-row weeder has to see what not to hit: trunks, posts, sprinkler stakes, irrigation lines and emitters. Our tractor-mounted, vision-guided weeding kit is in development; first grower pilots are planned for spring 2027.</p>
+          <p>An under-row weeder has to see what not to hit: trunks, posts, stakes, sprinkler risers and drip line. Our tractor-mounted, vision-guided weeding kit is in development; first grower pilots are planned for spring 2027.</p>
           <ul>
             <li><span>Model</span><span>Prototype in training, not validated</span></li>
           </ul>
@@ -981,7 +836,6 @@
       </div>
 
       <div class="sees-foot reveal">
-        <p><b>Not yet claimed:</b> detection accuracy, and time or cost saved per block. We'll publish these once they come from validated field data.</p>
       </div>
     </div>
   </section>
@@ -990,7 +844,7 @@
   <section id="report" class="home-section">
     <div class="wrap">
       <div class="section-head">
-        <div><p class="eyebrow"><span class="num">05</span>What you get back</p><h2>From a field visit <em>to a report you can use.</em></h2></div>
+        <div><p class="eyebrow"><span class="num">04</span>What you get back</p><h2>From a field visit <em>to a report you can use.</em></h2></div>
         <p class="lead">This is an anonymous copy of a real field report. Findings are leads to check on the ground.</p>
       </div>
       <div class="sample-grid">
@@ -1002,7 +856,7 @@
           <h3>Orchard A</h3>
           <p>A ground scouting report from two visits, with an interactive row map, a visit-to-visit compare and 130 camera photos.</p>
           <a class="btn primary" href="/sample-report/">Open the sample report <span aria-hidden="true">&#8594;</span></a>
-          <p class="sample-note">The grower's name and geographic coordinates have been removed and the rows renumbered. The map shows the scanned rows on a 2018 public aerial photo, rotated and cropped to the scanned block.</p>
+          <p class="sample-note">The grower&rsquo;s name and geographic coordinates have been removed and the rows renumbered. The map shows the scanned rows on a 2018 public aerial photo, rotated and cropped to the scanned block.</p>
         </div>
       </div>
     </div>
@@ -1013,7 +867,7 @@
     <div class="wrap">
       <div class="section-head">
         <div class="reveal">
-          <p class="eyebrow"><span class="num">06</span>Pilots</p>
+          <p class="eyebrow"><span class="num">05</span>Pilots</p>
           <h2>The cart in your rows, <em>or one kit on your tractor.</em></h2>
         </div>
         <p class="lead reveal" style="--i:1">Field demos run today with our push cart. For the spring 2027 pilots, we bring one kit from farm to farm and fit it to the tractor you already run; smaller farms keep the cart.</p>
@@ -1027,7 +881,7 @@
           <ol class="path-steps">
             <li>We push the cart down the rows you choose at walking pace, on a day that suits your crew.</li>
             <li>It needs rows with at least 1.5 m clear, and no Wi-Fi or power.</li>
-            <li>We're upgrading the cart to carry the same sensors as the tractor kit.</li>
+            <li>We&rsquo;re upgrading the cart to carry the same sensors as the tractor kit.</li>
           </ol>
         </article>
         <article class="path-card reveal" style="--i:1">
@@ -1037,17 +891,17 @@
           <ol class="path-steps">
             <li>We bring the kit to your farm and fit it to your tractor and the under-row weeder you already use.</li>
             <li>Your driver makes your usual weeding passes. The same passes record your gopher map.</li>
-            <li>When your passes are done, we take the kit off and move it to the next farm. You don't buy or store any hardware.</li>
+            <li>When your passes are done, we take the kit off and move it to the next farm. You don&rsquo;t buy or store any hardware.</li>
           </ol>
         </article>
       </div>
       <div class="terms reveal">
         <div><h3>Cost</h3><p>Field demos are free. If a pilot follows, we agree its terms with you in writing first.</p></div>
         <div><h3>Your data</h3><p>You own the raw data collected on your land. We keep a copy to train our detection models, and delete it after training if you ask.</p></div>
-        <div><h3>Disruption</h3><p>On a tractor, the kit rides along on passes you already make. With the cart, we walk the rows you choose, and the cart doesn't touch trees or vines.</p></div>
+        <div><h3>Disruption</h3><p>On a tractor, the kit rides along on passes you already make. With the cart, we walk the rows you choose, and the cart doesn&rsquo;t touch trees or vines.</p></div>
       </div>
       <div class="pilot-close reveal">
-        <p class="path-both">Either way, a person checks every mound before it reaches your report: a map of your block with each mound's photo and age.</p>
+        <p class="path-both">Either way, a person checks every mound before it reaches your report: a map of your block with each mound&rsquo;s place, its estimated age and, where the camera caught it, a photo.</p>
         <div class="actions pilot-actions">
           <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScWQ05YVNO7_ySvHavxUcIZu4r_3shU-KBV1TaoWA6df8CXnA/viewform" target="_blank" rel="noopener">Book a free field demo
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1062,7 +916,7 @@
     <div class="wrap">
       <div class="section-head">
         <div class="reveal">
-          <p class="eyebrow"><span class="num">07</span>Roadmap</p>
+          <p class="eyebrow"><span class="num">06</span>Roadmap</p>
           <h2>From recording rows <em>to working them.</em></h2>
         </div>
         <p class="lead reveal" style="--i:1">Each step adds a job to the same platform.</p>
@@ -1075,7 +929,7 @@
           <ol class="roadmap">
         <li class="now reveal" style="--i:0" tabindex="0" data-stage="0"><time>Fall 2026 · Now</time><h3>Record gopher activity for review</h3><p>Free field demos with Okanagan growers, with each finding checked by a person.</p></li>
         <li class="reveal" style="--i:1" tabindex="0" data-stage="1"><time>Spring 2027</time><h3>Under-row weeder pilots</h3><p>A tractor-mounted, vision-guided under-row weeding kit is in development; first grower pilots are planned for spring 2027.</p></li>
-        <li class="reveal" style="--i:2" tabindex="0" data-stage="2"><time>2027</time><h3>Leaf scanner</h3><p>A bench prototype reads relative leaf reflectance. It is not yet calibrated against lab tests, so it gives no nutrient advice; pairing it with lab tests is planned for 2027.</p></li>
+        <li class="reveal" style="--i:2" tabindex="0" data-stage="2"><time>2027</time><h3>Leaf scanner</h3><p>A new scanner board, designed to read leaf greenness and leaf water. Lab pairing is planned for 2027.</p></li>
         <li class="reveal" style="--i:3" tabindex="0" data-stage="3"><time>Beyond</time><h3>Less walking, more doing</h3><p>Pruning and weeding follow on a robot of its own, with no date set.</p></li>
       </ol>
           </div>
@@ -1199,16 +1053,16 @@
   <section id="faq" class="band home-section">
     <div class="wrap faq-grid">
       <div class="reveal">
-        <p class="eyebrow"><span class="num">08</span>FAQ</p>
+        <p class="eyebrow"><span class="num">07</span>FAQ</p>
         <h2>Questions <em>growers ask.</em></h2>
       </div>
       <div class="faq reveal" style="--i:1">
-        <details><summary>Can't I just walk the rows myself?</summary><p>You can, and that's how it's done today. The cart records every row it passes, so your report puts each checked mound on a map with its photo, and you can head straight to them.</p></details>
-        <details><summary>Will it find every gopher?</summary><p>No. It records the mounds visible from the row, which are the sign of an active gopher above ground. Early prototype models flag possible mounds, and a person checks each one before it goes in your report. We don't publish a detection rate yet.</p></details>
+        <details><summary>Can&rsquo;t I just walk the rows myself?</summary><p>You can, and that&rsquo;s how it&rsquo;s done today. The cart records every row it passes, so your report puts each checked mound on a map, with a photo where the camera caught it, and you can head straight to them.</p></details>
+        <details><summary>Will it find every gopher?</summary><p>No. It records the mounds visible from the row, which are the sign of an active gopher above ground. Early prototype models flag possible mounds, and a person checks each one before it goes in your report. We&rsquo;ll publish a detection rate once it comes from validated field data.</p></details>
         <details><summary>Will it get in the way of my trees or crew?</summary><p>The cart is pushed by hand at walking pace down rows with at least 1.5 m clear, and only takes pictures and measurements. Nothing on it is meant to touch the trees, vines or fruit, and visits are scheduled around your work.</p></details>
         <details><summary>What does it cost?</summary><p>Field demos are free. If a pilot follows, we agree its terms with you in writing first.</p></details>
-        <details><summary>Who sees my data?</summary><p>You own the raw data from your land. We keep a copy to train our models and delete it after training if you ask, and we never share your farm's data in a form that identifies your farm.</p></details>
-        <details><summary>Where do you work, and on what crops?</summary><p>We're based in Kelowna and work with Okanagan growers. In fall 2026 the cart recorded rows in apple orchards and a wine-grape vineyard. It needs rows with at least 1.5 m clear, and no Wi-Fi or power.</p></details>
+        <details><summary>Who sees my data?</summary><p>You own the raw data from your land. We keep a copy to train our models and delete it after training if you ask, and we never share your farm&rsquo;s data in a form that identifies your farm.</p></details>
+        <details><summary>Where do you work, and on what crops?</summary><p>We&rsquo;re based in Kelowna and work with Okanagan growers. In fall 2026 the cart recorded rows in apple orchards and a wine-grape vineyard. It needs rows with at least 1.5 m clear, and no Wi-Fi or power.</p></details>
       </div>
     </div>
   </section>
@@ -1222,7 +1076,7 @@
         <span class="chip place" aria-hidden="true"><span class="dot" style="color:var(--mint)"></span>Kelowna, BC</span>
       </div>
       <div class="reveal" style="--i:1">
-        <p class="eyebrow"><span class="num">09</span>About</p>
+        <p class="eyebrow"><span class="num">08</span>About</p>
         <h2>Built in the Okanagan, <em>guided by growers.</em></h2>
         <div class="prose" style="margin-top:2rem">
           <p class="big">Iron Leaf Robotics Inc. is a British Columbia company founded in Kelowna by Ryan Collins, a solo founder and registered EIT with an electrical engineering degree (mechatronics option), production robotics experience at 4AG Robotics and aerospace electrical leadership at UBC Okanagan.</p>
@@ -1244,10 +1098,10 @@
           <div>
             <p class="eyebrow">Free field demo</p>
             <h2>See it on your rows.</h2>
-            <p class="lead">Fill in a short form about your block. We'll reply to set up a call and pick a day for the demo.</p>
+            <p class="lead">Fill in a short form about your block. We&rsquo;ll reply to set up a call and pick a day for the demo.</p>
           </div>
           <div class="cta-side">
-            <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScWQ05YVNO7_ySvHavxUcIZu4r_3shU-KBV1TaoWA6df8CXnA/viewform" target="_blank" rel="noopener">Book a free field demo (opens a form)
+            <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScWQ05YVNO7_ySvHavxUcIZu4r_3shU-KBV1TaoWA6df8CXnA/viewform" target="_blank" rel="noopener" aria-label="Book a free field demo (opens a form)">Book a free field demo
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <p class="fine">Or email <a href="mailto:rcollins@ironleafrobotics.ca?subject=Field%20demo">rcollins@ironleafrobotics.ca</a></p>
             <p class="fine">See our <a href="/privacy.html">privacy policy</a> for how we handle your information.</p>
@@ -1269,6 +1123,9 @@
       <div>
         <h4>Site</h4>
         <ul>
+          <li><a href="/gopher/">Gopher mounds</a></li>
+          <li><a href="/under-row-weeder/">Under-row weeder</a></li>
+          <li><a href="/leaf-scanner/">Leaf scanner</a></li>
           <li><a href="/#platform">Platform</a></li>
           <li><a href="/#sees">What it sees</a></li>
           <li><a href="/sample-report/">Sample report</a></li>
