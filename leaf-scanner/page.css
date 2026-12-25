@@ -78,3 +78,29 @@
   #leaf h3 span { font-size: .8125rem; }
   #leaf .lf-end { padding-top: 1.5rem; }
 }
+
+/* The planned scanner a visitor can turn and open (R83 2026-12-24): drawn over the picture once its files are in. Sideways drags
+   turn it; up-and-down swipes scroll the page. */
+#leaf .sx-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-deep); opacity: 0; }
+#leaf .is-live .sx-canvas { opacity: 1; touch-action: pan-y; touch-action: pan-y; transition: opacity .35s; cursor: grab; }
+#leaf .is-held .sx-canvas { cursor: grabbing; }
+#leaf .sx-canvas:focus-visible { outline: 2px solid var(--mint); outline-offset: -3px; }
+#leaf .sx-wrap { position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#leaf .sx-bar { position: absolute; inset: auto 0 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 0 .75rem .75rem; visibility: hidden; pointer-events: none; }
+#leaf .sx-bar.is-on { visibility: visible; }
+#leaf .sx-bar.is-off { display: none; }
+@media (scripting: none) { #leaf .sx-bar { display: none; } }
+#leaf .sx-hint { color: var(--text); font: 600 .9rem/1.3 var(--body); transition: opacity .4s; }
+#leaf .sx-hint.is-done { opacity: 0; }
+#leaf .sx-btn { min-height: 44px; padding: 0 1.05rem; border: 1px solid var(--border-hi); border-radius: 999px; background: rgba(7, 16, 12, .86); color: var(--text); font: 600 .95rem var(--body); cursor: pointer; pointer-events: auto; touch-action: manipulation; }
+#leaf .sx-btn:hover { border-color: var(--mint); }
+#leaf #lv2-head .ps-tag { background: none; }
+#leaf #lv2-head .ps-pin { transition: opacity .18s; touch-action: pan-y; }
+#leaf #lv2-head .ps-pin.sx-off { opacity: 0; pointer-events: none; }
+#leaf #lv2-head .ps-pin:not(.is-active, :focus-visible) .ps-pin-dot { border-color: rgba(233, 243, 237, .92); background: rgba(7, 16, 12, .9); color: var(--text); opacity: 1; }
+@media (max-width: 40rem) {
+  #leaf .sx-bar { position: static; padding: .75rem 0 0; }
+  #leaf #lv2-pulse .lv2-video { aspect-ratio: 1; object-position: 9% 50%; }                    /* the short film: closer in on the light, on a phone */
+}
+@media (prefers-reduced-motion: reduce) { #leaf .is-live .sx-canvas, #leaf .sx-hint, #leaf #lv2-head .ps-pin { transition: none; } }
+/* end of the turning scanner */

@@ -490,6 +490,9 @@
 /* Final review 2026-12-21 */
 :is(#weeder, #leaf) .ps-nb { white-space: nowrap; }
 #leaf .lv2-pulse-copy .lead { margin-top: 1.25rem; }
+/* What we're building, between the two scanner pictures (R83 2026-12-25), so it is clear which picture the arrows belong to. */
+#leaf .lv2-bridge { margin-block: clamp(2rem, 4vw, 3rem); }
+#leaf .lv2-bridge + .lv2-render { border-top: 0; padding-top: 0; }
 /* One divider between two sections, not two with an empty band between them. */
 #leaf .lv2-render + .lv2-render { border-top: 0; padding-top: 0; }
 #leaf .lv2-render + .lf-proj { border-top: 0; margin-top: 0; padding-top: 0; }
