@@ -402,16 +402,15 @@
   #platform .kity h3 { text-align: left; text-wrap: balance; }
   #platform .kity img { display: block; width: 100%; height: auto; }
   #platform .kity-kit { width: min(64%, 22.5rem); margin: 1rem auto 0; }
-  #platform .kity-fork { position: relative; width: 50%; margin: .25rem auto 0; height: 2.5rem; }
+  #platform .kity-fork { position: relative; width: calc(.5 * min(100%, 37.5rem)); margin: .25rem 0 0 calc(50% - .3125 * min(100%, 37.5rem)); height: 2.5rem; }
   #platform .kity-fork svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #platform .kity-fork path { fill: none; stroke: var(--mint); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
   #platform .kity-fork i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--mint); }
-  #platform .kity-fork .d0 { left: 50%; top: 0; }
+  #platform .kity-fork .d0 { left: 62.5%; top: 0; }
   #platform .kity-fork .d1 { left: 0; top: 100%; }
   #platform .kity-fork .d2 { left: 100%; top: 100%; }
-  #platform .kity-mounts { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
-  #platform .kity-label { font: 500 .78rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .5rem; }
-  #platform .kity-mount img { aspect-ratio: 1; object-fit: contain; }
+  #platform .kity-mounts { display: grid; grid-template-columns: 3fr 5fr; margin-top: 1rem; }
+  #platform .kity-label { font: 500 .78rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; margin: 0 0 .5rem; }
   #platform .kity figcaption { color: var(--muted); margin-top: .75rem; font-size: .93rem; line-height: 1.45; text-wrap: balance; }
 
   #platform .specs dl { margin: 1.5rem 0 0; border-top: 1px solid var(--border); }
@@ -432,7 +431,7 @@
   @media (max-width: 54rem) {
     #platform .hardware { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
     #platform .kity-mounts { max-width: 37.5rem; margin-inline: auto; }
-    #platform .kity-fork { max-width: 18.75rem; height: 2rem; }
+    #platform .kity-fork { height: 2rem; }
     #platform .kity-kit { width: min(80%, 22.5rem); }
     #platform .kity-label { font-size: .72rem; }
     #platform .specs dl { margin: 0; border-top: 0; }
@@ -755,14 +754,14 @@
           <h3>One sensor kit, two mounts</h3>
           <div class="kity-kit"><img src="/assets/media/platform/platform-kit-900.webp" srcset="/assets/media/platform/platform-kit-900.webp 900w, /assets/media/platform/platform-kit-1400.webp 1400w" sizes="(max-width: 30rem) 74vw, 360px" width="1400" height="808" loading="lazy" alt="Concept render of the sensor kit: two cameras under sun covers on a bar, with a compute box and a GPS antenna in the middle"></div>
           <div class="kity-fork" aria-hidden="true">
-            <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M50 0V14M50 14L0 40M50 14L100 40"/></svg>
+            <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M62.5 0V14M62.5 14L0 40M62.5 14L100 40"/></svg>
             <i class="d0"></i><i class="d1"></i><i class="d2"></i>
           </div>
           <div class="kity-mounts">
-            <div class="kity-mount"><p class="kity-label">On the push cart</p><img src="/assets/media/platform/platform-cart-800.webp" srcset="/assets/media/platform/platform-cart-800.webp 800w, /assets/media/platform/platform-cart-1200.webp 1200w" sizes="(max-width: 40rem) 46vw, 300px" width="1200" height="1161" loading="lazy" alt="Concept render of the same sensor kit on a smaller push cart"></div>
-            <div class="kity-mount"><p class="kity-label">On a tractor</p><img src="/assets/media/platform/platform-tractor-900.webp" srcset="/assets/media/platform/platform-tractor-900.webp 900w, /assets/media/platform/platform-tractor-1400.webp 1400w" sizes="(max-width: 40rem) 46vw, 300px" width="1400" height="1310" loading="lazy" alt="Concept render of the same sensor kit clamped to a post on the front of a tractor"></div>
+            <div class="kity-mount"><p class="kity-label">On the push cart</p><img src="/assets/media/platform/platform-cart-480.webp" srcset="/assets/media/platform/platform-cart-480.webp 480w, /assets/media/platform/platform-cart-840.webp 840w" sizes="(max-width: 40rem) 35vw, 220px" width="840" height="1304" loading="lazy" alt="Concept render of our next push cart design: a flat aluminium frame on two large spoked wheels and two swivel wheels, with a push handle and the same sensor kit on top of a tall mast"></div>
+            <div class="kity-mount"><p class="kity-label">On a tractor</p><img src="/assets/media/platform/platform-tractor-800.webp" srcset="/assets/media/platform/platform-tractor-800.webp 800w, /assets/media/platform/platform-tractor-1400.webp 1400w" sizes="(max-width: 40rem) 57vw, 365px" width="1400" height="1304" loading="lazy" alt="Concept render of the same sensor kit clamped halfway up a tall post on the front of a narrow vineyard tractor"></div>
           </div>
-          <figcaption>Concept renders. The tractor mount is in development.</figcaption>
+          <figcaption>Concept renders. The cart is our next design, not built yet; today we push an earlier one. The tractor mount is in development.</figcaption>
         </figure>
 
         <div class="specs" data-specs-fold>
@@ -770,7 +769,7 @@
             <h3><button type="button" class="specs-toggle" aria-expanded="true" aria-controls="specs-list">Technical details</button></h3>
           </div>
           <dl class="reveal" style="--i:1" id="specs-list">
-            <div><dt>Platform</dt><dd>Human-pushed cart, about 0.9 × 1.2 m and 30 kg</dd></div>
+            <div><dt>Platform</dt><dd>Today’s cart: human-pushed, about 0.9 × 1.2 m and 30 kg</dd></div>
             <div><dt>Row width</dt><dd>At least 1.5 m clear between canopy</dd></div>
             <div><dt>Camera</dt><dd>One stereo camera that records colour and depth. A second one is planned.</dd></div>
             <div><dt>LiDAR and GPS</dt><dd>Shape and location data so each finding maps back to a row and position</dd></div>
