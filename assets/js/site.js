@@ -297,9 +297,9 @@
     const b = compact ? null : el('button', { class: 'video-toggle', type: 'button' });
     const updateControl = () => {
       if (!b) return;
-      const action = v.paused ? 'Play' : 'Pause';
-      b.textContent = `${action} video`;
-      b.setAttribute('aria-label', `${action} video: ${c.title || 'field footage'}`);
+      const action = `${v.paused ? 'Play' : 'Pause'} ${c.drawn ? 'animation' : 'video'}`;
+      b.textContent = action;
+      b.setAttribute('aria-label', `${action}: ${c.title || 'field footage'}`);
     };
     const requestPlay = (manual = false) => {
       if (!active() || playPending || !v.paused) return;

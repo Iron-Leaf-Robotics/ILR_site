@@ -119,6 +119,8 @@
   #what .what-more:hover { color: var(--mint); }
   #what .sees-media { position: relative; overflow: visible; border: 0; border-radius: 0; aspect-ratio: 16 / 9; }
   #what .sees-media > :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #what .what-tag { position: absolute; left: .75rem; top: .75rem; z-index: 2; pointer-events: none; padding: .3rem .6rem; border-radius: 999px; background: rgba(7, 16, 12, .82); color: var(--text); font: 500 .7rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  #what [data-clip] + .body > .chip { max-width: calc(100% - 9.25rem); }
   #what .video-toggle { top: calc(100% + .5rem); right: 1rem; background: var(--card); border-color: var(--border-hi); }
   #what .video-toggle:hover { border-color: var(--mint); }
   #what .body { padding: 0 1.2rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
@@ -629,42 +631,43 @@
       <ul class="what-cards">
         <li class="what-card reveal" style="--i:0">
           <h3><a class="what-more" href="/gopher/" title="Gopher scouting">Gopher mounds <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
-          <div class="sees-media" data-clip="mounds-week-b">
-            <img src="/assets/media/mounds-week-b/mounds-week-b-poster.webp" width="1280" height="720" loading="lazy" alt="A cart ground camera frame with a prototype model box on a gopher mound">
+          <div class="sees-media" data-clip="home-tile-gopher">
+            <img src="/assets/media/home-tiles/gopher-720.webp" srcset="/assets/media/home-tiles/gopher-720.webp 720w, /assets/media/home-tiles/gopher-1280.webp 1280w" sizes="(max-width: 58rem) 100vw, 380px" width="1280" height="720" loading="lazy" alt="Illustration: the planned sensor push cart close up in evening light, a ringed gopher mound on each side of it, more down the orchard alley, and hills behind the rows">
+            <span class="what-tag">Illustration</span>
           </div>
           <div class="body">
-            <span class="chip mint"><span class="dot"></span>Prototype model</span>
-            <p>We mark mounds as the cart passes. A person checks each photo before it goes in your report; an early model helps sort them.</p>
+            <span class="chip mint"><span class="dot"></span>Field demos now</span>
+            <p>We mark mounds as the cart passes. A person checks each photo before it goes in your report; early software, not validated yet, helps sort them.</p>
             <div class="caption">
-              <span class="chip prov model-reviewed">Model output, checked by a person</span>
-              <p class="cap">Okanagan orchard, October 2026. Prototype model, not validated.</p>
+              <p class="cap">Pictured: our next push cart, not built yet; today we push an earlier one. The rings are drawn in: they show what we mark.</p>
             </div>
           </div>
         </li>
         <li class="what-card reveal" style="--i:1">
           <h3><a class="what-more" href="/under-row-weeder/">Under-row weeder <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
-          <div class="sees-media">
-            <video data-inview muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-tile/weeder-tile-poster.webp" aria-label="A vineyard row seen from the cart, with the prototype weeder model's outlines on trunks, posts and drip line"><source src="/assets/media/weeder-tile/weeder-tile-720.webm" type="video/webm"><source src="/assets/media/weeder-tile/weeder-tile-720.mp4" type="video/mp4"></video>
+          <div class="sees-media" data-clip="home-tile-weeder">
+            <img src="/assets/media/home-tiles/weeder-720.webp" srcset="/assets/media/home-tiles/weeder-720.webp 720w, /assets/media/home-tiles/weeder-1280.webp 1280w" sizes="(max-width: 58rem) 100vw, 380px" width="1280" height="720" loading="lazy" alt="Illustration: an under-row weeding tool close up in evening light, with green rings round the next two trunks and a post down the row, and a line for the tool's way around them">
+            <span class="what-tag">Illustration</span>
           </div>
           <div class="body">
             <span class="chip amber"><span class="dot"></span>In development</span>
             <p>A tractor-mounted, vision-guided under-row weeding kit, in development. First grower pilots are planned for spring 2027.</p>
             <div class="caption">
-              <span class="chip prov model-unreviewed">Prototype in training</span>
-              <p class="cap">What an under-row weeder has to see and avoid: trunks (yellow), posts (green) and drip line (blue). Okanagan vineyard, November 2026. Prototype model, not validated.</p>
+              <p class="cap">Planned kit, not built yet; its vision model is in training. Rings: trunks and posts it would pick out. Line: the path the tool would take.</p>
             </div>
           </div>
         </li>
         <li class="what-card reveal" style="--i:2">
           <h3><a class="what-more" href="/leaf-scanner/">Leaf scanner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
-          <div class="sees-media">
-            <img src="/assets/leaf-spectrum-2026-10.svg" width="1200" height="675" loading="lazy" alt="Chart of one apple leaf's relative reflectance across 18 bands from 410 to 940 nanometres, read on the bench">
+          <div class="sees-media" data-clip="home-tile-leaf">
+            <img src="/assets/media/home-tiles/leaf-720.webp" srcset="/assets/media/home-tiles/leaf-720.webp 720w, /assets/media/home-tiles/leaf-1280.webp 1280w" sizes="(max-width: 58rem) 100vw, 380px" width="1280" height="720" loading="lazy" alt="Illustration: the planned leaf scanner closed on a vine leaf in evening light, its handle running out of the picture and its case see-through, with blue light on the leaf">
+            <span class="what-tag">Illustration</span>
           </div>
           <div class="body">
-            <span class="chip amber"><span class="dot"></span>Bench prototype</span>
-            <p>Reads relative leaf reflectance across 18 bands, 410&ndash;940 nm. No nutrient values until it&rsquo;s paired with lab tests, planned for 2027.</p>
+            <span class="chip amber"><span class="dot"></span>In development</span>
+            <p>Our bench prototype reads relative leaf reflectance across 18 bands, 410&ndash;940 nm. No nutrient values until it&rsquo;s paired with lab tests, planned for 2027.</p>
             <div class="caption">
-              <p class="cap">One apple leaf, bench reading, October 2026. Raw relative reflectance.</p>
+              <p class="cap">Pictured: the scanner planned for 2027, not built yet. Its case is drawn see-through, and the boards are stand-ins.</p>
             </div>
           </div>
         </li>

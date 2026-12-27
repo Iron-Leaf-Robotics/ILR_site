@@ -104,25 +104,6 @@
       "camera": "Screen recording"
     },
     {
-      "id": "mounds-week-b",
-      "public": true,
-      "status": "ready",
-      "sources": {
-        "mp4": "/assets/media/mounds-week-b/mounds-week-b-1080.mp4",
-        "mp4_720": "/assets/media/mounds-week-b/mounds-week-b-720.mp4",
-        "poster": "/assets/media/mounds-week-b/mounds-week-b-poster.webp"
-      },
-      "fps": 15,
-      "duration": 9.8,
-      "category": "gophers",
-      "labels": "model-reviewed",
-      "title": "Mound-model output: second row",
-      "caption": "Early mound detector (model output; prototype, not validated) on a cart ground camera: boxes mark mounds, with the model's age guess and confidence. Demo-only model, trained on footage that includes this pass.",
-      "site": "Okanagan orchard",
-      "date": "2026-10",
-      "in_log": false
-    },
-    {
       "id": "canopy-dripline-01",
       "status": "pending",
       "public": false,
@@ -208,6 +189,66 @@
       "width": 1600,
       "height": 900,
       "date": "2026-10"
+    },
+    {
+      "id": "home-tile-gopher",
+      "public": true,
+      "status": "ready",
+      "category": "gophers",
+      "labels": "none",
+      "drawn": true,
+      "feature": false,
+      "title": "the sensor cart in an orchard",
+      "caption": "Illustration, not footage. Pictured: our next push cart, not built yet; today we push an earlier one. The rings are drawn in: they show what we mark.",
+      "sources": {
+        "mp4": "/assets/media/home-tiles/gopher.mp4",
+        "mp4_720": "/assets/media/home-tiles/gopher.mp4",
+        "poster": "/assets/media/home-tiles/gopher-1280.webp"
+      },
+      "fps": 24,
+      "duration": 7.0,
+      "in_log": false,
+      "alt": "Illustration: the planned sensor push cart close up in evening light, a ringed gopher mound on each side of it, more down the orchard alley, and hills behind the rows"
+    },
+    {
+      "id": "home-tile-weeder",
+      "public": true,
+      "status": "ready",
+      "category": "stakes",
+      "labels": "none",
+      "drawn": true,
+      "feature": false,
+      "title": "the under-row tool at work",
+      "caption": "Illustration, not footage. Planned kit, not built yet; its vision model is in training. Rings: trunks and posts it would pick out. Line: the path the tool would take.",
+      "sources": {
+        "mp4": "/assets/media/home-tiles/weeder.mp4",
+        "mp4_720": "/assets/media/home-tiles/weeder.mp4",
+        "poster": "/assets/media/home-tiles/weeder-1280.webp"
+      },
+      "fps": 24,
+      "duration": 8.0,
+      "in_log": false,
+      "alt": "Illustration: an under-row weeding tool close up in evening light, with green rings round the next two trunks and a post down the row, and a line for the tool's way around them"
+    },
+    {
+      "id": "home-tile-leaf",
+      "public": true,
+      "status": "ready",
+      "category": "canopy",
+      "labels": "none",
+      "drawn": true,
+      "feature": false,
+      "title": "the leaf scanner on a vine leaf",
+      "caption": "Illustration, not footage. Pictured: the scanner planned for 2027, not built yet. Its case is drawn see-through, and the boards are stand-ins.",
+      "sources": {
+        "mp4": "/assets/media/home-tiles/leaf.mp4",
+        "mp4_720": "/assets/media/home-tiles/leaf.mp4",
+        "poster": "/assets/media/home-tiles/leaf-1280.webp"
+      },
+      "fps": 24,
+      "duration": 6.0,
+      "in_log": false,
+      "alt": "Illustration: the planned leaf scanner closed on a vine leaf in evening light, its handle running out of the picture and its case see-through, with blue light on the leaf"
     }
   ]
 }
