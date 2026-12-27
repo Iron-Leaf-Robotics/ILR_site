@@ -279,15 +279,20 @@
     if (e.isIntersecting) v._autoplay && v._autoplay(); else v.pause();
   }), { threshold: 0.2 });
 
-  const makeVideo = (c, { eager = false, compact = false } = {}) => {
+  const GIVE_UP_MS = 12000;
+  const makeVideo = (c, { eager = false, compact = false, still = null } = {}) => {
     // Grid cards stay as posters; opening one provides native lightbox controls.
-    const canAuto = !compact && !reduce.matches && !saveData;
-    const v = el('video', { muted: true, loop: true, playsinline: true, preload: eager && canAuto ? 'auto' : 'none', poster: c.sources.poster, 'aria-label': c.alt || c.title || '' });
+    const canAuto = () => !compact && !reduce.matches && !saveData;
+    const v = el('video', { muted: true, loop: true, playsinline: true, preload: eager && canAuto() ? 'auto' : 'none', 'aria-label': c.alt || c.title || '' });
+    if (!still) v.poster = c.sources.poster;
+    // The still stays under the clip and shows until the clip has a picture of its own; a screen reader gets the one that shows.
+    const showing = (clip) => { if (still) { v.toggleAttribute('aria-hidden', false); still.toggleAttribute('aria-hidden', false); (clip ? still : v).setAttribute('aria-hidden', 'true'); } };
+    showing(false);
     v.muted = true; v.playsInline = true; v._inView = false;
     const src = pickSrc(c, compact);
-    const load = () => { if (!v.src) v.src = src; };
-    if (eager && canAuto) load();
-    let userPaused = false, autoplayBlocked = false, playPending = false;
+    let userPaused = false, autoplayBlocked = false, playPending = false, byHand = false, broken = false, waiting = 0;
+    const load = () => { if (!v.src || broken) { broken = false; v.src = src; showing(false); } };
+    if (eager && canAuto()) load();
     const active = () => {
       if (v.closest('[hidden]')) return false;
       const layer = v.closest('.layer[data-step]');
@@ -303,7 +308,7 @@
     };
     const requestPlay = (manual = false) => {
       if (!active() || playPending || !v.paused) return;
-      load(); playPending = true;
+      load(); playPending = true; byHand = manual;
       try {
         const pending = v.play();
         if (pending && pending.then) {
@@ -320,9 +325,17 @@
       } catch (_) { playPending = false; autoplayBlocked = true; updateControl(); }
     };
     v._autoplay = () => {
-      if (!canAuto || !v._inView || userPaused || autoplayBlocked || !active()) return;
+      if (!canAuto() || !v._inView || userPaused || autoplayBlocked || !active()) return;
       requestPlay();
     };
+    // The file is missing, or nothing of it has come for a while: stop, and let the button fetch it again.
+    const giveUp = () => { clearTimeout(waiting); broken = true; autoplayBlocked = true; v.pause(); updateControl(); };
+    const expect = () => { clearTimeout(waiting); if (!v.paused && v.readyState < 3) waiting = setTimeout(giveUp, GIVE_UP_MS); };
+    ['play', 'waiting', 'progress'].forEach((t) => v.addEventListener(t, expect));
+    ['playing', 'pause'].forEach((t) => v.addEventListener(t, () => clearTimeout(waiting)));
+    v.addEventListener('playing', () => showing(true));
+    v.addEventListener('error', giveUp);
+    if (reduce.addEventListener) reduce.addEventListener('change', () => { if (canAuto()) v._autoplay(); else if (!byHand) v.pause(); });
     if (b) {
       b.addEventListener('click', () => {
         if (v.paused) { userPaused = false; autoplayBlocked = false; requestPlay(true); }
@@ -337,23 +350,25 @@
     return v;
   };
 
-  const provChip = (c) => el('span', { class: `chip prov ${c.labels}`, text: c.labels_note || LABEL_TEXT[c.labels] || c.labels });
+  const labelText = (c) => (c.drawn ? 'Illustration' : c.labels_note || LABEL_TEXT[c.labels] || c.labels);
+  const provChip = (c) => el('span', { class: `chip prov ${c.labels}`, text: labelText(c) });
 
   const mountClip = (box, c, opts = {}) => {
     // Swap the fallback still for the clip; keep overlays (shade, chips, vf) that follow it
     const old = $(':scope > img, :scope > .pending-media, :scope > video', box);
+    const still = c.sources.mp4 && old && old.tagName === 'IMG' && box.hasAttribute('data-keep-still') ? old : null;
     let node;
     if (c.sources.mp4) {
-      node = makeVideo(c, opts);
+      node = makeVideo(c, { ...opts, still });
       if (old && old.classList.contains('still-drift')) node.classList.add('is-clip');
     } else {
       node = el('img', { src: c.sources.image, alt: c.alt || c.title || '', loading: 'lazy', width: c.width, height: c.height });
       node.style.cssText = 'width:100%;height:100%;object-fit:cover';
     }
-    if (old) old.replaceWith(node); else box.prepend(node);
+    if (still) still.after(node); else if (old) old.replaceWith(node); else box.prepend(node);
     if (node._playBtn) {
-      const controlHost = box.closest('.hero, .opener, .cta-band, .layer[data-step]') || box;
-      (controlHost || box).appendChild(node._playBtn);
+      const controlHost = $(':scope > .body > [data-clip-control]', box.parentElement) || box.closest('.hero, .opener, .cta-band, .layer[data-step]') || box;
+      controlHost.appendChild(node._playBtn);
     }
     const why = stagingReason(c);
     if (why) box.appendChild(el('span', { class: `chip ${why.cls} staging-flag`, text: why.text }));
@@ -398,7 +413,7 @@
     $('[data-lb-caption]', lightbox).textContent = c.caption || '';
     const dl = $('[data-lb-meta]', lightbox);
     const rows = [
-      ['Labels', c.labels_note || LABEL_TEXT[c.labels]],
+      ['Labels', labelText(c)],
       ['Finding', CATEGORY_TEXT[c.category]],
       ['Where', c.site], ['When', month(c.date)], ['Crop', c.crop], ['Camera', c.camera],
     ].filter((r) => r[1]);

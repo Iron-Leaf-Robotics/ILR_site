@@ -3,6 +3,7 @@
     "Every photo and clip the site can show. The site reads this file; tools/media/encode.py writes to it.",
     "This repo is public: no grower names, internal notes or exact locations in here. 'site' is the public label, e.g. 'Okanagan vineyard'.",
     "labels: none = raw footage | hand = boxes or labels a person drew | model-reviewed = model output a person checked | model-unreviewed = never shown on the live site.",
+    "drawn: true = a computer drawing, not footage. It is shown as Illustration, whatever labels says.",
     "public: only true once the clip has passed ILR preflight. encode.py never sets it.",
     "status: pending = a slot the site expects, not yet cut | ready = files exist.",
     "category: cart | gophers | stakes | canopy. feature:false keeps a clip out of the homepage tabs; in_log:false keeps it off /field-log/.",
@@ -208,7 +209,7 @@
       "fps": 24,
       "duration": 7.0,
       "in_log": false,
-      "alt": "Illustration: the planned sensor push cart close up in evening light, a ringed gopher mound on each side of it, more down the orchard alley, and hills behind the rows"
+      "alt": "Illustration: the planned sensor push cart stands in an orchard alley, and green rings are drawn one after another round the five gopher mounds near it"
     },
     {
       "id": "home-tile-weeder",
@@ -228,7 +229,7 @@
       "fps": 24,
       "duration": 8.0,
       "in_log": false,
-      "alt": "Illustration: an under-row weeding tool close up in evening light, with green rings round the next two trunks and a post down the row, and a line for the tool's way around them"
+      "alt": "Illustration: the planned under-row weeding tool works along a vine row and swings back before each trunk and post; green rings mark the trunks and posts, and a line shows the tool's way around them"
     },
     {
       "id": "home-tile-leaf",
@@ -248,7 +249,7 @@
       "fps": 24,
       "duration": 6.0,
       "in_log": false,
-      "alt": "Illustration: the planned leaf scanner closed on a vine leaf in evening light, its handle running out of the picture and its case see-through, with blue light on the leaf"
+      "alt": "Illustration: the planned leaf scanner closed on a vine leaf, its case see-through, while the light on the leaf changes from blue to green to red"
     }
   ]
 }

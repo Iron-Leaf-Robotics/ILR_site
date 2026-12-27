@@ -120,12 +120,11 @@
   #what .sees-media { position: relative; overflow: visible; border: 0; border-radius: 0; aspect-ratio: 16 / 9; }
   #what .sees-media > :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   #what .what-tag { position: absolute; left: .75rem; top: .75rem; z-index: 2; pointer-events: none; padding: .3rem .6rem; border-radius: 999px; background: rgba(7, 16, 12, .82); color: var(--text); font: 500 .7rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-  #what [data-clip] + .body > .chip { max-width: calc(100% - 9.25rem); }
-  #what .video-toggle { top: calc(100% + .5rem); right: 1rem; background: var(--card); border-color: var(--border-hi); }
+  #what .what-status { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; min-height: 3.75rem; padding-block: .5rem; }
+  #what .video-toggle { position: relative; inset: auto; margin: 0 -.2rem 0 auto; background: var(--card); border-color: var(--border-hi); }
   #what .video-toggle:hover { border-color: var(--mint); }
   #what .body { padding: 0 1.2rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
   #what .chip { padding: 0; border: 0; background: none; white-space: normal; font-size: .74rem; }
-  #what .body > .chip { min-height: 3.75rem; }
   #what .body p { margin: 0; line-height: 1.5; text-wrap: pretty; }
   #what .caption { border-top: 1px solid var(--border); margin-top: 1.1rem; padding-top: 1rem; }
   #what .prov { display: flex; margin-bottom: .45rem; font-size: .82rem; letter-spacing: 0; text-transform: none; font-family: var(--body); }
@@ -142,7 +141,7 @@
     #what .what-more { font-size: 1.28rem; }
   }
   @media (max-width: 23rem) {
-    #what .video-toggle { right: .5rem; padding-inline: .55rem; }
+    #what .video-toggle { margin-right: -.3rem; padding-inline: .55rem; }
     #what .body { padding-inline: .8rem; }
   }
 
@@ -631,12 +630,12 @@
       <ul class="what-cards">
         <li class="what-card reveal" style="--i:0">
           <h3><a class="what-more" href="/gopher/" title="Gopher scouting">Gopher mounds <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
-          <div class="sees-media" data-clip="home-tile-gopher">
-            <img src="/assets/media/home-tiles/gopher-720.webp" srcset="/assets/media/home-tiles/gopher-720.webp 720w, /assets/media/home-tiles/gopher-1280.webp 1280w" sizes="(max-width: 58rem) 100vw, 380px" width="1280" height="720" loading="lazy" alt="Illustration: the planned sensor push cart close up in evening light, a ringed gopher mound on each side of it, more down the orchard alley, and hills behind the rows">
+          <div class="sees-media" data-clip="home-tile-gopher" data-keep-still>
+            <img src="/assets/media/home-tiles/gopher-720.webp" srcset="/assets/media/home-tiles/gopher-720.webp 720w, /assets/media/home-tiles/gopher-1280.webp 1280w" sizes="(max-width: 58rem) calc(100vw - 2.1rem), 380px" width="1280" height="720" loading="lazy" alt="Illustration: the planned sensor push cart close up in evening light, a ringed gopher mound on each side of it, more down the orchard alley, and hills behind the rows">
             <span class="what-tag">Illustration</span>
           </div>
           <div class="body">
-            <span class="chip mint"><span class="dot"></span>Field demos now</span>
+            <div class="what-status" data-clip-control><span class="chip mint"><span class="dot"></span>Field demos now</span></div>
             <p>We mark mounds as the cart passes. A person checks each photo before it goes in your report; early software, not validated yet, helps sort them.</p>
             <div class="caption">
               <p class="cap">Pictured: our next push cart, not built yet; today we push an earlier one. The rings are drawn in: they show what we mark.</p>
@@ -645,12 +644,12 @@
         </li>
         <li class="what-card reveal" style="--i:1">
           <h3><a class="what-more" href="/under-row-weeder/">Under-row weeder <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
-          <div class="sees-media" data-clip="home-tile-weeder">
-            <img src="/assets/media/home-tiles/weeder-720.webp" srcset="/assets/media/home-tiles/weeder-720.webp 720w, /assets/media/home-tiles/weeder-1280.webp 1280w" sizes="(max-width: 58rem) 100vw, 380px" width="1280" height="720" loading="lazy" alt="Illustration: an under-row weeding tool close up in evening light, with green rings round the next two trunks and a post down the row, and a line for the tool's way around them">
+          <div class="sees-media" data-clip="home-tile-weeder" data-keep-still>
+            <img src="/assets/media/home-tiles/weeder-720.webp" srcset="/assets/media/home-tiles/weeder-720.webp 720w, /assets/media/home-tiles/weeder-1280.webp 1280w" sizes="(max-width: 58rem) calc(100vw - 2.1rem), 380px" width="1280" height="720" loading="lazy" alt="Illustration: an under-row weeding tool close up in evening light, with green rings round the next two trunks and a post down the row, and a line for the tool's way around them">
             <span class="what-tag">Illustration</span>
           </div>
           <div class="body">
-            <span class="chip amber"><span class="dot"></span>In development</span>
+            <div class="what-status" data-clip-control><span class="chip amber"><span class="dot"></span>In development</span></div>
             <p>A tractor-mounted, vision-guided under-row weeding kit, in development. First grower pilots are planned for spring 2027.</p>
             <div class="caption">
               <p class="cap">Planned kit, not built yet; its vision model is in training. Rings: trunks and posts it would pick out. Line: the path the tool would take.</p>
@@ -659,12 +658,12 @@
         </li>
         <li class="what-card reveal" style="--i:2">
           <h3><a class="what-more" href="/leaf-scanner/">Leaf scanner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
-          <div class="sees-media" data-clip="home-tile-leaf">
-            <img src="/assets/media/home-tiles/leaf-720.webp" srcset="/assets/media/home-tiles/leaf-720.webp 720w, /assets/media/home-tiles/leaf-1280.webp 1280w" sizes="(max-width: 58rem) 100vw, 380px" width="1280" height="720" loading="lazy" alt="Illustration: the planned leaf scanner closed on a vine leaf in evening light, its handle running out of the picture and its case see-through, with blue light on the leaf">
+          <div class="sees-media" data-clip="home-tile-leaf" data-keep-still>
+            <img src="/assets/media/home-tiles/leaf-720.webp" srcset="/assets/media/home-tiles/leaf-720.webp 720w, /assets/media/home-tiles/leaf-1280.webp 1280w" sizes="(max-width: 58rem) calc(100vw - 2.1rem), 380px" width="1280" height="720" loading="lazy" alt="Illustration: the planned leaf scanner closed on a vine leaf in evening light, its handle running out of the picture and its case see-through, with blue light on the leaf">
             <span class="what-tag">Illustration</span>
           </div>
           <div class="body">
-            <span class="chip amber"><span class="dot"></span>In development</span>
+            <div class="what-status" data-clip-control><span class="chip amber"><span class="dot"></span>In development</span></div>
             <p>Our bench prototype reads relative leaf reflectance across 18 bands, 410&ndash;940 nm. No nutrient values until it&rsquo;s paired with lab tests, planned for 2027.</p>
             <div class="caption">
               <p class="cap">Pictured: the scanner planned for 2027, not built yet. Its case is drawn see-through, and the boards are stand-ins.</p>
