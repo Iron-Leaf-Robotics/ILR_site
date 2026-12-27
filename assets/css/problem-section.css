@@ -409,8 +409,9 @@
   #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active .ps-c-title { color: var(--text); }
   #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active .ps-c-copy { color: var(--muted); }
 }
-/* R83 G9 2026-12-21: clamshell head render is near-square */
-#leaf #lv2-head-render img { aspect-ratio: 1024 / 1000; }
+/* the planned scanner: its pictures are wider than high and see-through round it; the soft light behind it is drawn here and stays where it is */
+#leaf #lv2-head-render { background: radial-gradient(62% 58% at 50% 52%, rgb(34, 56, 47), var(--bg-deep)); }
+#leaf #lv2-head-render img { aspect-ratio: 1024 / 820; background: none; }
 /* R83 leaf-fit */
 #leaf .lv2-fit { margin-top: clamp(3rem, 6vw, 5rem); }
 #leaf .lv2-crops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
