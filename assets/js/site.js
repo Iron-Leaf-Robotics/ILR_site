@@ -290,8 +290,8 @@
     showing(false);
     v.muted = true; v.playsInline = true; v._inView = false;
     const src = pickSrc(c, compact);
-    let userPaused = false, autoplayBlocked = false, playPending = false, byHand = false, broken = false, waiting = 0;
-    const load = () => { if (!v.src || broken) { broken = false; v.src = src; showing(false); } };
+    let userPaused = false, autoplayBlocked = false, playPending = false, byHand = false, waiting = 0, attempt = 0;
+    const load = () => { if (!v.getAttribute('src')) v.src = src; };
     if (eager && canAuto()) load();
     const active = () => {
       if (v.closest('[hidden]')) return false;
@@ -309,14 +309,17 @@
     const requestPlay = (manual = false) => {
       if (!active() || playPending || !v.paused) return;
       load(); playPending = true; byHand = manual;
+      const mine = ++attempt;                                  // an answer to an attempt that was called off counts for nothing
       try {
         const pending = v.play();
         if (pending && pending.then) {
           pending.then(() => {
+            if (mine !== attempt) return;
             playPending = false;
             if (!active() || userPaused || (!manual && !v._inView)) v.pause();
             updateControl();
           }).catch((error) => {
+            if (mine !== attempt) return;
             playPending = false;
             if (error.name !== 'AbortError') autoplayBlocked = true;
             updateControl();
@@ -328,14 +331,18 @@
       if (!canAuto() || !v._inView || userPaused || autoplayBlocked || !active()) return;
       requestPlay();
     };
-    // The file is missing, or nothing of it has come for a while: stop, and let the button fetch it again.
-    const giveUp = () => { clearTimeout(waiting); broken = true; autoplayBlocked = true; v.pause(); updateControl(); };
+    // The file is missing, or nothing of it has come for a while: let go of it, back to the still or the poster. The button fetches it again.
+    const giveUp = () => {
+      clearTimeout(waiting); attempt++; playPending = false; autoplayBlocked = true;
+      v.pause(); v.removeAttribute('src'); v.load(); showing(false); updateControl();
+    };
     const expect = () => { clearTimeout(waiting); if (!v.paused && v.readyState < 3) waiting = setTimeout(giveUp, GIVE_UP_MS); };
     ['play', 'waiting', 'progress'].forEach((t) => v.addEventListener(t, expect));
     ['playing', 'pause'].forEach((t) => v.addEventListener(t, () => clearTimeout(waiting)));
     v.addEventListener('playing', () => showing(true));
     v.addEventListener('error', giveUp);
-    if (reduce.addEventListener) reduce.addEventListener('change', () => { if (canAuto()) v._autoplay(); else if (!byHand) v.pause(); });
+    const motionChanged = () => { if (canAuto()) v._autoplay(); else if (!byHand) v.pause(); };
+    if (reduce.addEventListener) reduce.addEventListener('change', motionChanged); else if (reduce.addListener) reduce.addListener(motionChanged);
     if (b) {
       b.addEventListener('click', () => {
         if (v.paused) { userPaused = false; autoplayBlocked = false; requestPlay(true); }
