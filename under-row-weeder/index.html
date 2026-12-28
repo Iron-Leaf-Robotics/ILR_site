@@ -234,35 +234,36 @@
             <p class="eyebrow">Concept render &middot; planned, not built</p>
             <h2 class="wd-h2">Then the cameras <em>track each one in</em></h2>
           </div>
-          <p class="lead">The cameras will pick up each trunk, post and irrigation emitter the LiDAR has placed and track it all the way into the weeding tool. The LiDAR gives them an approximate location first, so they won&rsquo;t have to search the entire frame, which should make detection faster. In this concept render, two cameras, one on each side of the tractor, are stitched into one view of a computer-drawn vineyard row.</p>
+          <p class="lead">The cameras will pick up each trunk, post and irrigation emitter the LiDAR has placed and track it all the way into the weeding tool. The LiDAR gives them an approximate location first, so they won&rsquo;t have to search the entire frame, which should make detection faster. They&rsquo;ll sit at an angle, so they can scan not just the row in front but a long way down the side of the tractor.</p>
         </div>
-        <div class="wcv wcv-ov" data-wcv="overlay">
-          <button class="wcv-card reveal" type="button" data-wcv-open aria-haspopup="dialog" aria-labelledby="wcv-open-label" aria-describedby="wcv-status wcv-instructions">
-            <span class="wd-concept" id="wcv-status">Concept render: planned, not built</span>
-            <img src="/assets/media/weeder-cameras/weeder-cameras-poster.jpg" width="3072" height="726" loading="lazy" alt="Preview of the stitched camera view of the concept render">
-            <span class="wcv-actions">
-              <span id="wcv-instructions">Swipe sideways to look along the row, or switch to 3D and move your phone (or drag) to look around.</span>
-              <span class="btn primary wcv-open" id="wcv-open-label">Open the camera view</span>
-            </span>
-          </button>
-          <div class="wcv-dialog" role="dialog" aria-modal="true" aria-labelledby="wcv-title" hidden>
-            <div class="wcv-top"><p class="wcv-title" id="wcv-title">See what the cameras see</p><button class="btn ghost wcv-close" type="button" data-wcv-close>Close</button></div>
-            <div class="wcv-stage">
-            <div class="wcv-flat"><div class="wcv-scroll"><div class="wcv-inner">
-              <video class="wcv-video" muted loop playsinline preload="none" crossorigin="anonymous" width="3072" height="726" aria-label="Stitched view from both cameras of the concept render, looking along a computer-drawn vineyard row"><source data-src="/assets/media/weeder-cameras/weeder-cameras-3072.webm" type="video/webm"><source data-src="/assets/media/weeder-cameras/weeder-cameras-3072.mp4" type="video/mp4"></video>
-              <span class="wcv-tick" style="left:25%">Left side</span><span class="wcv-tick ahead" style="left:50%">Straight ahead</span><span class="wcv-tick" style="left:75%">Right side (weeder)</span>
-            </div></div></div>
-            <div class="wcv-gl" hidden></div>
-            <span class="wd-concept">Concept render: planned, not built</span>
-            <button class="wcv-play" type="button" hidden>Play the camera view</button>
-            <div class="wcv-readout" hidden aria-hidden="true"><span class="wcv-dial"><span class="wcv-wedge"></span><i></i></span><span class="wcv-dir">Straight ahead</span></div>
-            <p class="wcv-msg" hidden></p>
+        <div class="rc-box reveal"><div class="rc" data-reach="/assets/media/weeder-reach">
+          <figure class="rc-fig rc-big">
+            <figcaption>Lit ground: what both cameras would cover</figcaption>
+            <div class="rc-pane rc-out" data-rc-out>
+              <img class="rc-still" src="/assets/media/weeder-reach/still-out-ang.webp" data-ang="/assets/media/weeder-reach/still-out-ang.webp" data-fwd="/assets/media/weeder-reach/still-out-fwd.webp" width="1000" height="800" loading="lazy" decoding="async" alt="Computer-drawn tractor in a vineyard, seen from ahead and above. The ground its two cameras would cover is lit: the row in front, and a long strip down the side of the tractor to the yellow weeding tool.">
+              <canvas aria-hidden="true"></canvas>
+              <span class="wd-concept">Concept render: planned, not built</span>
+              <span class="rc-mark is-pin" data-rc-tag="cam" aria-hidden="true">Right camera</span><span class="rc-mark is-pin" data-rc-tag="cam2" aria-hidden="true">Left camera</span><span class="rc-mark is-pin is-tool" data-rc-tag="tool" aria-hidden="true">Weeding tool</span>
+              <span class="rc-mark is-way" data-rc-tag="front" aria-hidden="true">In front</span><span class="rc-mark is-way" data-rc-tag="side" aria-hidden="true">Down <span>the side</span></span>
+              <span class="rc-mark" data-rc-tag="lost" aria-hidden="true">Out of view</span>
+              <button class="wcv-play rc-play" type="button" data-rc-play hidden>Play the render</button>
+            </div>
+          </figure>
+          <figure class="rc-fig rc-own">
+            <figcaption>The right camera&rsquo;s view<span class="rc-hint" hidden>Drag to turn the cameras</span></figcaption>
+            <div class="rc-pane rc-lens" data-rc-lens>
+              <img class="rc-still" src="/assets/media/weeder-reach/still-own-ang.webp" data-ang="/assets/media/weeder-reach/still-own-ang.webp" data-fwd="/assets/media/weeder-reach/still-own-fwd.webp" width="960" height="600" loading="lazy" decoding="async" alt="The right camera&rsquo;s own picture of the same moment: the vine row from in front of the tractor back to the weeding tool behind its front wheel.">
+              <canvas tabindex="0" role="img" aria-label="The right camera&rsquo;s own picture of the vine row. The arrow keys turn the cameras."></canvas>
+              <span class="rc-mark is-way" data-rc-tag="front2" aria-hidden="true"><svg class="to-back" viewBox="0 0 26 12"><path d="M1.5 6h22M18.5 1.5 24 6l-5.5 4.5"/></svg>In front</span>
+              <span class="rc-mark is-pin is-tool" data-rc-tag="tool2" aria-hidden="true">Weeding tool</span><span class="rc-mark" data-rc-tag="post" aria-hidden="true">Sensor mast</span>
+              <span class="wd-concept rc-small">Concept render</span>
+            </div>
+          </figure>
+          <div class="rc-side">
+            <div class="rc-switch" role="group" aria-label="Which way the cameras look"><span aria-hidden="true">Cameras</span><button type="button" data-rc-set="fwd" aria-pressed="false">Facing forward</button><button type="button" data-rc-set="ang" aria-pressed="true">Angled, as planned</button></div>
+            <p class="rc-say" data-rc-say aria-live="polite" data-fwd="Facing forward, a camera would lose the vine in the white ring before the tool gets to it." data-own="You&rsquo;re turning the cameras, and the lit ground changes with them.">Angled, a camera would follow the vine in the white ring all the way to the tool.</p>
           </div>
-          <div class="wcv-bar"><button class="btn primary" type="button" data-wcv-toggle aria-pressed="false">3D view</button><button class="btn ghost" type="button" data-wcv-recenter hidden>Set straight ahead</button><span class="wcv-hint">Swipe sideways to look along the row.</span></div>
-          <p class="wcv-live" aria-live="polite"></p>
-          </div>
-        </div>
-        <p class="wd-note">Drawn from an earlier camera layout. The light border marks the edge of what the cameras see; black is where neither camera sees.</p>
+        </div></div>
       </section>
       <section class="wd-block" id="model">
         <div class="wd-side">
@@ -346,7 +347,7 @@
 <script src="/assets/js/site.js" defer></script>
 <script src="/under-row-weeder/clip.js" defer></script>
 <script src="/under-row-weeder/lidar.js" defer></script>
-<script src="/under-row-weeder/viewer.js" defer></script>
+<script src="/under-row-weeder/reach.js" defer></script>
 <script src="/assets/js/problem-section.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15e10db8485a4055a0745e1057180f8e"}'></script>

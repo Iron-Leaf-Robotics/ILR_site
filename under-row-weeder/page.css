@@ -1,5 +1,4 @@
 /* Astra C: page-wide */
-html.wcv-lock, html.wcv-lock body { overflow: hidden; }
 #main.page-top { padding-top: calc(var(--nav-h) + clamp(2rem, 4.5vw, 4rem)); }
 #weeder .wd-block { margin-top: clamp(2.5rem, 5vw, 4.5rem); padding: clamp(2.5rem, 5vw, 4.5rem) 0 0; border-top: 1px solid var(--border); }
 #weeder .eyebrow { margin: 0 0 .85rem; }
@@ -71,53 +70,68 @@ html.wcv-lock, html.wcv-lock body { overflow: hidden; }
   #how .wd-how { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
 }
 
-/* Astra C: #cameras */
-#cameras .wcv { --wcv-h: min(56vh, max(16rem, 46vw)); }
-#cameras .wcv [hidden] { display: none !important; }
-#cameras .wcv-card {
-  display: block; width: 100%; padding: 0; background: #000; cursor: pointer;
-  border: 1px solid var(--border-hi); border-radius: var(--radius-md); overflow: hidden;
-  font: inherit; text-align: left; color: var(--text);
+/* What the angled cameras cover: the tractor from ahead with the ground its cameras see lit up, and the right camera's own
+   picture beside it. The stills lie under the canvases until reach.js has drawn them. */
+#cameras .rc { display: grid; gap: .9rem 1rem; grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+#cameras .rc [hidden] { display: none !important; }
+#cameras .rc-fig { margin: 0; }
+#cameras .rc-fig figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin: 0 0 .45rem; color: var(--text); font: 600 1rem/1.3 var(--body); }
+#cameras .rc-hint { color: var(--muted); font-weight: 400; font-size: .92rem; white-space: nowrap; }
+#cameras .rc-pane { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-deep); isolation: isolate; }
+#cameras .rc-pane :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+#cameras .rc-pane canvas { opacity: 0; transition: opacity .4s; }
+#cameras .rc.is-live .rc-pane canvas { opacity: 1; }
+#cameras .rc-film { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: .01; pointer-events: none; }   /* in the page, or an iPhone stops feeding it to the picture */
+#cameras .rc-big { grid-row: 1 / span 2; }
+#cameras .rc-out { aspect-ratio: 5 / 4; }
+#cameras .rc-lens { aspect-ratio: 16 / 10; }
+#cameras .rc-lens canvas { touch-action: pan-y; cursor: grab; }
+#cameras .rc-lens canvas:active { cursor: grabbing; }
+#cameras .rc-lens canvas:focus-visible { outline: 3px solid var(--mint); outline-offset: -3px; border-radius: var(--radius-md); }
+/* the signs: a dark plate, with a line down to the thing it names; the arrows it goes with lie on the ground (reach.js) */
+#cameras .rc-mark { position: absolute; left: 0; top: 0; z-index: 2; padding: .14rem .5rem .18rem; border-radius: 6px; background: rgba(7, 16, 12, .84); color: var(--text); font: 600 .82rem/1.25 var(--body); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s; will-change: transform; }
+#cameras .rc-mark.is-tool { color: #FFD36B; }
+#cameras .rc-mark.is-way { font-weight: 700; font-size: .92rem; }
+#cameras .rc-lens .rc-mark.is-way { display: inline-flex; align-items: center; gap: .45rem; }
+#cameras .is-slim [data-rc-tag="side"] span { display: block; }      /* two lines, or it lies on its own arrow */
+#cameras .rc-mark.is-pin::after { content: ""; position: absolute; left: calc(var(--x, 50%) - 1px); top: 100%; width: 2px; height: var(--y, 0); background: currentColor; }
+#cameras .rc-mark.is-pin::before { content: ""; position: absolute; left: calc(var(--x, 50%) - 4px); top: calc(100% + var(--y, 0px) - 4px); width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px rgba(7, 16, 12, .7); }
+#cameras .rc-mark svg { width: 20px; height: 12px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transform: rotate(215deg); }      /* along the row, as it lies in the camera's picture */
+#cameras .rc-small { top: auto; bottom: .55rem; left: .55rem; }
+#cameras .rc-side { display: flex; flex-direction: column; gap: .9rem; align-items: flex-start; justify-content: center; }
+#cameras .rc-switch { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .45rem .5rem; }
+#cameras .rc-switch > span { margin-right: .2rem; color: var(--text); font: 600 1rem/1.3 var(--body); }
+#cameras .rc-switch button { font: 600 .98rem/1.2 var(--body); min-height: 44px; padding: .6rem 1.2rem; border-radius: 999px; border: 1px solid var(--border-hi); background: var(--bg-deep); color: var(--text); cursor: pointer; }
+#cameras .rc-switch button:hover { border-color: var(--mint); }
+#cameras .rc-switch button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+#cameras .rc-switch button[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: var(--bg-deep); }
+#cameras .rc-play { z-index: 4; left: .8rem; bottom: .8rem; border: 1px solid transparent; transition: opacity .25s; }
+#cameras .rc-play.is-wait { opacity: .75; cursor: progress; }
+#cameras .rc-play.is-on { background: rgba(7, 16, 12, .86); color: var(--text); border-color: var(--border-hi); }
+@media (hover: hover) { #cameras .rc-out:not(:hover) .rc-play.is-on:not(:focus-visible) { opacity: 0; } }
+#cameras .rc-say { margin: 0; color: var(--text); font-size: 1.0625rem; line-height: 1.5; max-width: 46ch; min-height: 3em; text-wrap: pretty; }
+@media (max-width: 54rem) {
+  #cameras .rc { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: .7rem; }
+  #cameras .rc-side { display: contents; }
+  #cameras .rc-big { grid-row: auto; order: 0; } #cameras .rc-switch { order: 1; width: 100%; } #cameras .rc-own { order: 2; } #cameras .rc-say { order: 3; min-height: 4.5em; }   /* the switch between the two pictures it changes; room for three lines, so that nothing jumps */
+  #cameras .rc-switch button { flex: 1; padding-inline: .5rem; }
+  #cameras .rc-switch > span { flex: 0 0 100%; margin: 0; }
+  #cameras .rc-out { aspect-ratio: 1 / 1; }
 }
-#cameras .wcv-card .wd-concept { position: static; display: inline-block; margin: .75rem 0 .65rem .75rem; }
-#cameras .wcv-card img { width: 100%; height: auto; }
-#cameras .wcv-actions {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 1rem 1.25rem; background: var(--card); line-height: 1.45;
+/* Where there is room: one big picture, no taller than the screen, with the camera's own picture set into its upper right corner:
+   there it covers neither the row nor the ground beside the tractor. */
+@media (min-width: 72rem) {
+  #cameras .rc { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 1rem; }
+  #cameras .rc-big, #cameras .rc-own { grid-area: 1 / 1; }
+  #cameras .rc-out { width: 100%; aspect-ratio: 16 / 10; max-height: max(34rem, 100svh - 12rem); }
+  #cameras .rc-out .rc-still { object-position: 50% 32%; }
+  #cameras .rc-own { place-self: start end; z-index: 5; width: 30%; margin: 2.75rem 1rem 0 0; padding: .55rem .6rem .6rem; border-radius: 16px; background: rgba(7, 16, 12, .88); }
+  #cameras .rc-side { flex-direction: row; align-items: center; justify-content: flex-start; gap: 1.6rem; }
+  #cameras .rc-switch { flex: none; }
+  #cameras .rc-say { max-width: none; min-height: 0; }
+  #cameras .rc-small { display: none; }
 }
-#cameras .wcv-actions > :first-child { max-width: 40rem; text-wrap: balance; color: var(--muted); }
-#cameras .wcv-open { flex: none; min-height: 44px; font-family: var(--body); }
-#cameras .wcv-card:hover .wcv-open { background: var(--mint-hi); }
-#cameras .wcv-card:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
-@media (max-width: 42rem) {
-  #cameras .wcv-actions { flex-direction: column; padding: 1rem; font-size: 1rem; }
-  #cameras .wcv-open { align-self: stretch; }
-}
-#cameras .wcv-play { left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; width: max-content; max-width: 90%; }
-#cameras .wcv-stage { position: relative; background: #000; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; flex: 1; min-height: 0; }
-#cameras .wcv-flat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
-#cameras .wcv-flat.off { opacity: 0; pointer-events: none; }   /* stays rendered: a display:none video stops feeding the 3D texture on iPhone */
-#cameras .wcv-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--border-hi) transparent; padding-top: 3.1rem; }
-#cameras .wcv-inner { position: relative; height: var(--wcv-h); aspect-ratio: 3072 / 726; margin: 0 auto; }
-#cameras .wcv-inner video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#cameras .wcv-tick { position: absolute; top: -1.75rem; transform: translateX(-50%); font: 500 .75rem var(--mono); color: var(--muted); white-space: nowrap; pointer-events: none; }
-#cameras .wcv-tick::after { content: ""; position: absolute; left: 50%; top: 1.2rem; width: 1px; height: .5rem; background: var(--muted); }
-#cameras .wcv-tick.ahead { color: var(--mint); }
-#cameras .wcv-tick.ahead::after { background: var(--mint); height: calc(var(--wcv-h) + .5rem); opacity: .45; }
-#cameras .wcv-gl { position: absolute; inset: 0; touch-action: none; cursor: grab; }
-#cameras .wcv-gl canvas { display: block; width: 100%; height: 100%; }
-#cameras .wcv-readout { position: absolute; left: 50%; bottom: .8rem; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: .6rem; background: rgba(7, 16, 12, .82); border: 1px solid var(--border); border-radius: 10px; padding: .3rem .75rem .3rem .3rem; font: 500 .8rem var(--mono); color: var(--text); font-variant-numeric: tabular-nums; pointer-events: none; white-space: nowrap; }
-#cameras .wcv-dial { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid var(--border-hi); position: relative; flex: none; }
-#cameras .wcv-dial i { position: absolute; left: 50%; top: 50%; width: 7px; height: 11px; margin: -5px 0 0 -3.5px; background: var(--muted); border-radius: 2px; }
-#cameras .wcv-wedge { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from -30deg, rgba(95, 227, 161, .5) 0 60deg, transparent 60deg); }
-#cameras .wcv-msg { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 4; width: max-content; max-width: min(86%, 26rem); margin: 0; background: rgba(7, 16, 12, .9); border: 1px solid var(--border-hi); border-radius: 12px; padding: .8rem 1rem; text-align: center; color: var(--text); font-size: .95rem; line-height: 1.45; pointer-events: none; }
-#cameras .wcv-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .7rem 1rem; margin-top: 1rem; }
-#cameras .wcv-dialog .btn { min-height: 44px; cursor: pointer; font-family: var(--body); }
-#cameras .wcv-hint { color: var(--muted); font-size: .95rem; }
-#cameras .wcv-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-#cameras .wcv-dialog { position: fixed; inset: 0; z-index: 200; background: var(--bg-deep); display: flex; flex-direction: column; padding: max(.8rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
-#cameras .wcv-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
-#cameras .wcv-title { margin: 0; font: 700 clamp(1.05rem, 2vw, 1.35rem) var(--display); }
+@media (min-width: 72rem) and (max-height: 50rem) { #cameras .rc-out .rc-still { object-position: 50% 50%; } }
 
 /* Astra C: #model */
 #model .wd-side + .wd-side { margin-top: clamp(2rem, 3vw, 2.75rem); border-top: 1px solid var(--border); padding-top: clamp(2rem, 3vw, 2.75rem); }
