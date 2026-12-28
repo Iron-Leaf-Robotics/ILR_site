@@ -380,6 +380,7 @@ function reach(root, again) {
   async function play() {
     const my = ++job;
     want = true; show();
+    document.dispatchEvent(new CustomEvent('rc-play', { detail: root }));    // the full view below stops
     try {
       if (still < 1 && !stand && films[mode]) {                            // it was only paused
         still = 0; marks = 1;
@@ -413,6 +414,7 @@ function reach(root, again) {
     try { await back(my); await turnTo(name, my, 1300); if (want) await drive(my); } catch (e) { trouble(e); }
   }
   playBtn.addEventListener('click', () => (want ? pause() : play()));
+  document.addEventListener('rc-play', (e) => { if (e.detail !== root && want) pause(); });
   buttons.forEach((b) => b.addEventListener('click', () => choose(b.dataset.rcSet)));
 
   // turning the camera by hand: its picture follows the finger, the light on the ground goes along

@@ -264,6 +264,31 @@
             <p class="rc-say" data-rc-say aria-live="polite" data-fwd="Facing forward, a camera would lose the vine in the white ring before the tool gets to it." data-own="You&rsquo;re turning the cameras, and the lit ground changes with them.">Angled, a camera would follow the vine in the white ring all the way to the tool.</p>
           </div>
         </div></div>
+        <div class="pn" data-pano="/assets/media/weeder-pano" data-pano-right="/assets/media/weeder-reach/ang" data-pano-scene="/assets/media/weeder-reach/reach.json" data-pano-shade="/assets/media/weeder-reach/shade.webp">
+          <div class="pn-head">
+            <h3 class="pn-h3">The full view of the cameras</h3>
+            <p>Both cameras&rsquo; pictures joined into one, from the row ahead back to the weeding tool. Black is where neither would see. Rings mark trunks and posts.</p>
+          </div>
+          <div data-pn-home>
+            <div class="pn-stage" data-pn-stage>
+              <canvas tabindex="0" role="img" aria-label="What both cameras would see, joined into one picture. The arrow keys look around in it."></canvas>
+              <div class="pn-main" data-pn-main>
+                <img class="pn-still" src="/assets/media/weeder-pano/still-look.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Computer-drawn vineyard as both cameras would see it, joined into one picture: the grass ahead of the tractor with a vine row on either side">
+                <span class="wd-concept">Concept render: planned, not built</span>
+                <span class="rc-mark is-way" data-pn-tag="front" aria-hidden="true">In front</span><span class="rc-mark is-way" data-pn-tag="left" aria-hidden="true">Left camera<span>&rsquo;s view</span></span><span class="rc-mark is-way" data-pn-tag="right" aria-hidden="true">Right camera<span>&rsquo;s view</span></span><span class="rc-mark is-pin is-tool" data-pn-tag="tool" aria-hidden="true">Weeding tool</span>
+                <button class="wcv-play rc-play" type="button" data-pn-play hidden>Play the render</button>
+              </div>
+              <div class="pn-map" data-pn-map aria-hidden="true"><p>All of it at once</p><div class="pn-hole" data-pn-hole></div></div>
+            </div>
+            <div class="pn-bar" data-pn-bar hidden>
+              <div class="rc-switch pn-how" role="group" aria-label="How to look around" data-pn-how hidden><span aria-hidden="true">Look around</span><button type="button" data-pn-way="phone" aria-pressed="false">Move my phone</button><button type="button" data-pn-way="tap" aria-pressed="true">Tap the screen</button></div>
+              <div class="pn-spots" role="group" aria-label="Where to look" data-pn-spots><button class="pn-more" type="button" data-pn-view="ahead" aria-pressed="true">Row ahead</button><button class="pn-more" type="button" data-pn-view="tool" aria-pressed="false">Weeding tool</button><button class="pn-more" type="button" data-pn-view="left" aria-pressed="false">Left row</button><button class="pn-more" type="button" data-pn-view="right" aria-pressed="false">Right row</button></div>
+              <p class="pn-say" data-pn-say aria-live="polite" data-mouse="Pick a view, or drag to look around." data-touch="Pick a view, tap the picture or drag it." data-phone="Turn around with your phone to look." data-denied="Your phone didn&rsquo;t allow that. Tap the screen instead." data-none="This phone doesn&rsquo;t share how it moves. Tap the screen instead.">Pick a view, or drag to look around.</p>
+              <button class="pn-more" type="button" data-pn-ahead hidden>Straight ahead</button><button class="pn-more" type="button" data-pn-full hidden>Full screen</button>
+            </div>
+          </div>
+          <dialog class="pn-dialog" aria-label="The full view of the cameras"><div class="pn-top"><p>The full view of the cameras</p><button class="pn-more" type="button" data-pn-close>Close</button></div><div class="pn-in" data-pn-in></div></dialog>
+        </div>
       </section>
       <section class="wd-block" id="model">
         <div class="wd-side">
@@ -348,6 +373,7 @@
 <script src="/under-row-weeder/clip.js" defer></script>
 <script src="/under-row-weeder/lidar.js" defer></script>
 <script src="/under-row-weeder/reach.js" defer></script>
+<script src="/under-row-weeder/pano.js" defer></script>
 <script src="/assets/js/problem-section.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15e10db8485a4055a0745e1057180f8e"}'></script>

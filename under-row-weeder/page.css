@@ -133,6 +133,56 @@
 }
 @media (min-width: 72rem) and (max-height: 50rem) { #cameras .rc-out .rc-still { object-position: 50% 50%; } }
 
+/* The full view of the cameras: both cameras' pictures joined into one (pano.js). One canvas lies under the whole stage and paints the main picture and, in the hole of the small plate, the map.
+   A still lies in the main picture until the canvas is drawn. */
+#cameras .pn { margin-top: clamp(2.6rem, 5vw, 4rem); }
+#cameras .pn [hidden] { display: none !important; }
+#cameras .pn-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 2.5rem; align-items: end; margin-bottom: 1.1rem; }
+#cameras .pn-h3 { margin: 0; font: 800 clamp(1.4rem, 2.4vw, 2rem)/1.15 var(--display); font-stretch: 118%; text-wrap: balance; }
+#cameras .pn-head p { margin: 0; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
+#cameras .pn-stage { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: #07100C; isolation: isolate; }
+#cameras .pn-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .4s; touch-action: pan-y; cursor: grab; }
+#cameras .pn.is-live .pn-stage canvas { opacity: 1; }
+#cameras .pn-stage canvas:active { cursor: grabbing; }
+#cameras .pn-stage canvas:focus-visible { outline: 3px solid var(--mint); outline-offset: -3px; border-radius: var(--radius-md); }
+#cameras .pn-main { position: relative; overflow: hidden; pointer-events: none; width: 100%; aspect-ratio: 16 / 9; max-height: max(32rem, 100svh - 11rem); }      /* no taller than the screen */
+#cameras .pn-main button { pointer-events: auto; }
+#cameras .pn-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+#cameras .pn.is-live .pn-still { visibility: hidden; transition: visibility 0s .45s; }      /* it stays until the live picture is all there, or the view would go dark for a moment */
+#cameras .pn-map { position: absolute; z-index: 3; top: 1rem; right: 1rem; width: 30%; padding: .5rem .6rem .6rem; border: 1px solid var(--border-hi); border-radius: 16px; overflow: hidden; visibility: hidden; }
+#cameras .pn.is-live .pn-map { visibility: visible; }
+#cameras .pn-map p { position: relative; z-index: 1; margin: 0 0 .4rem; color: var(--text); font: 600 .92rem/1.3 var(--body); }
+#cameras .pn-hole { aspect-ratio: 3; border-radius: 8px; box-shadow: 0 0 0 100px rgba(7, 16, 12, .88); cursor: pointer; touch-action: pan-y; }
+#cameras .pn-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1rem; }
+#cameras .pn-say { margin: 0; flex: 1 1 12rem; color: var(--text); font-size: 1.0625rem; line-height: 1.4; }
+#cameras .pn-more { font: 600 .98rem/1.2 var(--body); min-height: 44px; padding: .6rem 1.2rem; border-radius: 999px; border: 1px solid var(--border-hi); background: var(--bg-deep); color: var(--text); cursor: pointer; }
+#cameras .pn-more:hover { border-color: var(--mint); }
+#cameras .pn-more[aria-pressed="true"] { border-color: var(--mint); color: var(--mint); }
+#cameras .pn-spots { display: flex; flex-wrap: wrap; gap: .5rem; }
+#cameras .pn-more:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+@media (hover: hover) { #cameras .pn-stage:not(:hover) .rc-play.is-on:not(:focus-visible) { opacity: 0; } }
+#cameras .pn-dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; box-sizing: border-box; background: var(--bg-deep); color: var(--text); padding: max(.8rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
+#cameras .pn-dialog[open] { display: flex; flex-direction: column; }
+#cameras .pn-dialog::backdrop { background: var(--bg-deep); }
+#cameras .pn-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
+#cameras .pn-top p { margin: 0; font: 700 clamp(1.05rem, 2vw, 1.35rem) var(--display); }
+#cameras .pn-in { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#cameras .pn-in .pn-stage { flex: 1; min-height: 0; width: auto; display: flex; flex-direction: column; }
+#cameras .pn-in .pn-main { flex: 1; min-height: 0; width: auto; max-height: none; aspect-ratio: auto; }
+#cameras .pn-in :is(canvas, .pn-hole) { touch-action: none; }
+html.pn-lock { overflow: hidden; }
+#cameras .rc-mark.is-bare { background: none; }
+@media (max-width: 54rem) {
+  #cameras .pn .rc-mark span { display: none; }
+  #cameras .pn-main { aspect-ratio: 1 / .98; }
+  #cameras .pn-head { grid-template-columns: minmax(0, 1fr); }
+  #cameras .pn-say { flex-basis: 100%; }
+  #cameras .rc-switch.pn-how { order: 0; }
+  #cameras .pn-spots { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 54rem) and (orientation: portrait) { #cameras .pn-map { position: relative; inset: auto; width: auto; border: 0; border-radius: 0; } }      /* under the picture, not on it */
+#cameras .pn-stage:not(:has(canvas)) .pn-map { display: none; }
+
 /* Astra C: #model */
 #model .wd-side + .wd-side { margin-top: clamp(2rem, 3vw, 2.75rem); border-top: 1px solid var(--border); padding-top: clamp(2rem, 3vw, 2.75rem); }
 #model .wd-h3 { font: 800 clamp(1.4rem, 2vw, 1.75rem)/1.2 var(--display); font-stretch: 118%; }
