@@ -14,9 +14,10 @@
 <meta property="og:site_name" content="Iron Leaf Robotics">
 <meta property="og:title" content="Iron Leaf Robotics | Field data for orchards and vineyards">
 <meta property="og:description" content="Robots that monitor and tend to every tree &amp; vine. Today, a human-pushed sensor cart that records orchard and vineyard rows and ties each gopher mark to a place in the block. Kelowna, BC.">
-<meta property="og:image" content="https://www.ironleafrobotics.ca/assets/og-image.png">
+<meta property="og:image" content="https://www.ironleafrobotics.ca/assets/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The sensor cart at the head of a vineyard row in fall, Okanagan">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -67,19 +68,21 @@
   .hud .rec::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
   .hud[hidden] { display: none; }
   @media (max-width: 54rem) { .hud { display: none; } .proof { gap: .35rem 1.25rem; font-size: .84rem; } }
+  @media (min-width: 54.01rem) { .hero-inner { margin-bottom: auto; } }
   /* R83 2026-12-08 hero (Ryan): text in front of the photo; photo under the nav and raised on phones so the cart shows */
   .hero-media { inset: var(--nav-h) 0 0 0; }
   .hero-media .hero-photo { object-position: 0% 50%; }
   .hero-shade { background: linear-gradient(90deg, rgba(7,16,12,.8) 0%, rgba(7,16,12,.5) 38%, rgba(7,16,12,0) 60%),
       linear-gradient(0deg, rgba(7,16,12,.95) 0%, rgba(7,16,12,.35) 22%, rgba(7,16,12,0) 42%); }
   @media (max-width: 54rem) {
-    .hero-media { inset: var(--nav-h) 0 auto 0; aspect-ratio: 1 / 1; }
-    .hero-media .hero-photo { object-position: 50% 50%; }
+    .hero { --up: clamp(0px, 800px - 100svh, 8vw); }
+    .hero-media { inset: var(--nav-h) 0 auto 0; height: calc(100vw - var(--up)); }
+    .hero-media .hero-photo { object-position: 50% 100%; }
     .hero-media::before { z-index: 1; content: ""; position: absolute; inset: 0; pointer-events: none;
       background: linear-gradient(0deg, var(--bg) 0%, rgba(10,21,16,.75) 22%, rgba(10,21,16,.25) 42%, rgba(10,21,16,0) 55%); }
     .hero-shade { display: none; }
-    .hero-inner { padding-top: calc(var(--nav-h) + 62vw); }
-    .hero .actions { flex-wrap: nowrap; gap: .5rem; }
+    .hero-inner { padding-top: calc(var(--nav-h) + 62vw - var(--up)); }
+    .hero .actions { flex-wrap: nowrap; gap: .5rem; margin-top: clamp(1.1rem, 100svh - 650px, 2.25rem); }
     .hero .actions .btn { flex: 1 1 0; min-width: 0; padding: .85rem .7rem; font-size: .9rem; line-height: 1.2; text-align: center; }
     .hero .actions .btn svg { display: none; }
   }
@@ -590,7 +593,7 @@
        Background is a photo, no clip (Ryan 2026-12-07: "a still image for the hero. No clips"). -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-media media grain">
-      <img class="still-drift hero-photo" src="/assets/cart-vineyard-view-2026-10.webp" width="1920" height="864" alt="The sensor cart at the head of a vineyard row in fall, Okanagan, October 2026" fetchpriority="high">
+      <picture style="display:contents"><source media="(max-width: 54rem)" srcset="/assets/cart-vineyard-view-2026-10-phone.webp" width="864" height="864"><img class="still-drift hero-photo" src="/assets/cart-vineyard-view-2026-10.webp" width="1920" height="864" alt="The sensor cart at the head of a vineyard row in fall, Okanagan, October 2026" fetchpriority="high"></picture>
     </div>
     <div class="hero-shade"></div>
     <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -602,7 +605,7 @@
         <span class="line-mask" aria-hidden="true" style="--i:1"><span>by <em>a crew that</em></span></span>
         <span class="line-mask" aria-hidden="true" style="--i:2"><span><em>never misses.</em></span></span>
       </h1>
-      <p class="lead reveal" style="--i:4">Robots that monitor and tend to every tree &amp; vine. Today, that is a human-pushed sensor cart that records the rows it passes and ties each gopher mark to a place in the block. In the spring, we plan to mount it on the equipment already driving through the rows, to improve the mechanical weeders already in use alongside our gopher detections. The handheld leaf scanner kicks off our canopy health roadmap.</p>
+      <p class="lead reveal" style="--i:4">Robots that monitor and tend to every tree &amp; vine. Today, we push a sensor cart down your rows and map the gopher mounds. In spring 2027, we plan to put it on your tractor to help guide your weeder.</p>
       <div class="actions reveal" style="--i:5">
         <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScWQ05YVNO7_ySvHavxUcIZu4r_3shU-KBV1TaoWA6df8CXnA/viewform" target="_blank" rel="noopener">Book a free field demo
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -902,7 +905,7 @@
         </article>
       </div>
       <div class="terms reveal">
-        <div><h3>Cost</h3><p>Field demos are free. If a pilot follows, we agree its terms with you in writing first.</p></div>
+        <div><h3>Cost</h3><p>Field demos are free. Spring 2027 pilots are paid: we plan to charge $20 an acre for each gopher scan. We agree the terms with you in writing first.</p></div>
         <div><h3>Your data</h3><p>You own the raw data collected on your land. We keep a copy to train our detection models, and delete it after training if you ask.</p></div>
         <div><h3>Disruption</h3><p>On a tractor, the kit rides along on passes you already make. With the cart, we walk the rows you choose, and the cart doesn&rsquo;t touch trees or vines.</p></div>
       </div>
@@ -1066,7 +1069,7 @@
         <details><summary>Can&rsquo;t I just walk the rows myself?</summary><p>You can, and that&rsquo;s how it&rsquo;s done today. The cart records every row it passes, so your report puts each checked mound on a map, with a photo where the camera caught it, and you can head straight to them.</p></details>
         <details><summary>Will it find every gopher?</summary><p>No. It records the mounds visible from the row, which are the sign of an active gopher above ground. Early prototype models flag possible mounds, and a person checks each one before it goes in your report. We&rsquo;ll publish a detection rate once it comes from validated field data.</p></details>
         <details><summary>Will it get in the way of my trees or crew?</summary><p>The cart is pushed by hand at walking pace down rows with at least 1.5 m clear, and only takes pictures and measurements. Nothing on it is meant to touch the trees, vines or fruit, and visits are scheduled around your work.</p></details>
-        <details><summary>What does it cost?</summary><p>Field demos are free. If a pilot follows, we agree its terms with you in writing first.</p></details>
+        <details><summary>What does it cost?</summary><p>Field demos are free. Spring 2027 pilots are paid. We plan to charge $20 an acre for each gopher scan, with no setup fee, and you pay when your map is delivered. The weeder&rsquo;s price isn&rsquo;t set yet. We agree the terms with you in writing first.</p></details>
         <details><summary>Who sees my data?</summary><p>You own the raw data from your land. We keep a copy to train our models and delete it after training if you ask, and we never share your farm&rsquo;s data in a form that identifies your farm.</p></details>
         <details><summary>Where do you work, and on what crops?</summary><p>We&rsquo;re based in Kelowna and work with Okanagan growers. In fall 2026 the cart recorded rows in apple orchards and a wine-grape vineyard. It needs rows with at least 1.5 m clear, and no Wi-Fi or power.</p></details>
       </div>

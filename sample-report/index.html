@@ -4,7 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#07100C">
-  <title>Ground Scouting Report</title>
+  <title>Sample gopher report | Iron Leaf Robotics</title>
+  <meta name="description" content="Open a real report from an orchard visit: each gopher mound on a map, with its photo. The farm&rsquo;s name and location are removed.">
+  <link rel="canonical" href="https://www.ironleafrobotics.ca/sample-report/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.ironleafrobotics.ca/sample-report/">
+  <meta property="og:site_name" content="Iron Leaf Robotics">
+  <meta property="og:title" content="Sample gopher report | Iron Leaf Robotics">
+  <meta property="og:description" content="Open a real report from an orchard visit: each gopher mound on a map, with its photo. The farm&rsquo;s name and location are removed.">
+  <meta property="og:image" content="https://www.ironleafrobotics.ca/assets/og-report.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gopher mounds marked on an aerial photo of an orchard block">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="aerial/9b9e7a951d69552ea8101d98.webp" fetchpriority="high">
+  <link rel="modulepreload" href="app/app.js">
+  <link rel="modulepreload" href="app/copy.js">
+  <link rel="modulepreload" href="app/heat.js">
+  <link rel="modulepreload" href="app/pins.js">
+  <link rel="modulepreload" href="app/rowline.js">
+  <link rel="modulepreload" href="app/crewcore.js">
+  <link rel="modulepreload" href="app/tour.js">
+  <link rel="preload" as="fetch" href="data/farm.json" crossorigin>
+  <link rel="preload" as="fetch" href="data/mounds.json" crossorigin>
+  <link rel="preload" as="fetch" href="data/trends.json" crossorigin>
+  <link rel="preload" as="fetch" href="data/visits/2026-10-17.json" crossorigin>
+  <link rel="preload" as="fetch" href="data/visits/2026-11-10.json" crossorigin>
   <link rel="icon" type="image/png" href="assets/ilr-mark.png">
   <!-- Add to Home Screen (Ryan 2026-12-06): opens in the browser, where the sign-in is kept. The manifest is .json so
        every server sends it as JSON, and it sits behind the same sign-in, so it is fetched with credentials. -->
@@ -13,7 +38,22 @@
   <link rel="manifest" href="app/webapp.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="app/app.css">
-  <style>.brand>a{display:flex;align-items:center;min-width:0;color:inherit;text-decoration:none}</style>
+  <style>.brand>a{display:flex;align-items:center;min-width:0;color:inherit;text-decoration:none}
+    /* website: booking (static, outside the report app) */
+    html:not([data-portal-load-state="ready"]) .book-end, html:not([data-portal-load-state="ready"]) .book-strip { display: none; }
+    .book { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem 1.15rem; border-radius: 999px; background: var(--mint); color: var(--bg-deep); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .book:hover { background: var(--mint-hi, #8df5c0); }
+    #main { padding-bottom: 2rem; }
+    .book-end { width: min(100%, var(--max)); margin: 0 auto; padding: 0 var(--gutter) 7rem; }
+    .book-end > div { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2.5rem; padding: 24px; border: 1px solid var(--border-hi); border-radius: var(--radius-lg); background: var(--card); }
+    .book-end h2 { margin: 0 0 .5rem; font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: clamp(1.35rem, 3vw, 2.1rem); line-height: 1.08; letter-spacing: -.028em; }
+    .book-end p { margin: 0; max-width: 38rem; color: var(--muted); }
+    @media (max-width: 52rem) { #main { padding-bottom: 1.5rem; } .book-end { padding-bottom: 6.5rem; } .book-end > div { flex-direction: column; align-items: stretch; padding: 16px; } }
+    @media print { .book-end, .book-strip, .book-top { display: none !important; } }
+    .book-top { min-height: 40px; padding: .4rem 1rem; font-size: .92rem; } .book-top i { font-style: normal; }
+    @media (max-width: 52rem) { .topbar { gap: .6rem; } .book-top { margin-left: auto; } .topbar .menu-button { margin-left: 0; } }
+    @media (max-width: 34rem) { .book-top i, #farm-name { display: none; } }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to report</a>
@@ -30,6 +70,7 @@
       <a href="#/activity" data-nav="activity" data-notes-nav hidden>Activity</a>
       <a href="#/about" data-nav="about">About</a>
     </nav>
+    <a class="book book-top" href="https://docs.google.com/forms/d/e/1FAIpQLScWQ05YVNO7_ySvHavxUcIZu4r_3shU-KBV1TaoWA6df8CXnA/viewform" target="_blank" rel="noopener" aria-label="Book a free field demo"><span>Book a <i>free field </i>demo</span></a>
     <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="page-menu">⋮<span class="sr-only">Open menu</span></button>
     <div class="page-menu" id="page-menu" hidden>
       <a href="#/activity" data-notes-nav hidden>Activity</a>
@@ -41,6 +82,11 @@
   <div id="sample-banner" class="sample-banner" hidden></div>
   <div id="network-banner" class="network-banner" hidden></div>
   <main id="main" tabindex="-1"></main>
+  <aside class="book-end" aria-label="Book a demo"><div>
+    <div><h2>Want one for your block?</h2>
+    <p>Field demos are free. We push the cart down the rows you choose, and a person checks every mound before it reaches your report.</p></div>
+    <a class="book" href="https://docs.google.com/forms/d/e/1FAIpQLScWQ05YVNO7_ySvHavxUcIZu4r_3shU-KBV1TaoWA6df8CXnA/viewform" target="_blank" rel="noopener">Book a free field demo</a>
+  </div></aside>
   <nav class="bottom-nav" aria-label="Report">
     <a href="#/" data-nav="farm"><span>⌂</span>Farm</a>
     <a href="#/compare?mode=photos" data-nav="compare"><span>⇄</span>Compare</a>
