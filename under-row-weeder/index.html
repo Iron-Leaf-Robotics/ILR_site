@@ -240,7 +240,7 @@
           <figure class="rc-fig rc-big">
             <figcaption>Lit ground: what both cameras would cover</figcaption>
             <div class="rc-pane rc-out" data-rc-out>
-              <img class="rc-still" src="/assets/media/weeder-reach/still-out-ang.webp" data-ang="/assets/media/weeder-reach/still-out-ang.webp" data-fwd="/assets/media/weeder-reach/still-out-fwd.webp" width="1000" height="800" loading="lazy" decoding="async" alt="Computer-drawn tractor in a vineyard, seen from ahead and above. The ground its two cameras would cover is lit: the row in front, and a long strip down the side of the tractor to the yellow weeding tool.">
+              <img class="rc-still" src="/assets/media/weeder-reach/still-out-ang.webp" data-ang="/assets/media/weeder-reach/still-out-ang.webp" data-fwd="/assets/media/weeder-reach/still-out-fwd.webp" width="1000" height="800" loading="lazy" decoding="async" alt="Computer-drawn tractor in a vineyard, seen from ahead and above. The ground its two cameras would cover is lit: the row in front, and a long strip down the side of the tractor to the yellow weeding tool." data-alt-fwd="Computer-drawn tractor in a vineyard, seen from ahead and above, with its two cameras facing forward. Only the ground in front of the tractor is lit; the weeding tool and the vine in the white ring are outside it." data-alt-own="Computer-drawn tractor in a vineyard, seen from ahead and above. The lit ground is what its two cameras would cover the way you turned them.">
               <canvas aria-hidden="true"></canvas>
               <span class="wd-concept">Concept render: planned, not built</span>
               <span class="rc-mark is-pin" data-rc-tag="cam" aria-hidden="true">Right camera</span><span class="rc-mark is-pin" data-rc-tag="cam2" aria-hidden="true">Left camera</span><span class="rc-mark is-pin is-tool" data-rc-tag="tool" aria-hidden="true">Weeding tool</span>
@@ -252,26 +252,26 @@
           <figure class="rc-fig rc-own">
             <figcaption>The right camera&rsquo;s view<span class="rc-hint" hidden>Drag to turn the cameras</span></figcaption>
             <div class="rc-pane rc-lens" data-rc-lens>
-              <img class="rc-still" src="/assets/media/weeder-reach/still-own-ang.webp" data-ang="/assets/media/weeder-reach/still-own-ang.webp" data-fwd="/assets/media/weeder-reach/still-own-fwd.webp" width="960" height="600" loading="lazy" decoding="async" alt="The right camera&rsquo;s own picture of the same moment: the vine row from in front of the tractor back to the weeding tool behind its front wheel.">
-              <canvas tabindex="0" role="img" aria-label="The right camera&rsquo;s own picture of the vine row. The arrow keys turn the cameras."></canvas>
+              <img class="rc-still" src="/assets/media/weeder-reach/still-own-ang.webp" data-ang="/assets/media/weeder-reach/still-own-ang.webp" data-fwd="/assets/media/weeder-reach/still-own-fwd.webp" width="960" height="600" loading="lazy" decoding="async" alt="The right camera&rsquo;s own picture of the same moment: the vine row from in front of the tractor back to the weeding tool behind its front wheel." data-alt-fwd="The right camera&rsquo;s own picture of the same moment, facing forward: the vine row ahead of the tractor. The weeding tool is out of view." data-alt-own="The right camera&rsquo;s own picture, the way you turned it.">
+              <canvas aria-hidden="true" role="img" aria-label="The right camera&rsquo;s own picture of the vine row. The arrow keys turn the cameras."></canvas>
               <span class="rc-mark is-way" data-rc-tag="front2" aria-hidden="true"><svg class="to-back" viewBox="0 0 26 12"><path d="M1.5 6h22M18.5 1.5 24 6l-5.5 4.5"/></svg>In front</span>
               <span class="rc-mark is-pin is-tool" data-rc-tag="tool2" aria-hidden="true">Weeding tool</span><span class="rc-mark" data-rc-tag="post" aria-hidden="true">Sensor mast</span>
               <span class="wd-concept rc-small">Concept render</span>
             </div>
           </figure>
           <div class="rc-side">
-            <div class="rc-switch" role="group" aria-label="Which way the cameras look"><span aria-hidden="true">Cameras</span><button type="button" data-rc-set="fwd" aria-pressed="false">Facing forward</button><button type="button" data-rc-set="ang" aria-pressed="true">Angled, as planned</button></div>
-            <p class="rc-say" data-rc-say aria-live="polite" data-fwd="Facing forward, a camera would lose the vine in the white ring before the tool gets to it." data-own="You&rsquo;re turning the cameras, and the lit ground changes with them.">Angled, a camera would follow the vine in the white ring all the way to the tool.</p>
+            <div class="rc-switch" role="group" aria-label="Which way the cameras look" hidden><span aria-hidden="true">Cameras</span><button type="button" data-rc-set="fwd" aria-pressed="false">Facing forward</button><button type="button" data-rc-set="ang" aria-pressed="true">Angled, as planned</button></div>
+            <p class="rc-say" data-rc-say aria-live="polite" data-fwd="Facing forward, a camera would lose the vine in the white ring before the tool gets to it." data-own="The lit ground follows the way you turn the cameras. Play the render to go back to the planned angle.">Angled, a camera would follow the vine in the white ring all the way to the tool.</p>
           </div>
         </div></div>
-        <div class="pn" data-pano="/assets/media/weeder-pano" data-pano-right="/assets/media/weeder-reach/ang" data-pano-scene="/assets/media/weeder-reach/reach.json" data-pano-shade="/assets/media/weeder-reach/shade.webp">
+        <div class="pn" id="3d" data-pano="/assets/media/weeder-pano" data-pano-right="/assets/media/weeder-reach/ang" data-pano-scene="/assets/media/weeder-reach/reach.json" data-pano-shade="/assets/media/weeder-reach/shade.webp">
           <div class="pn-head">
             <h3 class="pn-h3">The full view of the cameras</h3>
             <p>Both cameras&rsquo; pictures joined into one, from the row ahead back to the weeding tool. Black is where neither would see. Rings mark trunks and posts.</p>
           </div>
           <div data-pn-home>
             <div class="pn-stage" data-pn-stage>
-              <canvas tabindex="0" role="img" aria-label="What both cameras would see, joined into one picture. The arrow keys look around in it."></canvas>
+              <canvas aria-hidden="true" role="img" aria-label="What both cameras would see, joined into one picture. The arrow keys look around in it."></canvas>
               <div class="pn-main" data-pn-main>
                 <img class="pn-still" src="/assets/media/weeder-pano/still-look.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Computer-drawn vineyard as both cameras would see it, joined into one picture: the grass ahead of the tractor with a vine row on either side">
                 <span class="wd-concept">Concept render: planned, not built</span>

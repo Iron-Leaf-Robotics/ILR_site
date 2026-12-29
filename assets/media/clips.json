@@ -220,7 +220,7 @@
       "drawn": true,
       "feature": false,
       "title": "the LiDAR and the cameras ahead of the tool",
-      "caption": "Illustration, not footage. Planned kit, not built yet; its vision model is in training. Purple: trunks and posts the LiDAR would pick out down the row. Green: the cameras would follow each one until the tool is past it.",
+      "caption": "Illustration, not footage. Planned kit, not built yet; its vision model is in training, not validated yet. Purple: trunks and posts the LiDAR would pick out down the row. Green: the cameras would follow each one until the tool is past it.",
       "sources": {
         "mp4": "/assets/media/home-tiles/weeder-scan.mp4",
         "mp4_720": "/assets/media/home-tiles/weeder-scan.mp4",
@@ -229,7 +229,7 @@
       "fps": 24,
       "duration": 8.0,
       "in_log": false,
-      "alt": "Illustration: the planned under-row weeding tool works along a vine row and swings back before each trunk and post; green rings mark the trunks and posts, and a line shows the tool's way around them"
+      "alt": "Illustration: seen from behind an under-row weeding tool on a tractor as it moves down a vine row. The planned kit's purple LiDAR beam turns the dark row ahead into dots, and green outlines from its cameras mark each trunk and post until the tool is past it"
     },
     {
       "id": "home-tile-leaf",
@@ -240,7 +240,7 @@
       "drawn": true,
       "feature": false,
       "title": "the leaf scanner on a vine leaf",
-      "caption": "Illustration, not footage. Pictured: the scanner planned for 2027, not built yet. Its case is drawn see-through, and the boards are stand-ins.",
+      "caption": "Illustration, not footage. Pictured: the scanner planned for 2027, not built yet. Its case is drawn see-through; the boards, LEDs and sensors are stand-ins.",
       "sources": {
         "mp4": "/assets/media/home-tiles/leaf-blade.mp4",
         "mp4_720": "/assets/media/home-tiles/leaf-blade.mp4",

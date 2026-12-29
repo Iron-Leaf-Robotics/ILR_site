@@ -7,15 +7,22 @@
    No library. Without WebGL2 the still pictures stay and the switch changes them. Reduced motion: the cameras change over at once and nothing drives until Play is pressed.
    Concept render: planned, not built. */
 function reach(root, again) {
-  const fresh = root.cloneNode(true), base = root.dataset.reach, $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const base = root.dataset.reach, $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  $('.rc-switch').hidden = false;                                          // from here on it does something
+  const fresh = root.cloneNode(true), motion = window.matchMedia('(prefers-reduced-motion: reduce)');      // motion.matches: the visitor wants nothing to move by itself; that can change while the page is open
+  const off = new AbortController(), eyes = [];                            // ends what listens outside this block; what watches it
   const RAD = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), smooth = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => a.map((v, i) => v - b[i]);
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const boxOut = $('[data-rc-out]'), boxOwn = $('[data-rc-lens]'), playBtn = $('[data-rc-play]'), hint = $('.rc-hint'), sayBox = $('[data-rc-say]');
   const buttons = $$('[data-rc-set]'), stills = $$('.rc-still');
   const say = { fwd: sayBox.dataset.fwd, ang: sayBox.textContent, own: sayBox.dataset.own };
-  const press = (name) => { buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rcSet === name))); sayBox.textContent = say[name]; };
+  const alts = stills.map((i) => ({ ang: i.alt, fwd: i.dataset.altFwd, own: i.dataset.altOwn }));
+  const press = (name) => {                                                // which way the cameras look now: the switch, the line under it and what a screen reader hears about the two pictures
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rcSet === name)));
+    if (sayBox.textContent !== say[name]) sayBox.textContent = say[name];
+    stills.forEach((i, k) => { i.alt = alts[k][name]; });
+  };
 
   // ---------------------------------------------------------------- shaders
   const HEAD = `#version 300 es
@@ -75,7 +82,7 @@ function reach(root, again) {
     lit = mix(lit, mix(.22, .95, seenAt(along) * smoothstep(-1.4, -.4, along)), under);                                                                                            // in front of the tractor hang the row's leaves: lit where the row's foot is, as far as the tool
     float grey = dot(c, vec3(.3, .59, .11));
     vec3 dark = mix(vec3(grey), c, .50) * vec3(.36, .43, .40), o = mix(dark, c * 1.06 + MINT * .03, lit);
-    float close = smoothstep(-.10, .20, g.y) * (1. - smoothstep(2.4, 2.7, g.y)) * (1. - smoothstep(1.8, 2.3, g.x)), rim = exp(-pow(deep / (1.1 * px), 2.)) * (1. - close) * (1. - smoothstep(lane.y - .9, lane.y - .3, g.y));      // no edge between the row and the tractor
+    float close = smoothstep(-.10, .20, g.y) * (1. - smoothstep(2.4, 2.7, g.y)) * (1. - smoothstep(1.8, 2.3, g.x)), off1 = deep / (1.1 * px), rim = exp(-off1 * off1) * (1. - close) * (1. - smoothstep(lane.y - .9, lane.y - .3, g.y));      // no edge between the row and the tractor
     o = mix(o, MINT, rim * .85 * mix(.10, 1., far));
     vec2 a = ring(g.xy, trunk, .20), b = ring(g.xy, post, .21), n = abs(a.x) < abs(b.x) ? a : b;                 // rings on the ground round every trunk and post of the row
     float w = fwidth(n.x) + 1e-5, me = 1. - smoothstep(.2, .3, abs(n.y - follow)), fat = px * mix(.9, 1.6, me), here = smoothstep(-.95, -.45, n.y);
@@ -130,7 +137,7 @@ function reach(root, again) {
   // ---------------------------------------------------------------- a drawn picture: canvas, program, textures
   function pane(el, frag) {
     const canvas = el.querySelector('canvas'), gl = canvas.getContext('webgl2', { antialias: false, alpha: true, powerPreference: 'high-performance' });      // alpha: false left a black box where one canvas lies on another (Edge, 2026-12-28)
-    if (!gl) return null;
+    if (!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096) return null;     // the pictures it needs are up to 3712 px wide
     const p = gl.createProgram();
     for (const [t, s] of [[gl.VERTEX_SHADER, FLAT_V], [gl.FRAGMENT_SHADER, frag]]) {
       const o = gl.createShader(t);
@@ -171,13 +178,15 @@ function reach(root, again) {
     };
   }
 
-  const out = again < 4 ? pane(boxOut, OUT_F) : null, own = out && pane(boxOwn, OWN_F);
+  let out = null, own = null;
+  try { out = again < 4 ? pane(boxOut, OUT_F) : null; own = out && pane(boxOwn, OWN_F); } catch (e) { console.warn('camera viewer:', e.message); }
+  const free = () => [out, own].forEach((p) => { const x = p && p.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); });      // the graphics' memory back
   const swap = (name) => { press(name); stills.forEach((i) => { i.src = i.dataset[name]; }); };
   const plain = () => {                                                    // no graphics, or a file is missing: the two stills of each picture, changed over by the switch
     $$('canvas').forEach((c) => c.remove());
     buttons.forEach((b) => b.addEventListener('click', () => swap(b.dataset.rcSet)));
   };
-  if (!own) { plain(); return; }
+  if (!own) { free(); plain(); return; }
 
   // ---------------------------------------------------------------- the cameras
   let D = null, dead = false, mode = 'ang', pose = { yaw: 0, down: 0 };
@@ -204,19 +213,24 @@ function reach(root, again) {
   let still = 1, marks = 1, stand = true, dirty = false, raf = 0, ran = 'ang';      // stand: the rings are where the still picture has its vines; ran: the film the camera's picture showed last
   const FILM = 8;
   function film(name) {
-    if (films[name]) return films[name];
-    const p = name === 'out' ? out : own, { gl } = p, v = document.createElement('video'), o = films[name] = { v, tex: p.texture(false, false), t: 0, fresh: false };
+    const had = films[name];
+    if (had && !had.broken) return had;
+    if (had) had.v.remove();
+    const p = name === 'out' ? out : own, { gl } = p, v = document.createElement('video'), o = films[name] = { v, tex: had ? had.tex : p.texture(false, false), t: 0, fresh: false };
     v.muted = v.playsInline = v.loop = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.className = 'rc-film';
     p.el.prepend(v);                                                       // in the page, or an iPhone stops feeding it to the picture
     const files = (v.canPlayType('video/webm; codecs="av01.0.08M.08"') === 'probably' ? ['webm', 'mp4'] : ['mp4']).map((type) => `${base}/${name}.${type}`);
-    v.addEventListener('error', () => { if (dead) return; if (files.length) { v.src = files.shift(); prime(o); } else o.broken = true; });
+    v.addEventListener('error', () => { if (dead || films[name] !== o) return; if (files.length) { v.src = files.shift(); prime(o); } else { o.broken = true; if (o.want) trouble(new Error(`${name}: the film broke off`), job); } });
+    v.addEventListener('pause', () => { if (o.want && v.paused && !document.hidden) pause(); });                    // not by us: a phone can stop one of the two by itself. Then both stop
+    v.addEventListener('waiting', () => setTimeout(() => { if (o.want && !busy && !dead && !v.paused && v.readyState < 3) play(); }, 800));      // the line is too slow for one of them: both wait for it
     v.src = files.shift();
     const take = (t) => {                                                  // the picture and its time go together, so the rings never run ahead of what is shown
       if (v.readyState < 2 || dead) return false;
       gl.activeTexture(gl.TEXTURE0 + 7); gl.bindTexture(gl.TEXTURE_2D, o.tex);
       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.BROWSER_DEFAULT_WEBGL);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
-      o.t = t; o.fresh = true;
+      if (!o.sound && gl.getError()) return false;                         // the graphics did not take it
+      o.sound = true; o.t = t; o.fresh = true;
       if (name === 'out') { if (t < lastT - FILM / 2) laps++; lastT = t; keep(); }
       wake();
       return true;
@@ -234,7 +248,7 @@ function reach(root, again) {
     return o;
   }
   const prime = (o) => o.v.play().then(() => { if (!o.want) o.v.pause(); }).catch(() => {});      // inside the visitor's tap: a phone loads a film only once it was asked to play
-  const ready = (o) => new Promise((ok, no) => { const t0 = performance.now(); (function look() { if (o.v.readyState >= 3) ok(); else if (dead || o.broken || performance.now() - t0 > 30000) no(new Error('no film')); else setTimeout(look, 40); })(); });
+  const ready = (o, my) => new Promise((ok, no) => { const t0 = performance.now(); (function look() { if (dead || my !== job) no(new Error('over')); else if (o.v.readyState >= 3) ok(); else if (o.broken || performance.now() - t0 > 30000) no(new Error('no film')); else setTimeout(look, 40); })(); });
   const zero = (o) => new Promise((ok) => { if (o.v.currentTime < .02 && !o.v.seeking) { ok(); return; } o.v.addEventListener('seeked', ok, { once: true }); setTimeout(ok, 1500); o.v.currentTime = 0; });
   function keep() {                                                        // both films in step: a little faster or slower, or a jump when far apart
     const a = films.out, b = films[mode];
@@ -245,11 +259,14 @@ function reach(root, again) {
 
   // ---------------------------------------------------------------- one picture of each
   const tags = Object.fromEntries($$('[data-rc-tag]').map((el) => [el.dataset.rcTag, el]));
-  const put = (el, [x, y], [ax, ay], [dx, dy], show, [W, H], pin) => {    // a sign by a point of the picture: which spot of the sign goes there, how far off (px). Never cut off at the edge. pin: the thing it names, a line goes down to it
+  const flag = boxOut.querySelector('.wd-concept'), note = boxOwn.querySelector('.wd-concept');
+  const put = (el, [x, y], [ax, ay], [dx, dy], show, [W, H], pin, clear) => {      // a sign by a point of the picture: which spot of the sign goes there, how far off (px). Never cut off at the edge. pin: the thing it names, a line goes down to it. clear: the label at the top or the bottom that it must not lie on
     if (!el) return;
     el.style.opacity = show ? 1 : 0;
     if (!show) return;
-    const w = el.offsetWidth, h = el.offsetHeight, left = clamp(x - ax * w + dx, 8, W - w - 8), top = clamp(y - ay * h + dy, 8, H - h - 8);
+    const w = el.offsetWidth, h = el.offsetHeight, left = clamp(x - ax * w + dx, 8, W - w - 8);
+    let top = clamp(y - ay * h + dy, 8, H - h - 8);
+    if (clear && clear.offsetWidth && left < clear.offsetLeft + clear.offsetWidth + 5 && left + w > clear.offsetLeft - 5) top = clear.offsetTop > H / 2 ? Math.min(top, clear.offsetTop - h - 5) : Math.max(top, clear.offsetTop + clear.offsetHeight + 5);
     el.style.transform = `translate(${left.toFixed(1)}px,${top.toFixed(1)}px)`;
     if (pin) { el.style.setProperty('--x', `${clamp(pin[0] - left, 7, w - 7).toFixed(1)}px`); el.style.setProperty('--y', `${Math.max(0, pin[1] - top - h).toFixed(1)}px`); }
   };
@@ -321,15 +338,15 @@ function reach(root, again) {
     const gone = marks > .5 && inside(follow) < .4 && way[1] - way[0] < .95 && follow > -.6 && follow < 5.9 && Math.min(at[0], A[0] - at[0], at[1], A[1] - at[1]) > 14;
     const slim = A[0] < 480, lens1 = one(D.lens[0]), lens2 = one(D.lens[1]), tool1 = one([D.tool[0], D.tool[1], G.tool[0]]);       // slim: a phone, where the signs need other places
     boxOut.classList.toggle('is-slim', slim);
-    put(tags.cam, lens1, [1, 1], [16, -16], 1, A, lens1);
-    put(tags.cam2, lens2, [.5, 1], [0, -16], 1, A, lens2);
+    put(tags.cam, lens1, [1, 1], [16, -16], 1, A, lens1, flag);
+    put(tags.cam2, lens2, [.5, 1], [0, -16], 1, A, lens2, flag);
     put(tags.tool, one([D.tool[0], D.tool[1], G.tool[1]]), [1, 1], [16, -7], 1, A, tool1);
     put(tags.front, beside(way[2], way[3], slim ? .36 : .5), [1, 0], [-8, 2], marks > .5 && way[3] - way[2] > .45, A);
     put(tags.side, beside(way[1], way[0], .45), [1, 0], [-8, 2], marks > .5 && way[1] - way[0] > .45, A);
     put(tags.lost, left, [1, .5], [-9, 4], gone, A);
-    put(tags.front2, two(G.front), half, none, pose.yaw > 30 && pose.down > 50, B);
-    put(tags.tool2, tool2, [1, 1], [.04 * B[0] + 11, -.42 * B[1]], tool2[0] > 0 && tool2[0] < B[0] && tool2[1] > 0 && tool2[1] < B[1], B, [tool2[0] + .04 * B[0], tool2[1] - .02 * B[1]]);
-    put(tags.post, two(G.post), half, none, mode === 'fwd' && pose.yaw < 4, B);
+    put(tags.front2, two(G.front), half, none, pose.yaw > 30 && pose.down > 50, B, null, note);
+    put(tags.tool2, tool2, [1, 1], [.04 * B[0] + 11, -.42 * B[1]], tool2[0] > 0 && tool2[0] < B[0] && tool2[1] > 0 && tool2[1] < B[1], B, [tool2[0] + .04 * B[0], tool2[1] - .02 * B[1]], note);
+    put(tags.post, two(G.post), half, none, mode === 'fwd' && pose.yaw < 4, B, null, note);
   }
 
   // ---------------------------------------------------------------- what happens when
@@ -353,81 +370,87 @@ function reach(root, again) {
     if (from < 1) await during(ms, (u) => { still = from + (1 - from) * u; marks = u < .5 ? lit * (1 - 2 * u) : 2 * u - 1; if (u >= .5 && !stand) { stand = true; follow0(); } }, my);
     stand = true; still = marks = 1;
   }
+  const away = (name) => Math.abs(pose.yaw - D.look[name][0]) + Math.abs(pose.down - D.look[name][1]) > .01;
   async function turnTo(name, my, ms) {
     const from = { ...pose }, [yaw, down] = D.look[name];
     mode = name; press(name);
-    await during(reduce ? 0 : ms, (u) => { const e = smooth(u); pose = { yaw: from.yaw + (yaw - from.yaw) * e, down: from.down + (down - from.down) * e }; }, my);
+    await during(motion.matches || !away(name) ? 0 : ms, (u) => { const e = motion.matches ? 1 : smooth(u); pose = { yaw: from.yaw + (yaw - from.yaw) * e, down: from.down + (down - from.down) * e }; }, my);
   }
-  async function drive(my) {
-    const a = film('out'), b = film(mode), slow = setTimeout(() => { if (my === job) { busy = true; show(); } }, 250);
+  const soon = (p) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('no film')), 8000))]);
+  async function both(a, b, my, first) {                                   // the two films together, from their start or from where they are; the button says so when that takes a while
+    const slow = setTimeout(() => { if (my === job) { busy = true; show(); } }, 250);
     try {
-      await Promise.all([ready(a), ready(b)]); over(my);
-      await Promise.all([zero(a), zero(b)]); over(my);
-      laps = lastT = a.t = b.t = 0; a.fresh = b.fresh = false; a.want = b.want = true; a.v.playbackRate = b.v.playbackRate = 1;
-      await Promise.all([a.v.play(), b.v.play()]); over(my);
+      await Promise.all([ready(a, my), ready(b, my)]); over(my);
+      if (first) { await Promise.all([zero(a), zero(b)]); over(my); laps = lastT = a.t = b.t = 0; a.fresh = b.fresh = false; }
+      a.want = b.want = true; a.v.playbackRate = b.v.playbackRate = 1;
+      await soon(Promise.all([a.v.play(), b.v.play()])); over(my);
       for (const t0 = performance.now(); !(a.fresh && b.fresh) && performance.now() - t0 < 4000;) { await new Promise((r) => setTimeout(r, 10)); over(my); }
       if (!(a.fresh && b.fresh)) throw new Error('no picture');            // the still stays rather than a black picture
-    } finally { clearTimeout(slow); if (busy) { busy = false; show(); } }
+    } finally { clearTimeout(slow); if (busy && my === job) { busy = false; show(); } }
+  }
+  async function drive(my) {
+    await both(film('out'), film(mode), my, true);
     stand = false; told = true;
     await during(160, (u) => { still = 1 - u; }, my);
   }
-  const trouble = (e) => {
-    if (e.message === 'over' || e.name === 'AbortError') return;
+  const trouble = (e, my) => {                                             // my: the start it belongs to. One that was given up has no say any more
+    if (dead || my !== job || e.message === 'over') return;
     console.warn('camera viewer:', e.message);
-    for (const [n, o] of Object.entries(films)) if (o.broken) { o.v.remove(); delete films[n]; }                    // the next press looks for the file again
-    job++; want = false; rest(); show();
+    const now = ++job;
+    want = busy = false; show();
+    back(now).catch(() => {});                                             // the still comes back; the next press starts a film that broke off anew
   };
   async function play() {
-    const my = ++job;
-    want = true; show();
+    const my = ++job, on = films[mode];
+    want = true; busy = false; show();
     document.dispatchEvent(new CustomEvent('rc-play', { detail: root }));    // the full view below stops
     try {
-      if (still < 1 && !stand && films[mode]) {                            // it was only paused
-        still = 0; marks = 1;
-        films.out.want = films[mode].want = true;
-        await Promise.all([films.out.v.play(), films[mode].v.play()]);
+      if (still < 1 && !stand && on && !on.broken && !films.out.broken) {  // it was only paused, or one of the two was late
+        still = 0; marks = 1; rest();
+        await both(films.out, on, my);
         return;
       }
-      const story = telling || !told && mode === 'ang' && !reduce, to = mode === 'fwd' && !story ? 'fwd' : 'ang';
-      for (const n of ['out', to]) if (!films[n]) prime(film(n));
+      const story = (telling || !told && mode === 'ang') && !motion.matches, to = mode === 'fwd' && !story ? 'fwd' : 'ang';
+      for (const n of ['out', to]) if (!films[n] || films[n].broken) prime(film(n));
       if (story) {                                                         // the first time: facing forward, a moment to look, then outward and down
         telling = true;
         await turnTo('fwd', my, 900);
         await during(2300, () => {}, my);
         await turnTo('ang', my, 1600);
         await during(350, () => {}, my);
-        telling = false;
-      } else if (Math.abs(pose.yaw - D.look[to][0]) + Math.abs(pose.down - D.look[to][1]) > .01) await turnTo(to, my, 700);
+      } else await turnTo(to, my, 700);                                    // also when they look there already: turned by hand and back, they are still "by hand", and there is no film of that
+      telling = false;
       await drive(my);
-    } catch (e) { trouble(e); }
+    } catch (e) { trouble(e, my); }
   }
   function pause() {
     job++; want = busy = false; rest(); show();
     if (still > 0 && still < 1) { still = stand ? 1 : 0; marks = 1; wake(); }                                       // never stop halfway between the two pictures
+    if (mode !== 'own' && T.photo && away(mode)) turnTo(mode, job, 400).catch(() => {});                            // nor halfway through a turn, or the button would not say where the cameras look
   }
   async function choose(name) {                                            // the switch: always from the still moment, so that only the cameras move
     if (dead || name === mode && !telling) return;
     if (!T.photo) { mode = name; swap(name); return; }                     // still loading
     const my = ++job;
-    telling = false;
-    if (want && !films[name]) prime(film(name));
-    try { await back(my); await turnTo(name, my, 1300); if (want) await drive(my); } catch (e) { trouble(e); }
+    telling = busy = false; show();
+    if (want && (!films[name] || films[name].broken)) prime(film(name));
+    try { await back(my); await turnTo(name, my, 1300); if (want) await drive(my); } catch (e) { trouble(e, my); }
   }
   playBtn.addEventListener('click', () => (want ? pause() : play()));
-  document.addEventListener('rc-play', (e) => { if (e.detail !== root && want) pause(); });
+  document.addEventListener('rc-play', (e) => { if (e.detail !== root && want) pause(); }, { signal: off.signal });
   buttons.forEach((b) => b.addEventListener('click', () => choose(b.dataset.rcSet)));
 
   // turning the camera by hand: its picture follows the finger, the light on the ground goes along
   let drag = null;
   const LIMIT = [[-15, 100], [2, 86]];
   function byHand(dYaw, dDown) {
-    if (mode !== 'own') { const my = ++job; want = busy = telling = false; show(); mode = 'own'; press('own'); back(my, 140).catch(trouble); }
+    if (mode !== 'own') { const my = ++job; want = busy = telling = false; show(); mode = 'own'; press('own'); back(my, 140).catch((e) => trouble(e, my)); }
     pose = { yaw: clamp(pose.yaw + dYaw, ...LIMIT[0]), down: clamp(pose.down + dDown, ...LIMIT[1]) };
     wake();
   }
   own.canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button) return; drag = { x: e.clientX, y: e.clientY }; own.canvas.setPointerCapture(e.pointerId); });
   own.canvas.addEventListener('pointermove', (e) => {
-    if (!drag || !D) return;
+    if (!drag || !T.photo) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y, touch = e.pointerType === 'touch';
     if (!drag.on && (touch ? Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy) : Math.hypot(dx, dy) < 4)) return;
     const per = 2 * cover(own, ...D.half)[0] * D.half[0] / own.el.clientWidth / D.f / RAD;
@@ -437,14 +460,14 @@ function reach(root, again) {
   for (const n of ['pointerup', 'pointercancel']) own.canvas.addEventListener(n, () => { drag = null; });
   own.canvas.addEventListener('keydown', (e) => {
     const s = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key];
-    if (s && D) { e.preventDefault(); byHand(...s); }
+    if (s && T.photo) { e.preventDefault(); byHand(...s); }
   });
 
   // ---------------------------------------------------------------- start: when it comes near the screen
+  const end = () => { dead = true; job++; rest(); off.abort(); eyes.forEach((o) => o.disconnect()); Object.values(films).forEach((o) => { o.v.removeAttribute('src'); o.v.load(); }); free(); };      // nothing of it stays behind
   const lost = () => {                                                     // a phone takes the graphics away from a page that was long out of sight: the stills come back, then it starts afresh
     if (dead) return;
-    dead = true; job++; rest(); Object.values(films).forEach((o) => { o.v.removeAttribute('src'); o.v.load(); });
-    root.replaceWith(fresh);
+    end(); root.replaceWith(fresh);
     if (again < 4) setTimeout(() => reach(fresh, again + 1), 700);
   };
   for (const p of [out, own]) p.canvas.addEventListener('webglcontextlost', lost);
@@ -459,18 +482,17 @@ function reach(root, again) {
     pose = { yaw: D.look[mode][0], down: D.look[mode][1] };
     follow0();
     out.measure(); own.measure(); draw();
-    new ResizeObserver(() => { if (dead) return; out.measure(); own.measure(); draw(); }).observe(root);
-    root.classList.add('is-live');
+    if ([out, own].some((p) => p.gl.getError() && !p.gl.isContextLost())) throw new Error('the graphics refuse it');
+    const size = new ResizeObserver(() => { if (dead) return; out.measure(); own.measure(); draw(); }); size.observe(root); eyes.push(size);
+    root.classList.add('is-live'); own.canvas.tabIndex = 0; own.canvas.removeAttribute('aria-hidden');
     playBtn.hidden = !D.films; if (hint) hint.hidden = false;
     show(); document.fonts.ready.then(wake);
   }
-  new IntersectionObserver((es) => es.forEach((e) => {
-    if (dead) return;
-    seen = e.isIntersecting;
-    if (!seen) { if (want) { job++; busy = false; rest(); } return; }      // out of sight nothing runs; it goes on when it comes back
-    if (want) play();
-  }), { threshold: .15 }).observe(boxOut);
-  const near = new IntersectionObserver((es) => { if (begun || dead || !es.some((e) => e.isIntersecting)) return; begun = true; near.disconnect(); begin().catch((err) => { console.warn(err.message); if (!dead) { dead = true; plain(); } }); }, { rootMargin: '500px 0px' });
+  const sight = () => { if (dead || !want) return; if (seen && !document.hidden) play(); else { job++; busy = false; rest(); } };      // out of sight, or behind another page, nothing runs; it goes on when it comes back
+  const watch = new IntersectionObserver((es) => es.forEach((e) => { seen = e.isIntersecting; sight(); }), { threshold: .15 });
+  watch.observe(boxOut); document.addEventListener('visibilitychange', sight, { signal: off.signal });
+  const near = new IntersectionObserver((es) => { if (begun || dead || !es.some((e) => e.isIntersecting)) return; begun = true; near.disconnect(); begin().catch((err) => { console.warn('camera viewer:', err.message); if (!dead) { end(); plain(); } }); }, { rootMargin: '500px 0px' });
+  eyes.push(watch, near);
   near.observe(root);
 }
 document.querySelectorAll('[data-reach]').forEach((el) => { try { reach(el, 0); } catch (e) { console.error(e); } });

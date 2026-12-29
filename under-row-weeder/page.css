@@ -85,7 +85,7 @@
 #cameras .rc-big { grid-row: 1 / span 2; }
 #cameras .rc-out { aspect-ratio: 5 / 4; }
 #cameras .rc-lens { aspect-ratio: 16 / 10; }
-#cameras .rc-lens canvas { touch-action: pan-y; cursor: grab; }
+#cameras .rc-lens canvas { touch-action: pan-y; touch-action: pan-y pinch-zoom; cursor: grab; }
 #cameras .rc-lens canvas:active { cursor: grabbing; }
 #cameras .rc-lens canvas:focus-visible { outline: 3px solid var(--mint); outline-offset: -3px; border-radius: var(--radius-md); }
 /* the signs: a dark plate, with a line down to the thing it names; the arrows it goes with lie on the ground (reach.js) */
@@ -141,7 +141,7 @@
 #cameras .pn-h3 { margin: 0; font: 800 clamp(1.4rem, 2.4vw, 2rem)/1.15 var(--display); font-stretch: 118%; text-wrap: balance; }
 #cameras .pn-head p { margin: 0; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
 #cameras .pn-stage { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: #07100C; isolation: isolate; }
-#cameras .pn-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .4s; touch-action: pan-y; cursor: grab; }
+#cameras .pn-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .4s; touch-action: pan-y; touch-action: pan-y pinch-zoom; cursor: grab; }
 #cameras .pn.is-live .pn-stage canvas { opacity: 1; }
 #cameras .pn-stage canvas:active { cursor: grabbing; }
 #cameras .pn-stage canvas:focus-visible { outline: 3px solid var(--mint); outline-offset: -3px; border-radius: var(--radius-md); }
@@ -152,7 +152,7 @@
 #cameras .pn-map { position: absolute; z-index: 3; top: 1rem; right: 1rem; width: 30%; padding: .5rem .6rem .6rem; border: 1px solid var(--border-hi); border-radius: 16px; overflow: hidden; visibility: hidden; }
 #cameras .pn.is-live .pn-map { visibility: visible; }
 #cameras .pn-map p { position: relative; z-index: 1; margin: 0 0 .4rem; color: var(--text); font: 600 .92rem/1.3 var(--body); }
-#cameras .pn-hole { aspect-ratio: 3; border-radius: 8px; box-shadow: 0 0 0 100px rgba(7, 16, 12, .88); cursor: pointer; touch-action: pan-y; }
+#cameras .pn-hole { aspect-ratio: 3; border-radius: 8px; box-shadow: 0 0 0 100px rgba(7, 16, 12, .88); cursor: pointer; touch-action: pan-y; touch-action: pan-y pinch-zoom; }
 #cameras .pn-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1rem; }
 #cameras .pn-say { margin: 0; flex: 1 1 12rem; color: var(--text); font-size: 1.0625rem; line-height: 1.4; }
 #cameras .pn-more { font: 600 .98rem/1.2 var(--body); min-height: 44px; padding: .6rem 1.2rem; border-radius: 999px; border: 1px solid var(--border-hi); background: var(--bg-deep); color: var(--text); cursor: pointer; }
@@ -169,7 +169,7 @@
 #cameras .pn-in { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 #cameras .pn-in .pn-stage { flex: 1; min-height: 0; width: auto; display: flex; flex-direction: column; }
 #cameras .pn-in .pn-main { flex: 1; min-height: 0; width: auto; max-height: none; aspect-ratio: auto; }
-#cameras .pn-in :is(canvas, .pn-hole) { touch-action: none; }
+#cameras .pn-in :is(canvas, .pn-hole) { touch-action: none; touch-action: pinch-zoom; }
 html.pn-lock { overflow: hidden; }
 #cameras .rc-mark.is-bare { background: none; }
 @media (max-width: 54rem) {
@@ -182,6 +182,23 @@ html.pn-lock { overflow: hidden; }
 }
 @media (max-width: 54rem) and (orientation: portrait) { #cameras .pn-map { position: relative; inset: auto; width: auto; border: 0; border-radius: 0; } }      /* under the picture, not on it */
 #cameras .pn-stage:not(:has(canvas)) .pn-map { display: none; }
+/* A phone lying on its side: the picture takes the height of the screen; in full screen the buttons stand beside it (under it they would leave a strip of 57 px). */
+@media (orientation: landscape) and (max-height: 32rem) {
+  #cameras .pn-main { aspect-ratio: 16 / 9; max-height: calc(100svh - 1.5rem); }
+  #cameras .pn-dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; grid-template-rows: auto minmax(0, 1fr); gap: .6rem .9rem; padding-block: max(.6rem, env(safe-area-inset-top)) max(.6rem, env(safe-area-inset-bottom)); }
+  #cameras .pn-in { display: contents; }
+  #cameras .pn-in .pn-stage { grid-area: 1 / 1 / 3 / 2; }
+  #cameras .pn-top { grid-area: 1 / 2; justify-content: flex-end; margin: 0; }
+  #cameras .pn-top p { display: none; }
+  #cameras .pn-in .pn-bar { grid-area: 2 / 2; flex-flow: column nowrap; align-items: stretch; gap: .6rem; margin: 0; overflow-y: auto; }
+  #cameras .pn-in .rc-switch.pn-how, #cameras .pn-in .pn-spots { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; width: 100%; }
+  #cameras .pn-in .pn-how > span { grid-column: 1 / -1; margin: 0; }
+  #cameras .pn-in .pn-bar button { flex: none; padding: .5rem .4rem; font-size: .9rem; }
+  #cameras .pn-in .pn-say { flex: none; font-size: .95rem; }
+}
+@media (orientation: landscape) and (max-height: 32rem) and (max-width: 54rem) { #cameras .rc-out { width: 100%; aspect-ratio: 16 / 9; max-height: calc(100svh - 1.5rem); } }
+@media (orientation: landscape) and (max-height: 32rem) and (max-width: 48rem) { #cameras .pn-in .pn-map { display: none; } }      /* it would be 120 px wide and lie on the words "planned, not built" */
+@media (scripting: none) { #cameras .pn-map { display: none; } }      /* no room for a map that never comes */
 
 /* Astra C: #model */
 #model .wd-side + .wd-side { margin-top: clamp(2rem, 3vw, 2.75rem); border-top: 1px solid var(--border); padding-top: clamp(2rem, 3vw, 2.75rem); }
@@ -218,7 +235,7 @@ html.pn-lock { overflow: hidden; }
 #weeder .lp-still, #weeder .lp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #weeder .lp-still { object-fit: cover; }
 #weeder .lp-canvas { opacity: 0; }
-#weeder .is-live .lp-canvas { opacity: 1; touch-action: pan-y; touch-action: pan-y; transition: opacity .5s; cursor: grab; }
+#weeder .is-live .lp-canvas { opacity: 1; touch-action: pan-y; touch-action: pan-y pinch-zoom; transition: opacity .5s; cursor: grab; }
 #weeder .is-held .lp-canvas { cursor: grabbing; }
 #weeder .lp-canvas:focus-visible { outline: 2px solid var(--mint); outline-offset: -3px; border-radius: var(--radius-md); }
 #weeder .lp-wrap { position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }

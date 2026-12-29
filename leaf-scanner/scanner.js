@@ -388,8 +388,11 @@
   // a tap on a row, a number, a dot or Next writes the part into data-step, also when that part was chosen already. While the pictures
   // aren't there, it is remembered
   let fresh = !step, over = false;                                         // over: it could not be started, and hasn't been since
+  const onward = section.querySelector('[data-ps-next]'), usual = onward ? onward.textContent : '';
+  const sayNext = () => { if (onward) onward.textContent = fresh && !over ? 'See the jaw' : usual; };   // what the first Next does, see below
+  sayNext();
   new MutationObserver(() => {
-    step = Number(section.dataset.step || 0); asked = true; fresh = false;
+    step = Number(section.dataset.step || 0); asked = true; fresh = false; sayNext();
     if (live) choose(); else load();
   }).observe(section, { attributes: true, attributeFilter: ['data-step'] });
   // the first Next goes close up to the part that is marked already, the jaw; from then on it goes to the next one
@@ -400,7 +403,7 @@
   let share = 0;                                                           // how much of it is on the screen
   const greet = () => { if (share > 0.6 && live && !greeted) { greeted = true; if (!reduce && !step && !plan.length) sway = 0; } };
   function begin() {
-    live = true; over = false; az = norm([...ready.keys()][0].split('/')[1] * 360 / D.n);   // turned the way the first picture that could be read shows it
+    live = true; over = false; sayNext(); az = norm([...ready.keys()][0].split('/')[1] * 360 / D.n);   // turned the way the first picture that could be read shows it
     draw(); place(0); describe(); came();
     box.classList.add('is-live'); bar.classList.add('is-on');
     photo.setAttribute('aria-hidden', 'true'); canvas.removeAttribute('aria-hidden'); canvas.tabIndex = 0;   // the keyboard and screen readers find this now, not the picture under it
@@ -426,7 +429,7 @@
     }
     loading = false;
     if (ready.size) { begin(); return; }
-    over = true;                                                           // the picture and its numbers stay as they are; choosing a part tries once more
+    over = true; sayNext();                                                // the picture and its numbers stay as they are; choosing a part tries once more
     if (asked || thrifty()) { tell(NONE); btn.textContent = 'Try again'; btn.hidden = false; bar.classList.add('is-on'); } else bar.classList.add('is-off');   // said only to somebody who asked for it
   }
   const start = new IntersectionObserver((es) => {

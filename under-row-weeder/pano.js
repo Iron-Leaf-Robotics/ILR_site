@@ -8,7 +8,7 @@
 function pano(root, again) {
   const fresh = root.cloneNode(true), $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   const base = root.dataset.pano, other = root.dataset.panoRight;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, touch = window.matchMedia('(pointer: coarse)').matches;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)'), off = new AbortController(), eyes = [], touch = window.matchMedia('(pointer: coarse)').matches;
   const RAD = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), smooth = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }, mix = (a, b, u) => a + (b - a) * u;
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => a.map((v, i) => v - b[i]), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -142,19 +142,24 @@ function pano(root, again) {
   const films = {};                                                         // want = it should be running; fresh = it has shown a picture since the last start
   let still = 1;
   function film(name) {
-    if (films[name]) return films[name];
-    const v = document.createElement('video'), o = films[name] = { v, tex: texture(true, false), t: 0, fresh: false };
+    const had = films[name];
+    if (had && !had.broken) return had;
+    if (had) had.v.remove();
+    const v = document.createElement('video'), o = films[name] = { v, tex: had ? had.tex : texture(true, false), t: 0, fresh: false };
     v.muted = v.playsInline = v.loop = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.className = 'rc-film';
     root.prepend(v);                                                        // in the page, or an iPhone stops feeding it to the picture
     const files = (v.canPlayType('video/webm; codecs="av01.0.08M.08"') === 'probably' ? ['webm', 'mp4'] : ['mp4']).map((type) => `${name === 'left' ? `${base}/left` : other}.${type}`);
-    v.addEventListener('error', () => { if (dead) return; if (files.length) { v.src = files.shift(); prime(o); } else o.broken = true; });
+    v.addEventListener('error', () => { if (dead || films[name] !== o) return; if (files.length) { v.src = files.shift(); prime(o); } else { o.broken = true; if (o.want) trouble(new Error(`${name}: the film broke off`), run); } });
+    v.addEventListener('pause', () => { if (o.want && v.paused && !document.hidden) pause(); });                     // not by us: a phone can stop one of the two by itself. Then both stop
+    v.addEventListener('waiting', () => setTimeout(() => { if (o.want && !busy && !dead && !v.paused && v.readyState < 3) play(); }, 800));      // the line is too slow for one of them: both wait for it
     v.src = files.shift();
     const take = (t) => {                                                   // the picture and its time go together, so the rings never run ahead of what is shown
       if (v.readyState < 2 || dead) return false;
       gl.activeTexture(gl.TEXTURE0 + 7); gl.bindTexture(gl.TEXTURE_2D, o.tex);
       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.BROWSER_DEFAULT_WEBGL);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v); gl.generateMipmap(gl.TEXTURE_2D);
-      o.t = t; o.fresh = true;
+      if (!o.sound && gl.getError()) return false;                          // the graphics did not take it
+      o.sound = true; o.t = t; o.fresh = true;
       if (name === 'right') keep();
       wake();
       return true;
@@ -171,7 +176,7 @@ function pano(root, again) {
     return o;
   }
   const prime = (o) => o.v.play().then(() => { if (!o.want) o.v.pause(); }).catch(() => {});       // inside the visitor's tap: a phone loads a film only once it was asked to play
-  const ready = (o) => new Promise((ok, no) => { const t0 = performance.now(); (function look() { if (o.v.readyState >= 3) ok(); else if (dead || o.broken || performance.now() - t0 > 30000) no(new Error('no film')); else setTimeout(look, 40); })(); });
+  const ready = (o, my) => new Promise((ok, no) => { const t0 = performance.now(); (function look() { if (dead || my !== run) no(new Error('over')); else if (o.v.readyState >= 3) ok(); else if (o.broken || performance.now() - t0 > 30000) no(new Error('no film')); else setTimeout(look, 40); })(); });
   function keep() {                                                         // the left film in step with the right one: a little faster or slower, or a jump when far apart
     const a = films.right, b = films.left;
     if (!b || !b.want || b.v.paused || b.v.seeking) return;
@@ -189,7 +194,7 @@ function pano(root, again) {
     const show = p && p[0] > room && p[0] < W - room && p[1] > room && p[1] < H - room && free(left, top, left + w, top + h);
     el.style.opacity = show ? 1 : 0;
     if (!show) return;
-    taken.push([left - 6, top - 4, left + w + 6, top + h + 4]);
+    taken.push([left - 6, top - 4, left + w + 6, top + h + 4]); if (pin) taken.push([p[0] - 7, top, p[0] + 7, p[1] + 7]);
     el.style.transform = `translate(${left.toFixed(1)}px,${top.toFixed(1)}px)`;
     if (pin) { el.style.setProperty('--x', `${clamp(p[0] - left, 7, w - 7).toFixed(1)}px`); el.style.setProperty('--y', `${Math.max(0, p[1] - top - h).toFixed(1)}px`); }
   }
@@ -205,7 +210,8 @@ function pano(root, again) {
       put(el, at[i][el.at], 0, 0);
     });
   }
-  function wake() { dirty = true; if (!raf && !dead) raf = requestAnimationFrame(() => { raf = 0; if (dirty) draw(); }); }
+  let on = false;                                                            // is any of it on the screen
+  function wake() { dirty = true; if (!raf && !dead && on) raf = requestAnimationFrame(() => { raf = 0; if (dirty) draw(); }); }
   function measure() {
     const a = stage.getBoundingClientRect(), l = stage.clientLeft, t = stage.clientTop, rect = (el) => { const r = el.getBoundingClientRect(); return [r.left - a.left - l, r.top - a.top - t, r.width, r.height]; };
     const w0 = Math.max(1, stage.clientWidth), h0 = Math.max(1, stage.clientHeight);
@@ -233,7 +239,7 @@ function pano(root, again) {
       gl.uniform1i(u('strip'), S ? 1 : 0); gl.uniform4fv(u('look'), S ? [S.w, S.h, S.x, S.y] : [view.w, view.h, 0, 0]); gl.uniform4fv(u('frame'), frame ? [view.w, view.h, 0, 0] : [0, 0, 0, 0]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
-    paint(box.main); paint(box.map, stripIn(box.map[2], box.map[3]), true);
+    paint(box.main); if (box.map[2] > 0) paint(box.map, stripIn(box.map[2], box.map[3]), true);
     const x = D.lens[0][0], small = Math.min(1, W / 1000), ground = (a, y, z) => spot(wayTo([x + a, mid + y, z]));
     taken = [];
     put(tags.tool, spot(wayTo([D.tool[0], D.tool[1], D.tool[2] + .25])), 0, -40 - 26 * small, true, 26);
@@ -257,7 +263,7 @@ function pano(root, again) {
   const quiet = (e) => { if (e.message !== 'over') throw e; };
   async function go(to, ms, my) {
     const a = { ...view }, turn = ((to.yaw - a.yaw) % 360 + 540) % 360 - 180;
-    await during(reduce ? 0 : ms, (v) => { const e = smooth(v); view = close(a.yaw + turn * e, mix(a.down, to.down, e)); }, my);
+    await during(motion.matches ? 0 : ms, (v) => { const e = motion.matches ? 1 : smooth(v); view = close(a.yaw + turn * e, mix(a.down, to.down, e)); }, my);
   }
   const fills = !!dialog.showModal;                                          // an old browser can't fill the screen
   function buttons(why) {                                                   // which of them make sense now, and what the line of text says; why: a way of looking that didn't work out
@@ -266,13 +272,13 @@ function pano(root, again) {
     const t = why || (asked ? sayBox.dataset.phone : touch ? sayBox.dataset.touch : sayBox.dataset.mouse);
     if (sayBox.textContent !== t) sayBox.textContent = t;
   }
-  function lookAt(yaw, down, ms = 900) { const my = ++job; glide = 0; touring = false; busyView = true; go({ yaw, down: clamp(down, LOW, HIGH) }, ms, my).catch(quiet).finally(() => { if (my === job) busyView = false; }); }
+  function lookAt(yaw, down, ms = 900) { if (!view) return; const my = ++job; glide = 0; touring = false; busyView = true; go({ yaw, down: clamp(down, LOW, HIGH) }, ms, my).catch(quiet).finally(() => { if (my === job) busyView = false; }); }
 
   // by hand
   let drag = null;
   const per = () => 2 * view.w / W / RAD, place = (e, el) => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };      // per: degrees for one pixel, in the middle of the picture
   function turn(dx, dy) {
-    if (sensing) heading -= dx * per();
+    if (sensing) heading += dx * per();                                     // the picture goes with the finger, as it does without the phone
     else view = close(view.yaw - dx * per() / Math.max(.4, Math.cos(view.down * RAD)), clamp(view.down - dy * per(), LOW, HIGH));
     wake();
   }
@@ -292,16 +298,26 @@ function pano(root, again) {
     const d = drag; drag = null;
     if (!d) return;
     if (!d.on) { if (!sensing) { const p = aim(...place(e, main)); lookAt(p.yaw, p.down); } return; }      // a tap: look there
-    if (reduce || performance.now() - d.t > 80 || Math.hypot(...d.v) < .05) return;
+    if (motion.matches || performance.now() - d.t > 80 || Math.hypot(...d.v) < .05) return;
     let [vx, vy] = d.v, last = performance.now();                           // it runs on a little
     const my = glide = Math.random();
     (function run(now) { const dt = Math.min(40, now - last); last = now; if (glide !== my || dead) return; turn(vx * dt, vy * dt); vx *= Math.exp(-dt / 260); vy *= Math.exp(-dt / 260); if (Math.hypot(vx, vy) > .01) requestAnimationFrame(run); })(last);
   });
-  let onMap = false;
+  let held = null;                                                          // the small picture: a tap or a drag looks there; there too a finger moving up or down scrolls the page
   const jump = (e, ms) => { const p = onStrip(stripIn(box.map[2], box.map[3]), ...place(e, hole)); if (sensing) { heading += view.yaw - p.yaw; return; } lookAt(p.yaw, p.down, ms); };
-  hole.addEventListener('pointerdown', (e) => { if (!view) return; e.preventDefault(); onMap = true; hole.setPointerCapture(e.pointerId); jump(e, 500); });
-  hole.addEventListener('pointermove', (e) => { if (onMap && (e.movementX || e.movementY)) jump(e, 0); });
-  for (const n of ['pointerup', 'pointercancel']) hole.addEventListener(n, () => { onMap = false; });
+  hole.addEventListener('pointerdown', (e) => {
+    if (!view || e.pointerType === 'mouse' && e.button) return;
+    e.preventDefault(); held = { x: e.clientX, y: e.clientY, on: e.pointerType === 'mouse' }; hole.setPointerCapture(e.pointerId);
+    if (held.on) jump(e, 500);
+  });
+  hole.addEventListener('pointermove', (e) => {
+    if (!held) return;
+    const dx = e.clientX - held.x, dy = e.clientY - held.y;
+    if (held.on ? !dx && !dy : dialog.open ? Math.hypot(dx, dy) < 4 : Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+    held = { x: e.clientX, y: e.clientY, on: true }; jump(e, 0);
+  });
+  hole.addEventListener('pointerup', (e) => { if (held && !held.on) jump(e, 500); held = null; });
+  hole.addEventListener('pointercancel', () => { held = null; });
   canvas.addEventListener('pointercancel', () => { drag = null; });
   canvas.addEventListener('keydown', (e) => {
     const s = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[e.key];
@@ -320,7 +336,7 @@ function pano(root, again) {
     const X = [ca * cg - sa * sb * sg, sa * cg + ca * sb * sg, -cb * sg], Y = [-sa * cb, ca * cb, sb], Z = [ca * sg + sa * sb * cg, sa * sg - ca * sb * cg, cb * cg];      // the phone's own right, top and front, seen from the ground (east, north, up)
     const f = Z.map((v) => -v), r = X.map((v, i) => v * Math.cos(o) - Y[i] * Math.sin(o)), up = X.map((v, i) => v * Math.sin(o) + Y[i] * Math.cos(o));
     if (mark) { const g = Math.abs(f[2]) > .94 ? up : f; heading = Math.atan2(g[0], g[1]) / RAD; mark = false; }
-    if (busyView) return;
+    if (busyView || !on) return;
     const h = heading * RAD, here = (v) => [v[0] * Math.sin(h) + v[1] * Math.cos(h), -v[0] * Math.cos(h) + v[1] * Math.sin(h), v[2]];
     const E = [here(r), here(up), here(f)];
     view = { ...close(Math.atan2(-E[2][1], E[2][0]) / RAD, -Math.asin(clamp(E[2][2], -1, 1)) / RAD), E };
@@ -328,7 +344,8 @@ function pano(root, again) {
   }
   async function startSensing() {                                           // called first thing in the tap: an iPhone asks for permission here
     if (asked) return;
-    try { if (typeof DeviceOrientationEvent.requestPermission === 'function' && await DeviceOrientationEvent.requestPermission() !== 'granted') throw 0; } catch { buttons(sayBox.dataset.denied); return; }
+    try { if (typeof DeviceOrientationEvent.requestPermission === 'function' && await DeviceOrientationEvent.requestPermission() !== 'granted') throw 0; } catch { if (!dead) buttons(sayBox.dataset.denied); return; }
+    if (asked || dead) return;                                              // while the phone was asking
     asked = true; window.addEventListener('deviceorientation', onPhone); buttons();
     setTimeout(() => { if (asked && !sensing && !dead) stopSensing(sayBox.dataset.none); }, 2000);      // a tablet or an older phone may have nothing to tell
   }
@@ -338,7 +355,8 @@ function pano(root, again) {
   function open() { if (dialog.open) return; $('[data-pn-in]').append(stage, bar); dialog.showModal(); document.documentElement.classList.add('pn-lock'); buttons(); fit(); }
   dialog.addEventListener('close', () => {
     home.append(stage, bar); document.documentElement.classList.remove('pn-lock');
-    buttons(); fit();
+    if (dead) return;
+    buttons(); fit(); fullBtn.focus({ preventScroll: true });
   });
   $('[data-pn-close]').addEventListener('click', () => dialog.close());
   function fit() { if (!view) return; measure(); const E = view.E; view = close(view.yaw, view.down); if (E) view.E = E; draw(); }      // the stage has a new size: the same view in it
@@ -347,29 +365,31 @@ function pano(root, again) {
   let want = false, busy = false, seen = false, begun = false, touring = false, toured = false, run = 0, calm = 0;
   const show = () => { playBtn.textContent = !want ? 'Play the render' : busy ? 'Starting…' : 'Pause'; playBtn.classList.toggle('is-on', want && !busy); playBtn.classList.toggle('is-wait', want && busy); if (view) { around(); wake(); } };
   const rest = () => Object.values(films).forEach((o) => { o.want = false; o.v.pause(); });
+  const soon = (p) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('no film')), 8000))]);
   async function play() {
     const my = ++run;
-    want = true; show();
+    want = true; busy = false; rest(); show();
     document.dispatchEvent(new CustomEvent('rc-play', { detail: root }));    // the viewer above stops
     const two = [film('right'), film('left')], slow = setTimeout(() => { if (my === run) { busy = true; show(); } }, 250), gone = () => { if (my !== run || dead) throw new Error('over'); };
     try {
-      two.forEach((o) => { o.want = true; if (still > 0) o.fresh = false; prime(o); });
-      await Promise.all(two.map(ready)); gone();
+      two.forEach((o) => { if (still > 0) o.fresh = false; if (o.v.readyState < 3) prime(o); });      // neither runs before both can
+      await Promise.all(two.map((o) => ready(o, my))); gone();
       if (still > 0) two.forEach((o) => { if (o.v.currentTime > .3) o.v.currentTime = 0; });
-      await Promise.all(two.map((o) => o.v.play())); gone();
+      two.forEach((o) => { o.want = true; });
+      await soon(Promise.all(two.map((o) => o.v.play()))); gone();
       for (const t0 = performance.now(); !two.every((o) => o.fresh) && performance.now() - t0 < 4000;) { await new Promise((r) => setTimeout(r, 10)); gone(); }
       if (!two.every((o) => o.fresh)) throw new Error('no picture');         // the still stays rather than a black picture
       clearTimeout(slow); busy = false; show();
       const from = still, t0 = performance.now();
       while (still > 0) { still = Math.max(0, from - (performance.now() - t0) / 180); wake(); await new Promise((r) => requestAnimationFrame(r)); gone(); }
-      if (!toured && !reduce && !sensing && job === calm) tour().catch(quiet);
-    } catch (e) {
-      clearTimeout(slow);
-      if (e.message === 'over' || e.name === 'AbortError') return;
-      console.warn('full view:', e.message);
-      for (const [n, o] of Object.entries(films)) if (o.broken) { o.v.remove(); delete films[n]; }                    // the next press looks for the file again
-      run++; want = busy = false; rest(); still = 1; wake(); show();
-    }
+      if (!toured && !motion.matches && !sensing && job === calm) tour().catch(quiet);
+    } catch (e) { clearTimeout(slow); trouble(e, my); }
+  }
+  function trouble(e, my) {                                                 // my: the start it belongs to. One that was given up has no say any more
+    if (dead || my !== run || e.message === 'over') return;
+    console.warn('full view:', e.message);
+    run++; want = busy = false; if (touring) { job++; touring = false; }
+    rest(); still = 1; wake(); show();                                      // the still comes back; the next press starts a film that broke off anew
   }
   async function tour() {                                                   // the first time, if nobody has touched it yet: along the row on the right back to the tool, and round by the left row to the front again
     const my = ++job;
@@ -385,7 +405,7 @@ function pano(root, again) {
   }
   function pause() { run++; want = busy = false; if (touring) { job++; touring = false; } rest(); if (still > 0 && still < 1) { still = 0; wake(); } show(); }
   playBtn.addEventListener('click', () => (want ? pause() : play()));
-  document.addEventListener('rc-play', (e) => { if (e.detail !== root && want) pause(); });
+  document.addEventListener('rc-play', (e) => { if (e.detail !== root && want) pause(); }, { signal: off.signal });
   ways.forEach((el) => el.addEventListener('click', () => (el.dataset.pnWay === 'phone' ? startSensing() : stopSensing())));
   views.forEach((el) => el.addEventListener('click', () => { const v = VIEWS[el.dataset.pnView](); lookAt(v.yaw, v.down); }));
   aheadBtn.addEventListener('click', () => { mark = true; });
@@ -394,12 +414,16 @@ function pano(root, again) {
   // ---------------------------------------------------------------- start: when it comes near the screen
   canvas.addEventListener('webglcontextlost', () => {                       // a phone takes the graphics away from a page that was long out of sight: the still comes back, then it starts afresh
     if (dead) return;
-    dead = true; job++; run++; rest(); stopSensing(); if (dialog.open) dialog.close();
+    end(); root.replaceWith(fresh);
+    if (again < 4) setTimeout(() => startPano(fresh, again + 1), 700);
+  });
+  function end() {                                                          // nothing of it stays behind
+    stopSensing(); dead = true; job++; run++; rest(); off.abort(); eyes.forEach((o) => o.disconnect());
+    if (dialog.open) dialog.close();
     document.documentElement.classList.remove('pn-lock');
     Object.values(films).forEach((o) => { o.v.removeAttribute('src'); o.v.load(); });
-    root.replaceWith(fresh);
-    if (again < 4) setTimeout(() => pano(fresh, again + 1), 700);
-  });
+    const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
+  }
   async function begin() {
     D = await (await fetch(root.dataset.panoScene)).json();
     mid = (D.lens[0][1] + D.lens[1][1]) / 2; half = (D.lens[1][1] - D.lens[0][1]) / 2; tall = D.lens[0][2] - D.soil;
@@ -408,16 +432,28 @@ function pano(root, again) {
     if (dead) return;
     T = { stillL, stillR, shade };
     buttons(); measure(); view = close(0, AHEAD().down); draw();
-    new ResizeObserver(() => { if (!dead) fit(); }).observe(stage);
-    root.classList.add('is-live'); bar.hidden = playBtn.hidden = false; show(); document.fonts.ready.then(wake);
+    if (gl.getError() && !gl.isContextLost()) throw new Error('the graphics refuse it');
+    const size = new ResizeObserver(() => { if (!dead) fit(); }); size.observe(stage); eyes.push(size);
+    root.classList.add('is-live'); canvas.tabIndex = 0; canvas.removeAttribute('aria-hidden'); bar.hidden = playBtn.hidden = false; show(); document.fonts.ready.then(wake);
   }
-  new IntersectionObserver((es) => es.forEach((e) => {
+  let part = 0;                                                             // how much of the stage is on the screen
+  function sight() {
+    const was = seen;
+    on = part > 0 && !document.hidden; seen = part >= .15 && !document.hidden;
     if (dead) return;
-    seen = e.isIntersecting;
-    if (!seen) { if (want) { run++; busy = false; rest(); } return; }        // out of sight nothing runs; it goes on when it comes back
-    if (want) play();
-  }), { threshold: .15 }).observe(stage);
-  const near = new IntersectionObserver((es) => { if (begun || dead || !es.some((e) => e.isIntersecting)) return; begun = true; near.disconnect(); begin().catch((err) => { console.warn(err.message); if (!dead) { dead = true; canvas.remove(); } }); }, { rootMargin: '500px 0px' });
+    if (on && dirty) wake();
+    if (seen && !was && want) play();
+    if (seen || !was) return;
+    glide = 0;                                                              // out of sight, or behind another page, nothing runs and nothing is drawn; it goes on when it comes back
+    if (touring) { job++; touring = toured = false; calm = job; }
+    if (want) { run++; busy = false; rest(); }
+  }
+  const watch = new IntersectionObserver((es) => { const e = es[es.length - 1]; part = e.isIntersecting ? e.intersectionRatio : 0; sight(); }, { threshold: [0, .15] });
+  watch.observe(stage); document.addEventListener('visibilitychange', sight, { signal: off.signal });
+  motion.addEventListener('change', () => { if (!motion.matches) return; glide = 0; if (touring) { job++; touring = false; } }, { signal: off.signal });      // from now on nothing moves by itself
+  const near = new IntersectionObserver((es) => { if (begun || dead || !es.some((e) => e.isIntersecting)) return; begun = true; near.disconnect(); begin().catch((err) => { console.warn('full view:', err.message); if (!dead) { end(); canvas.remove(); } }); }, { rootMargin: '500px 0px' });
+  eyes.push(watch, near);
   near.observe(root);
 }
-document.querySelectorAll('[data-pano]').forEach((el) => { try { pano(el, 0); } catch (e) { console.error(e); } });
+const startPano = (el, again) => { try { pano(el, again); } catch (e) { console.warn('full view:', e.message); el.querySelectorAll('canvas').forEach((c) => c.remove()); } };      // graphics that can't do it: the still stays
+document.querySelectorAll('[data-pano]').forEach((el) => startPano(el, 0));
