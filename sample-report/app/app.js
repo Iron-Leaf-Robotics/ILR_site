@@ -838,6 +838,7 @@ function spotCard(entry) {
   const image = imageFor(entry.observation);
   if (image) {
     const img = node('img');
+    img.loading = 'lazy';
     img.src = image;
     img.alt = `${spotName(entry.mound, entry.observation.visit_id)}`;
     button.append(img);
@@ -1132,6 +1133,7 @@ function comparePhotoTile(mound, visitId, open) {
   button.dataset.reviewed = String(media.kind === 'reviewed');
   if (media.image) {
     const img = node('img');
+    img.loading = 'lazy';
     img.src = media.image.thumb || media.image.src;
     img.alt = `Mound ${mound.number} on ${visitDate(visitId, true)}`;
     button.append(img);
