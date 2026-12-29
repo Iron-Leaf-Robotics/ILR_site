@@ -118,8 +118,11 @@
   #what .what-more svg { width: 1.3rem; height: 1.3rem; color: var(--mint); flex: none; }
   #what .what-more:hover { color: var(--mint); }
   #what .sees-media { position: relative; overflow: visible; border: 0; border-radius: 0; aspect-ratio: 16 / 9; }
-  #what .sees-media > :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #what .sees-media > :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #what [data-keep-still] > video[aria-hidden="true"] { opacity: 0; }
+  #what .what-key { position: absolute; right: .75rem; bottom: .75rem; z-index: 2; pointer-events: none; display: flex; align-items: center; gap: .4rem; padding: .3rem .65rem; border-radius: 999px; background: rgba(7, 16, 12, .82); color: var(--text); font: 500 .7rem/1.4 var(--mono); letter-spacing: .04em; }
+  #what .what-key i { width: .55rem; height: .55rem; border-radius: 50%; background: #b48cff; }
+  #what .what-key i.c { margin-left: .35rem; background: #7ff0c0; }
   #what .what-tag { position: absolute; left: .75rem; top: .75rem; z-index: 2; pointer-events: none; padding: .3rem .6rem; border-radius: 999px; background: rgba(7, 16, 12, .82); color: var(--text); font: 500 .7rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
   #what .what-status { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; min-height: 3.75rem; padding-block: .5rem; }
   #what .video-toggle { position: relative; inset: auto; margin: 0 -.2rem 0 auto; background: var(--card); border-color: var(--border-hi); }
@@ -646,21 +649,22 @@
         <li class="what-card reveal" style="--i:1">
           <h3><a class="what-more" href="/under-row-weeder/">Under-row weeder <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
           <div class="sees-media" data-clip="home-tile-weeder" data-keep-still>
-            <img src="/assets/media/home-tiles/weeder-720.webp" srcset="/assets/media/home-tiles/weeder-720.webp 720w, /assets/media/home-tiles/weeder-1280.webp 1280w" sizes="auto, (max-width: 37.5rem) calc(100vw - 2.1rem), (max-width: 58rem) calc(100vw - 4rem), (max-width: 79rem) calc((100vw - 7.8rem) / 3), 380px" width="1280" height="720" loading="lazy" alt="Illustration: an under-row weeding tool close up in evening light, with green rings round the next two trunks and a post down the row, and a line for the tool's way around them">
+            <img src="/assets/media/home-tiles/weeder-scan-720.webp" srcset="/assets/media/home-tiles/weeder-scan-720.webp 720w, /assets/media/home-tiles/weeder-scan-1280.webp 1280w" sizes="auto, (max-width: 37.5rem) calc(100vw - 2.1rem), (max-width: 58rem) calc(100vw - 4rem), (max-width: 79rem) calc((100vw - 7.8rem) / 3), 380px" width="1280" height="720" loading="lazy" alt="Illustration: seen from behind an under-row weeding tool on a tractor. Beside it the vine row is in evening light; further on it is dark, and the planned sensor kit's purple LiDAR beam turns the vines, a post and the ground into dots. Green outlines from its cameras mark the next trunks.">
             <span class="what-tag">Illustration</span>
+            <span class="what-key" aria-hidden="true"><i></i>LiDAR<i class="c"></i>Cameras</span>
           </div>
           <div class="body">
             <div class="what-status" data-clip-control><span class="chip amber"><span class="dot"></span>In development</span></div>
             <p>A tractor-mounted, vision-guided under-row weeding kit, in development. First grower pilots are planned for spring 2027.</p>
             <div class="caption">
-              <p class="cap">Planned kit, not built yet; its vision model is in training. Rings: trunks and posts it would pick out. Line: the path the tool would take.</p>
+              <p class="cap">Planned kit, not built yet; its vision model is in training. Purple: trunks and posts the LiDAR would pick out down the row. Green: the cameras would follow each one until the tool is past it.</p>
             </div>
           </div>
         </li>
         <li class="what-card reveal" style="--i:2">
           <h3><a class="what-more" href="/leaf-scanner/">Leaf scanner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
           <div class="sees-media" data-clip="home-tile-leaf" data-keep-still>
-            <img src="/assets/media/home-tiles/leaf-720.webp" srcset="/assets/media/home-tiles/leaf-720.webp 720w, /assets/media/home-tiles/leaf-1280.webp 1280w" sizes="auto, (max-width: 37.5rem) calc(100vw - 2.1rem), (max-width: 58rem) calc(100vw - 4rem), (max-width: 79rem) calc((100vw - 7.8rem) / 3), 380px" width="1280" height="720" loading="lazy" alt="Illustration: the planned leaf scanner closed on a vine leaf in evening light, its handle running out of the picture and its case see-through, with blue light on the leaf">
+            <img src="/assets/media/home-tiles/leaf-blade-720.webp" srcset="/assets/media/home-tiles/leaf-blade-720.webp 720w, /assets/media/home-tiles/leaf-blade-1280.webp 1280w" sizes="auto, (max-width: 37.5rem) calc(100vw - 2.1rem), (max-width: 58rem) calc(100vw - 4rem), (max-width: 79rem) calc((100vw - 7.8rem) / 3), 380px" width="1280" height="720" loading="lazy" alt="Illustration: the planned leaf scanner closed on a vine leaf in evening light, its case see-through, shining blue light on the leaf between two of its big veins">
             <span class="what-tag">Illustration</span>
           </div>
           <div class="body">
