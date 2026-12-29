@@ -1,5 +1,4 @@
 /* Astra C: page-wide */
-html.wcv-lock, html.wcv-lock body { overflow: hidden; }
 #main.page-top { padding-top: calc(var(--nav-h) + clamp(2rem, 4.5vw, 4rem)); }
 #weeder .wd-block { margin-top: clamp(2.5rem, 5vw, 4.5rem); padding: clamp(2.5rem, 5vw, 4.5rem) 0 0; border-top: 1px solid var(--border); }
 #weeder .eyebrow { margin: 0 0 .85rem; }
@@ -53,66 +52,153 @@ html.wcv-lock, html.wcv-lock body { overflow: hidden; }
 #how .lead strong { display: block; text-wrap: balance; }
 #how .wd-how { align-items: start; }
 #how .wd-vwrap { position: relative; }
-#how .wd-play { left: .8rem; bottom: 1.75rem; }
+/* The render's button sits under the picture on phones, where it can't cover the tool, and turns into Pause (2026-12-24). */
+#how .wd-play { position: static; display: block; margin-top: .75rem; }
+#how .wd-play[hidden] { display: none; }
+#how .wd-play.is-wait { opacity: .72; cursor: progress; }
 @media (min-width: 36rem) {
-  #how .wd-play { left: auto; right: .8rem; bottom: .8rem; }
+  #how .wd-play { position: absolute; margin: 0; right: .8rem; bottom: .8rem; }
 }
-#how .wd-steps { padding: 0; list-style: none; margin: 0; }
-#how .wd-steps li + li { margin-top: clamp(1.1rem, 2vw, 1.8rem); padding-top: clamp(1.1rem, 2vw, 1.8rem); border-top: 1px solid var(--border); }
-#how .k { color: var(--mint); font: 500 .9rem var(--mono); margin-right: .75rem; }
-#how h3 { display: inline; font-size: clamp(1.2rem, 1.65vw, 1.4rem); font-stretch: 115%; }
-#how .wd-steps p { margin: .45rem 0 0; font-size: clamp(1.0625rem, 1.25vw, 1.125rem); color: var(--muted); line-height: 1.5; text-wrap: pretty; }
+@media (min-width: 36rem) and (hover: hover) { #how .wd-vwrap:not(:hover) .wd-play.is-on:not(:focus-visible) { opacity: 0; } }
+@media (max-width: 35.99rem) { #how .wd-video { aspect-ratio: 5 / 4; object-fit: cover; object-position: 55% 50%; } }
+:is(#how, #why) .wd-steps { padding: 0; list-style: none; margin: 0; }
+:is(#how, #why) .wd-steps li + li { margin-top: clamp(1.1rem, 2vw, 1.8rem); padding-top: clamp(1.1rem, 2vw, 1.8rem); border-top: 1px solid var(--border); }
+:is(#how, #why) .k { color: var(--mint); font: 500 .9rem var(--mono); margin-right: .75rem; }
+:is(#how, #why) .wd-steps h3 { display: inline; font-size: clamp(1.2rem, 1.65vw, 1.4rem); font-stretch: 115%; }
+:is(#how, #why) .wd-steps p { margin: .45rem 0 0; font-size: clamp(1.0625rem, 1.25vw, 1.125rem); color: var(--muted); line-height: 1.5; text-wrap: pretty; }
 @media (min-width: 54.01rem) {
   #how .wd-how { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
 }
 
-/* Astra C: #cameras */
-#cameras .wcv { --wcv-h: min(56vh, max(16rem, 46vw)); }
-#cameras .wcv [hidden] { display: none !important; }
-#cameras .wcv-card {
-  display: block; width: 100%; padding: 0; background: #000; cursor: pointer;
-  border: 1px solid var(--border-hi); border-radius: var(--radius-md); overflow: hidden;
-  font: inherit; text-align: left; color: var(--text);
+/* What the angled cameras cover: the tractor from ahead with the ground its cameras see lit up, and the right camera's own
+   picture beside it. The stills lie under the canvases until reach.js has drawn them. */
+#cameras .rc { display: grid; gap: .9rem 1rem; grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+#cameras .rc [hidden] { display: none !important; }
+#cameras .rc-fig { margin: 0; }
+#cameras .rc-fig figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin: 0 0 .45rem; color: var(--text); font: 600 1rem/1.3 var(--body); }
+#cameras .rc-hint { color: var(--muted); font-weight: 400; font-size: .92rem; white-space: nowrap; }
+#cameras .rc-pane { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-deep); isolation: isolate; }
+#cameras .rc-pane :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+#cameras .rc-pane canvas { opacity: 0; transition: opacity .4s; }
+#cameras .rc.is-live .rc-pane canvas { opacity: 1; }
+#cameras .rc-film { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: .01; pointer-events: none; }   /* in the page, or an iPhone stops feeding it to the picture */
+#cameras .rc-big { grid-row: 1 / span 2; }
+#cameras .rc-out { aspect-ratio: 5 / 4; }
+#cameras .rc-lens { aspect-ratio: 16 / 10; }
+#cameras .rc-lens canvas { touch-action: pan-y; touch-action: pan-y pinch-zoom; cursor: grab; }
+#cameras .rc-lens canvas:active { cursor: grabbing; }
+#cameras .rc-lens canvas:focus-visible { outline: 3px solid var(--mint); outline-offset: -3px; border-radius: var(--radius-md); }
+/* the signs: a dark plate, with a line down to the thing it names; the arrows it goes with lie on the ground (reach.js) */
+#cameras .rc-mark { position: absolute; left: 0; top: 0; z-index: 2; padding: .14rem .5rem .18rem; border-radius: 6px; background: rgba(7, 16, 12, .84); color: var(--text); font: 600 .82rem/1.25 var(--body); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s; will-change: transform; }
+#cameras .rc-mark.is-tool { color: #FFD36B; }
+#cameras .rc-mark.is-way { font-weight: 700; font-size: .92rem; }
+#cameras .rc-lens .rc-mark.is-way { display: inline-flex; align-items: center; gap: .45rem; }
+#cameras .is-slim [data-rc-tag="side"] span { display: block; }      /* two lines, or it lies on its own arrow */
+#cameras .rc-mark.is-pin::after { content: ""; position: absolute; left: calc(var(--x, 50%) - 1px); top: 100%; width: 2px; height: var(--y, 0); background: currentColor; }
+#cameras .rc-mark.is-pin::before { content: ""; position: absolute; left: calc(var(--x, 50%) - 4px); top: calc(100% + var(--y, 0px) - 4px); width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px rgba(7, 16, 12, .7); }
+#cameras .rc-mark svg { width: 20px; height: 12px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transform: rotate(215deg); }      /* along the row, as it lies in the camera's picture */
+#cameras .rc-small { top: auto; bottom: .55rem; left: .55rem; }
+#cameras .rc-side { display: flex; flex-direction: column; gap: .9rem; align-items: flex-start; justify-content: center; }
+#cameras .rc-switch { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .45rem .5rem; }
+#cameras .rc-switch > span { margin-right: .2rem; color: var(--text); font: 600 1rem/1.3 var(--body); }
+#cameras .rc-switch button { font: 600 .98rem/1.2 var(--body); min-height: 44px; padding: .6rem 1.2rem; border-radius: 999px; border: 1px solid var(--border-hi); background: var(--bg-deep); color: var(--text); cursor: pointer; }
+#cameras .rc-switch button:hover { border-color: var(--mint); }
+#cameras .rc-switch button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+#cameras .rc-switch button[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: var(--bg-deep); }
+#cameras .rc-play { z-index: 4; left: .8rem; bottom: .8rem; border: 1px solid transparent; transition: opacity .25s; }
+#cameras .rc-play.is-wait { opacity: .75; cursor: progress; }
+#cameras .rc-play.is-on { background: rgba(7, 16, 12, .86); color: var(--text); border-color: var(--border-hi); }
+@media (hover: hover) { #cameras .rc-out:not(:hover) .rc-play.is-on:not(:focus-visible) { opacity: 0; } }
+#cameras .rc-say { margin: 0; color: var(--text); font-size: 1.0625rem; line-height: 1.5; max-width: 46ch; min-height: 3em; text-wrap: pretty; }
+@media (max-width: 54rem) {
+  #cameras .rc { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: .7rem; }
+  #cameras .rc-side { display: contents; }
+  #cameras .rc-big { grid-row: auto; order: 0; } #cameras .rc-switch { order: 1; width: 100%; } #cameras .rc-own { order: 2; } #cameras .rc-say { order: 3; min-height: 4.5em; }   /* the switch between the two pictures it changes; room for three lines, so that nothing jumps */
+  #cameras .rc-switch button { flex: 1; padding-inline: .5rem; }
+  #cameras .rc-switch > span { flex: 0 0 100%; margin: 0; }
+  #cameras .rc-out { aspect-ratio: 1 / 1; }
 }
-#cameras .wcv-card .wd-concept { position: static; display: inline-block; margin: .75rem 0 .65rem .75rem; }
-#cameras .wcv-card img { width: 100%; height: auto; }
-#cameras .wcv-actions {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 1rem 1.25rem; background: var(--card); line-height: 1.45;
+/* Where there is room: one big picture, no taller than the screen, with the camera's own picture set into its upper right corner:
+   there it covers neither the row nor the ground beside the tractor. */
+@media (min-width: 72rem) {
+  #cameras .rc { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 1rem; }
+  #cameras .rc-big, #cameras .rc-own { grid-area: 1 / 1; }
+  #cameras .rc-out { width: 100%; aspect-ratio: 16 / 10; max-height: max(34rem, 100svh - 12rem); }
+  #cameras .rc-out .rc-still { object-position: 50% 32%; }
+  #cameras .rc-own { place-self: start end; z-index: 5; width: 30%; margin: 2.75rem 1rem 0 0; padding: .55rem .6rem .6rem; border-radius: 16px; background: rgba(7, 16, 12, .88); }
+  #cameras .rc-side { flex-direction: row; align-items: center; justify-content: flex-start; gap: 1.6rem; }
+  #cameras .rc-switch { flex: none; }
+  #cameras .rc-say { max-width: none; min-height: 0; }
+  #cameras .rc-small { display: none; }
 }
-#cameras .wcv-actions > :first-child { max-width: 40rem; text-wrap: balance; color: var(--muted); }
-#cameras .wcv-open { flex: none; min-height: 44px; font-family: var(--body); }
-#cameras .wcv-card:hover .wcv-open { background: var(--mint-hi); }
-#cameras .wcv-card:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
-@media (max-width: 42rem) {
-  #cameras .wcv-actions { flex-direction: column; padding: 1rem; font-size: 1rem; }
-  #cameras .wcv-open { align-self: stretch; }
+@media (min-width: 72rem) and (max-height: 50rem) { #cameras .rc-out .rc-still { object-position: 50% 50%; } }
+
+/* The full view of the cameras: both cameras' pictures joined into one (pano.js). One canvas lies under the whole stage and paints the main picture and, in the hole of the small plate, the map.
+   A still lies in the main picture until the canvas is drawn. */
+#cameras .pn { margin-top: clamp(2.6rem, 5vw, 4rem); }
+#cameras .pn [hidden] { display: none !important; }
+#cameras .pn-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 2.5rem; align-items: end; margin-bottom: 1.1rem; }
+#cameras .pn-h3 { margin: 0; font: 800 clamp(1.4rem, 2.4vw, 2rem)/1.15 var(--display); font-stretch: 118%; text-wrap: balance; }
+#cameras .pn-head p { margin: 0; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
+#cameras .pn-stage { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: #07100C; isolation: isolate; }
+#cameras .pn-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .4s; touch-action: pan-y; touch-action: pan-y pinch-zoom; cursor: grab; }
+#cameras .pn.is-live .pn-stage canvas { opacity: 1; }
+#cameras .pn-stage canvas:active { cursor: grabbing; }
+#cameras .pn-stage canvas:focus-visible { outline: 3px solid var(--mint); outline-offset: -3px; border-radius: var(--radius-md); }
+#cameras .pn-main { position: relative; overflow: hidden; pointer-events: none; width: 100%; aspect-ratio: 16 / 9; max-height: max(32rem, 100svh - 11rem); }      /* no taller than the screen */
+#cameras .pn-main button { pointer-events: auto; }
+#cameras .pn-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+#cameras .pn.is-live .pn-still { visibility: hidden; transition: visibility 0s .45s; }      /* it stays until the live picture is all there, or the view would go dark for a moment */
+#cameras .pn-map { position: absolute; z-index: 3; top: 1rem; right: 1rem; width: 30%; padding: .5rem .6rem .6rem; border: 1px solid var(--border-hi); border-radius: 16px; overflow: hidden; visibility: hidden; }
+#cameras .pn.is-live .pn-map { visibility: visible; }
+#cameras .pn-map p { position: relative; z-index: 1; margin: 0 0 .4rem; color: var(--text); font: 600 .92rem/1.3 var(--body); }
+#cameras .pn-hole { aspect-ratio: 3; border-radius: 8px; box-shadow: 0 0 0 100px rgba(7, 16, 12, .88); cursor: pointer; touch-action: pan-y; touch-action: pan-y pinch-zoom; }
+#cameras .pn-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1rem; }
+#cameras .pn-say { margin: 0; flex: 1 1 12rem; color: var(--text); font-size: 1.0625rem; line-height: 1.4; }
+#cameras .pn-more { font: 600 .98rem/1.2 var(--body); min-height: 44px; padding: .6rem 1.2rem; border-radius: 999px; border: 1px solid var(--border-hi); background: var(--bg-deep); color: var(--text); cursor: pointer; }
+#cameras .pn-more:hover { border-color: var(--mint); }
+#cameras .pn-more[aria-pressed="true"] { border-color: var(--mint); color: var(--mint); }
+#cameras .pn-spots { display: flex; flex-wrap: wrap; gap: .5rem; }
+#cameras .pn-more:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+@media (hover: hover) { #cameras .pn-stage:not(:hover) .rc-play.is-on:not(:focus-visible) { opacity: 0; } }
+#cameras .pn-dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; box-sizing: border-box; background: var(--bg-deep); color: var(--text); padding: max(.8rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
+#cameras .pn-dialog[open] { display: flex; flex-direction: column; }
+#cameras .pn-dialog::backdrop { background: var(--bg-deep); }
+#cameras .pn-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
+#cameras .pn-top p { margin: 0; font: 700 clamp(1.05rem, 2vw, 1.35rem) var(--display); }
+#cameras .pn-in { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#cameras .pn-in .pn-stage { flex: 1; min-height: 0; width: auto; display: flex; flex-direction: column; }
+#cameras .pn-in .pn-main { flex: 1; min-height: 0; width: auto; max-height: none; aspect-ratio: auto; }
+#cameras .pn-in :is(canvas, .pn-hole) { touch-action: none; touch-action: pinch-zoom; }
+html.pn-lock { overflow: hidden; }
+#cameras .rc-mark.is-bare { background: none; }
+@media (max-width: 54rem) {
+  #cameras .pn .rc-mark span { display: none; }
+  #cameras .pn-main { aspect-ratio: 1 / .98; }
+  #cameras .pn-head { grid-template-columns: minmax(0, 1fr); }
+  #cameras .pn-say { flex-basis: 100%; }
+  #cameras .rc-switch.pn-how { order: 0; }
+  #cameras .pn-spots { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
 }
-#cameras .wcv-play { left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; width: max-content; max-width: 90%; }
-#cameras .wcv-stage { position: relative; background: #000; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; flex: 1; min-height: 0; }
-#cameras .wcv-flat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
-#cameras .wcv-flat.off { opacity: 0; pointer-events: none; }   /* stays rendered: a display:none video stops feeding the 3D texture on iPhone */
-#cameras .wcv-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--border-hi) transparent; padding-top: 3.1rem; }
-#cameras .wcv-inner { position: relative; height: var(--wcv-h); aspect-ratio: 3072 / 726; margin: 0 auto; }
-#cameras .wcv-inner video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#cameras .wcv-tick { position: absolute; top: -1.75rem; transform: translateX(-50%); font: 500 .75rem var(--mono); color: var(--muted); white-space: nowrap; pointer-events: none; }
-#cameras .wcv-tick::after { content: ""; position: absolute; left: 50%; top: 1.2rem; width: 1px; height: .5rem; background: var(--muted); }
-#cameras .wcv-tick.ahead { color: var(--mint); }
-#cameras .wcv-tick.ahead::after { background: var(--mint); height: calc(var(--wcv-h) + .5rem); opacity: .45; }
-#cameras .wcv-gl { position: absolute; inset: 0; touch-action: none; cursor: grab; }
-#cameras .wcv-gl canvas { display: block; width: 100%; height: 100%; }
-#cameras .wcv-readout { position: absolute; left: 50%; bottom: .8rem; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: .6rem; background: rgba(7, 16, 12, .82); border: 1px solid var(--border); border-radius: 10px; padding: .3rem .75rem .3rem .3rem; font: 500 .8rem var(--mono); color: var(--text); font-variant-numeric: tabular-nums; pointer-events: none; white-space: nowrap; }
-#cameras .wcv-dial { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid var(--border-hi); position: relative; flex: none; }
-#cameras .wcv-dial i { position: absolute; left: 50%; top: 50%; width: 7px; height: 11px; margin: -5px 0 0 -3.5px; background: var(--muted); border-radius: 2px; }
-#cameras .wcv-wedge { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from -30deg, rgba(95, 227, 161, .5) 0 60deg, transparent 60deg); }
-#cameras .wcv-msg { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 4; width: max-content; max-width: min(86%, 26rem); margin: 0; background: rgba(7, 16, 12, .9); border: 1px solid var(--border-hi); border-radius: 12px; padding: .8rem 1rem; text-align: center; color: var(--text); font-size: .95rem; line-height: 1.45; pointer-events: none; }
-#cameras .wcv-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .7rem 1rem; margin-top: 1rem; }
-#cameras .wcv-dialog .btn { min-height: 44px; cursor: pointer; font-family: var(--body); }
-#cameras .wcv-hint { color: var(--muted); font-size: .95rem; }
-#cameras .wcv-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-#cameras .wcv-dialog { position: fixed; inset: 0; z-index: 200; background: var(--bg-deep); display: flex; flex-direction: column; padding: max(.8rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
-#cameras .wcv-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
-#cameras .wcv-title { margin: 0; font: 700 clamp(1.05rem, 2vw, 1.35rem) var(--display); }
+@media (max-width: 54rem) and (orientation: portrait) { #cameras .pn-map { position: relative; inset: auto; width: auto; border: 0; border-radius: 0; } }      /* under the picture, not on it */
+#cameras .pn-stage:not(:has(canvas)) .pn-map { display: none; }
+/* A phone lying on its side: the picture takes the height of the screen; in full screen the buttons stand beside it (under it they would leave a strip of 57 px). */
+@media (orientation: landscape) and (max-height: 32rem) {
+  #cameras .pn-main { aspect-ratio: 16 / 9; max-height: calc(100svh - 1.5rem); }
+  #cameras .pn-dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; grid-template-rows: auto minmax(0, 1fr); gap: .6rem .9rem; padding-block: max(.6rem, env(safe-area-inset-top)) max(.6rem, env(safe-area-inset-bottom)); }
+  #cameras .pn-in { display: contents; }
+  #cameras .pn-in .pn-stage { grid-area: 1 / 1 / 3 / 2; }
+  #cameras .pn-top { grid-area: 1 / 2; justify-content: flex-end; margin: 0; }
+  #cameras .pn-top p { display: none; }
+  #cameras .pn-in .pn-bar { grid-area: 2 / 2; flex-flow: column nowrap; align-items: stretch; gap: .6rem; margin: 0; overflow-y: auto; }
+  #cameras .pn-in .rc-switch.pn-how, #cameras .pn-in .pn-spots { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; width: 100%; }
+  #cameras .pn-in .pn-how > span { grid-column: 1 / -1; margin: 0; }
+  #cameras .pn-in .pn-bar button { flex: none; padding: .5rem .4rem; font-size: .9rem; }
+  #cameras .pn-in .pn-say { flex: none; font-size: .95rem; }
+}
+@media (orientation: landscape) and (max-height: 32rem) and (max-width: 54rem) { #cameras .rc-out { width: 100%; aspect-ratio: 16 / 9; max-height: calc(100svh - 1.5rem); } }
+@media (orientation: landscape) and (max-height: 32rem) and (max-width: 48rem) { #cameras .pn-in .pn-map { display: none; } }      /* it would be 120 px wide and lie on the words "planned, not built" */
+@media (scripting: none) { #cameras .pn-map { display: none; } }      /* no room for a map that never comes */
 
 /* Astra C: #model */
 #model .wd-side + .wd-side { margin-top: clamp(2rem, 3vw, 2.75rem); border-top: 1px solid var(--border); padding-top: clamp(2rem, 3vw, 2.75rem); }
@@ -125,19 +211,58 @@ html.wcv-lock, html.wcv-lock body { overflow: hidden; }
 #why .wd-interviews p { margin-top: 1rem; }
 #why .wd-interviews .wd-result { margin-top: 1.5rem; font-size: clamp(1.1rem, 1.5vw, 1.25rem); color: var(--text); }
 #why .wd-result b { color: var(--mint); margin-right: .1em; white-space: nowrap; font-size: 1.35em; line-height: 1; }
-#why .wd-decision { color: var(--text); font-weight: 600; }
+#why .wd-result b.wd-all { font-size: 1em; margin: 0; }
 #why .wd-stats { list-style: none; margin: 0 0 1.25rem; padding: 0; }
-#why li { display: grid; gap: 1rem; grid-template-columns: 7rem 1fr; padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
-#why li b { font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--mint); letter-spacing: -.02em; line-height: 1.05; }
+#why .wd-stats li { display: grid; gap: 1rem; grid-template-columns: 7rem 1fr; padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
+#why .wd-stats li b { font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--mint); letter-spacing: -.02em; line-height: 1.05; }
 #why .wd-context p { font-size: 1rem; }
+/* The steps to a robot (R83 2026-12-25): the two labour figures run along the bottom, side by side where there is room. */
+#why.wd-path .eyebrow { margin: 0 0 .85rem; color: var(--mint); }
+#why.wd-path .wd-steps h3 { color: var(--text); }
+#why.wd-path .wd-context { grid-column: 1 / -1; }
+#why.wd-path .wd-stats { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2.5rem, 6vw, 6rem); margin: 0; border-top: 1px solid var(--border); }
+#why.wd-path .wd-stats li { border-bottom: 0; }
+@media (max-width: 54rem) { #why.wd-path .wd-stats { grid-template-columns: minmax(0, 1fr); } #why.wd-path .wd-stats li + li { border-top: 1px solid var(--border); } #why.wd-path .wd-context { margin-top: 1.25rem; } }
 @media (max-width: 54rem) {
   #why { grid-template-columns: minmax(0, 1fr); }
-  #why li { grid-template-columns: 5.25rem 1fr; }
+  #why .wd-stats li { grid-template-columns: 5.25rem 1fr; }
   #why .wd-stats { border-top: 1px solid var(--border); }
 }
 
-/* R83 2026-12-16 LiDAR fly-through (R81 v9): one 16:9 box, centred, never a tall crop (it cuts off the row ends). */
-#weeder .wd-lidarv { aspect-ratio: 16 / 9; object-fit: cover; object-position: center; display: block; }
+/* The LiDAR block a visitor can turn (R83 2026-12-24): the still sits under the canvas until the dots are drawn. Sideways
+   drags turn it; up-and-down swipes scroll the page. */
+#weeder .lp-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-md); background: var(--bg-deep); }
+#weeder .lp-still, #weeder .lp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#weeder .lp-still { object-fit: cover; }
+#weeder .lp-canvas { opacity: 0; }
+#weeder .is-live .lp-canvas { opacity: 1; touch-action: pan-y; touch-action: pan-y pinch-zoom; transition: opacity .5s; cursor: grab; }
+#weeder .is-held .lp-canvas { cursor: grabbing; }
+#weeder .lp-canvas:focus-visible { outline: 2px solid var(--mint); outline-offset: -3px; border-radius: var(--radius-md); }
+#weeder .lp-wrap { position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+/* The bar lies over the empty sky at the top of the picture (on a phone it stands under it, with + and - on the picture). Its room is
+   there as soon as the script runs, so nothing moves down when the buttons appear. */
+#weeder .lp-bar { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; gap: .5rem; padding: 1rem; pointer-events: none; visibility: hidden; }
+#weeder .is-live .lp-bar { visibility: visible; }
+#weeder :is(.lp-left, .lp-zoom) { display: flex; gap: .5rem; }
+#weeder .lp-left { margin-right: auto; }
+#weeder .lp-hint { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); padding: .6rem 1.1rem; border-radius: .5rem; background: rgba(4, 10, 8, .78); color: var(--text); font: 700 1rem/1.3 var(--body); white-space: nowrap; pointer-events: none; visibility: hidden; transition: opacity .4s; animation: lp-in .5s; }
+#weeder .is-live .lp-hint { visibility: visible; }
+#weeder .lp-hint i { margin-right: .5rem; color: var(--mint); font-style: normal; }
+#weeder .lp-hint.is-done { opacity: 0; }
+@keyframes lp-in { from { opacity: 0; } }
+#weeder .lp-btn { min-width: 44px; min-height: 44px; padding: 0 1.05rem; border: 1px solid var(--border-hi); border-radius: 999px; background: rgba(7, 16, 12, .86); color: var(--text); font: 600 .95rem var(--body); white-space: nowrap; cursor: pointer; pointer-events: auto; touch-action: manipulation; }
+#weeder .lp-btn:hover { border-color: var(--mint); }
+#weeder .lp-sq { padding: 0; font-size: 1.25rem; }
+#weeder .lp-btn[aria-disabled="true"] { opacity: .4; cursor: default; }
+#weeder :is(.lp-bar, .lp-hint, .lp-zoom, .lp-btn)[hidden] { display: none; }
+@media (max-width: 40rem) {
+  #weeder .lp-stage { aspect-ratio: 4 / 3; }
+  #weeder .lp-bar { position: static; padding: .75rem 0 0; }
+  #weeder .lp-zoom { position: absolute; top: .5rem; right: .5rem; }
+  #weeder .lp-hint { bottom: .75rem; padding: .5rem 1rem; font-size: .95rem; }
+}
+@media (max-width: 22rem) { #weeder :is(.lp-bar, .lp-left) { gap: .35rem; } #weeder .lp-btn:not(.lp-sq) { padding: 0 .7rem; } }
+@media (prefers-reduced-motion: reduce) { #weeder .is-live .lp-canvas, #weeder .lp-hint { transition: none; animation: none; } }
 
 #weeder .wd-h2 { text-wrap: balance; }
 

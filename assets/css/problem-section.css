@@ -409,8 +409,9 @@
   #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active .ps-c-title { color: var(--text); }
   #leaf .ps-c.lv2-noviewer.ps-c-js .ps-c-point.is-active .ps-c-copy { color: var(--muted); }
 }
-/* R83 G9 2026-12-21: clamshell head render is near-square */
-#leaf #lv2-head-render img { aspect-ratio: 1024 / 1000; }
+/* the planned scanner: its pictures are wider than high and see-through round it; the soft light behind it is drawn here and stays where it is */
+#leaf #lv2-head-render { background: radial-gradient(62% 58% at 50% 52%, rgb(34, 56, 47), var(--bg-deep)); }
+#leaf #lv2-head-render img { aspect-ratio: 1024 / 820; background: none; }
 /* R83 leaf-fit */
 #leaf .lv2-fit { margin-top: clamp(3rem, 6vw, 5rem); }
 #leaf .lv2-crops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
@@ -490,6 +491,9 @@
 /* Final review 2026-12-21 */
 :is(#weeder, #leaf) .ps-nb { white-space: nowrap; }
 #leaf .lv2-pulse-copy .lead { margin-top: 1.25rem; }
+/* What we're building, between the two scanner pictures (R83 2026-12-25), so it is clear which picture the arrows belong to. */
+#leaf .lv2-bridge { margin-block: clamp(2rem, 4vw, 3rem); }
+#leaf .lv2-bridge + .lv2-render { border-top: 0; padding-top: 0; }
 /* One divider between two sections, not two with an empty band between them. */
 #leaf .lv2-render + .lv2-render { border-top: 0; padding-top: 0; }
 #leaf .lv2-render + .lf-proj { border-top: 0; margin-top: 0; padding-top: 0; }

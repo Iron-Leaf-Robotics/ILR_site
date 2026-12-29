@@ -118,12 +118,17 @@
   #what .what-more svg { width: 1.3rem; height: 1.3rem; color: var(--mint); flex: none; }
   #what .what-more:hover { color: var(--mint); }
   #what .sees-media { position: relative; overflow: visible; border: 0; border-radius: 0; aspect-ratio: 16 / 9; }
-  #what .sees-media > :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-  #what .video-toggle { top: calc(100% + .5rem); right: 1rem; background: var(--card); border-color: var(--border-hi); }
+  #what .sees-media > :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #what [data-keep-still] > video[aria-hidden="true"] { opacity: 0; }
+  #what .what-key { position: absolute; right: .75rem; bottom: .75rem; z-index: 2; pointer-events: none; display: flex; align-items: center; gap: .4rem; padding: .3rem .65rem; border-radius: 999px; background: rgba(7, 16, 12, .82); color: var(--text); font: 500 .7rem/1.4 var(--mono); letter-spacing: .04em; }
+  #what .what-key i { width: .55rem; height: .55rem; border-radius: 50%; background: #b48cff; }
+  #what .what-key i.c { margin-left: .35rem; background: #7ff0c0; }
+  #what .what-tag { position: absolute; left: .75rem; top: .75rem; z-index: 2; pointer-events: none; padding: .3rem .6rem; border-radius: 999px; background: rgba(7, 16, 12, .82); color: var(--text); font: 500 .7rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  #what .what-status { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; min-height: 3.75rem; padding-block: .5rem; }
+  #what .video-toggle { position: relative; inset: auto; margin: 0 -.2rem 0 auto; background: var(--card); border-color: var(--border-hi); }
   #what .video-toggle:hover { border-color: var(--mint); }
   #what .body { padding: 0 1.2rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
   #what .chip { padding: 0; border: 0; background: none; white-space: normal; font-size: .74rem; }
-  #what .body > .chip { min-height: 3.75rem; }
   #what .body p { margin: 0; line-height: 1.5; text-wrap: pretty; }
   #what .caption { border-top: 1px solid var(--border); margin-top: 1.1rem; padding-top: 1rem; }
   #what .prov { display: flex; margin-bottom: .45rem; font-size: .82rem; letter-spacing: 0; text-transform: none; font-family: var(--body); }
@@ -140,7 +145,7 @@
     #what .what-more { font-size: 1.28rem; }
   }
   @media (max-width: 23rem) {
-    #what .video-toggle { right: .5rem; padding-inline: .55rem; }
+    #what .video-toggle { margin-right: -.3rem; padding-inline: .55rem; }
     #what .body { padding-inline: .8rem; }
   }
 
@@ -402,16 +407,15 @@
   #platform .kity h3 { text-align: left; text-wrap: balance; }
   #platform .kity img { display: block; width: 100%; height: auto; }
   #platform .kity-kit { width: min(64%, 22.5rem); margin: 1rem auto 0; }
-  #platform .kity-fork { position: relative; width: 50%; margin: .25rem auto 0; height: 2.5rem; }
+  #platform .kity-fork { position: relative; width: calc(.5 * min(100%, 37.5rem)); margin: .25rem 0 0 calc(50% - .3125 * min(100%, 37.5rem)); height: 2.5rem; }
   #platform .kity-fork svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #platform .kity-fork path { fill: none; stroke: var(--mint); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
   #platform .kity-fork i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--mint); }
-  #platform .kity-fork .d0 { left: 50%; top: 0; }
+  #platform .kity-fork .d0 { left: 62.5%; top: 0; }
   #platform .kity-fork .d1 { left: 0; top: 100%; }
   #platform .kity-fork .d2 { left: 100%; top: 100%; }
-  #platform .kity-mounts { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
-  #platform .kity-label { font: 500 .78rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .5rem; }
-  #platform .kity-mount img { aspect-ratio: 1; object-fit: contain; }
+  #platform .kity-mounts { display: grid; grid-template-columns: 3fr 5fr; margin-top: 1rem; }
+  #platform .kity-label { font: 500 .78rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; margin: 0 0 .5rem; }
   #platform .kity figcaption { color: var(--muted); margin-top: .75rem; font-size: .93rem; line-height: 1.45; text-wrap: balance; }
 
   #platform .specs dl { margin: 1.5rem 0 0; border-top: 1px solid var(--border); }
@@ -432,7 +436,7 @@
   @media (max-width: 54rem) {
     #platform .hardware { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
     #platform .kity-mounts { max-width: 37.5rem; margin-inline: auto; }
-    #platform .kity-fork { max-width: 18.75rem; height: 2rem; }
+    #platform .kity-fork { height: 2rem; }
     #platform .kity-kit { width: min(80%, 22.5rem); }
     #platform .kity-label { font-size: .72rem; }
     #platform .specs dl { margin: 0; border-top: 0; }
@@ -630,42 +634,44 @@
       <ul class="what-cards">
         <li class="what-card reveal" style="--i:0">
           <h3><a class="what-more" href="/gopher/" title="Gopher scouting">Gopher mounds <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
-          <div class="sees-media" data-clip="mounds-week-b">
-            <img src="/assets/media/mounds-week-b/mounds-week-b-poster.webp" width="1280" height="720" loading="lazy" alt="A cart ground camera frame with a prototype model box on a gopher mound">
+          <div class="sees-media" data-clip="home-tile-gopher" data-keep-still>
+            <img src="/assets/media/home-tiles/gopher-720.webp" srcset="/assets/media/home-tiles/gopher-720.webp 720w, /assets/media/home-tiles/gopher-1280.webp 1280w" sizes="auto, (max-width: 37.5rem) calc(100vw - 2.1rem), (max-width: 58rem) calc(100vw - 4rem), (max-width: 79rem) calc((100vw - 7.8rem) / 3), 380px" width="1280" height="720" loading="lazy" alt="Illustration: the planned sensor push cart close up in evening light, a ringed gopher mound on each side of it, more down the orchard alley, and hills behind the rows">
+            <span class="what-tag">Illustration</span>
           </div>
           <div class="body">
-            <span class="chip mint"><span class="dot"></span>Prototype model</span>
-            <p>We mark mounds as the cart passes. A person checks each photo before it goes in your report; an early model helps sort them.</p>
+            <div class="what-status" data-clip-control><span class="chip mint"><span class="dot"></span>Field demos now</span></div>
+            <p>We mark mounds as the cart passes. A person checks each photo before it goes in your report; early software, not validated yet, helps sort them.</p>
             <div class="caption">
-              <span class="chip prov model-reviewed">Model output, checked by a person</span>
-              <p class="cap">Okanagan orchard, October 2026. Prototype model, not validated.</p>
+              <p class="cap">Pictured: our next push cart, not built yet; today we push an earlier one. The rings are drawn in: they show what we mark.</p>
             </div>
           </div>
         </li>
         <li class="what-card reveal" style="--i:1">
           <h3><a class="what-more" href="/under-row-weeder/">Under-row weeder <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
-          <div class="sees-media">
-            <video data-inview muted loop playsinline preload="none" width="1280" height="720" poster="/assets/media/weeder-tile/weeder-tile-poster.webp" aria-label="A vineyard row seen from the cart, with the prototype weeder model's outlines on trunks, posts and drip line"><source src="/assets/media/weeder-tile/weeder-tile-720.webm" type="video/webm"><source src="/assets/media/weeder-tile/weeder-tile-720.mp4" type="video/mp4"></video>
+          <div class="sees-media" data-clip="home-tile-weeder" data-keep-still>
+            <img src="/assets/media/home-tiles/weeder-scan-720.webp" srcset="/assets/media/home-tiles/weeder-scan-720.webp 720w, /assets/media/home-tiles/weeder-scan-1280.webp 1280w" sizes="auto, (max-width: 37.5rem) calc(100vw - 2.1rem), (max-width: 58rem) calc(100vw - 4rem), (max-width: 79rem) calc((100vw - 7.8rem) / 3), 380px" width="1280" height="720" loading="lazy" alt="Illustration: seen from behind an under-row weeding tool on a tractor. Beside it the vine row is in evening light; further on it is dark, and the planned sensor kit's purple LiDAR beam turns the vines, a post and the ground into dots. Green outlines from its cameras mark the next trunks.">
+            <span class="what-tag">Illustration</span>
+            <span class="what-key" aria-hidden="true"><i></i>LiDAR<i class="c"></i>Cameras</span>
           </div>
           <div class="body">
-            <span class="chip amber"><span class="dot"></span>In development</span>
+            <div class="what-status" data-clip-control><span class="chip amber"><span class="dot"></span>In development</span></div>
             <p>A tractor-mounted, vision-guided under-row weeding kit, in development. First grower pilots are planned for spring 2027.</p>
             <div class="caption">
-              <span class="chip prov model-unreviewed">Prototype in training</span>
-              <p class="cap">What an under-row weeder has to see and avoid: trunks (yellow), posts (green) and drip line (blue). Okanagan vineyard, November 2026. Prototype model, not validated.</p>
+              <p class="cap">Planned kit, not built yet; its vision model is in training, not validated yet. Purple: trunks and posts the LiDAR would pick out down the row. Green: the cameras would follow each one until the tool is past it.</p>
             </div>
           </div>
         </li>
         <li class="what-card reveal" style="--i:2">
           <h3><a class="what-more" href="/leaf-scanner/">Leaf scanner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3>
-          <div class="sees-media">
-            <img src="/assets/leaf-spectrum-2026-10.svg" width="1200" height="675" loading="lazy" alt="Chart of one apple leaf's relative reflectance across 18 bands from 410 to 940 nanometres, read on the bench">
+          <div class="sees-media" data-clip="home-tile-leaf" data-keep-still>
+            <img src="/assets/media/home-tiles/leaf-blade-720.webp" srcset="/assets/media/home-tiles/leaf-blade-720.webp 720w, /assets/media/home-tiles/leaf-blade-1280.webp 1280w" sizes="auto, (max-width: 37.5rem) calc(100vw - 2.1rem), (max-width: 58rem) calc(100vw - 4rem), (max-width: 79rem) calc((100vw - 7.8rem) / 3), 380px" width="1280" height="720" loading="lazy" alt="Illustration: the planned leaf scanner closed on a vine leaf in evening light, its case see-through, shining blue light on the leaf between two of its big veins">
+            <span class="what-tag">Illustration</span>
           </div>
           <div class="body">
-            <span class="chip amber"><span class="dot"></span>Bench prototype</span>
-            <p>Reads relative leaf reflectance across 18 bands, 410&ndash;940 nm. No nutrient values until it&rsquo;s paired with lab tests, planned for 2027.</p>
+            <div class="what-status" data-clip-control><span class="chip amber"><span class="dot"></span>In development</span></div>
+            <p>Our bench prototype reads relative leaf reflectance across 18 bands, 410&ndash;940 nm. No nutrient values until the new board&rsquo;s readings match lab tests; the first comparison is planned for 2027.</p>
             <div class="caption">
-              <p class="cap">One apple leaf, bench reading, October 2026. Raw relative reflectance.</p>
+              <p class="cap">Pictured: the scanner planned for 2027, not built yet. Its case is drawn see-through; the boards, LEDs and sensors are stand-ins.</p>
             </div>
           </div>
         </li>
@@ -755,14 +761,14 @@
           <h3>One sensor kit, two mounts</h3>
           <div class="kity-kit"><img src="/assets/media/platform/platform-kit-900.webp" srcset="/assets/media/platform/platform-kit-900.webp 900w, /assets/media/platform/platform-kit-1400.webp 1400w" sizes="(max-width: 30rem) 74vw, 360px" width="1400" height="808" loading="lazy" alt="Concept render of the sensor kit: two cameras under sun covers on a bar, with a compute box and a GPS antenna in the middle"></div>
           <div class="kity-fork" aria-hidden="true">
-            <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M50 0V14M50 14L0 40M50 14L100 40"/></svg>
+            <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M62.5 0V14M62.5 14L0 40M62.5 14L100 40"/></svg>
             <i class="d0"></i><i class="d1"></i><i class="d2"></i>
           </div>
           <div class="kity-mounts">
-            <div class="kity-mount"><p class="kity-label">On the push cart</p><img src="/assets/media/platform/platform-cart-800.webp" srcset="/assets/media/platform/platform-cart-800.webp 800w, /assets/media/platform/platform-cart-1200.webp 1200w" sizes="(max-width: 40rem) 46vw, 300px" width="1200" height="1161" loading="lazy" alt="Concept render of the same sensor kit on a smaller push cart"></div>
-            <div class="kity-mount"><p class="kity-label">On a tractor</p><img src="/assets/media/platform/platform-tractor-900.webp" srcset="/assets/media/platform/platform-tractor-900.webp 900w, /assets/media/platform/platform-tractor-1400.webp 1400w" sizes="(max-width: 40rem) 46vw, 300px" width="1400" height="1310" loading="lazy" alt="Concept render of the same sensor kit clamped to a post on the front of a tractor"></div>
+            <div class="kity-mount"><p class="kity-label">On the push cart</p><img src="/assets/media/platform/platform-cart-480.webp" srcset="/assets/media/platform/platform-cart-480.webp 480w, /assets/media/platform/platform-cart-840.webp 840w" sizes="(max-width: 40rem) 35vw, 220px" width="840" height="1304" loading="lazy" alt="Concept render of our next push cart design: a flat aluminium frame on two large spoked wheels and two swivel wheels, with a push handle and the same sensor kit on top of a tall mast"></div>
+            <div class="kity-mount"><p class="kity-label">On a tractor</p><img src="/assets/media/platform/platform-tractor-800.webp" srcset="/assets/media/platform/platform-tractor-800.webp 800w, /assets/media/platform/platform-tractor-1400.webp 1400w" sizes="(max-width: 40rem) 57vw, 365px" width="1400" height="1304" loading="lazy" alt="Concept render of the same sensor kit clamped halfway up a tall post on the front of a narrow vineyard tractor"></div>
           </div>
-          <figcaption>Concept renders. The tractor mount is in development.</figcaption>
+          <figcaption>Concept renders. The cart is our next design, not built yet; today we push an earlier one. The tractor mount is in development.</figcaption>
         </figure>
 
         <div class="specs" data-specs-fold>
@@ -770,10 +776,10 @@
             <h3><button type="button" class="specs-toggle" aria-expanded="true" aria-controls="specs-list">Technical details</button></h3>
           </div>
           <dl class="reveal" style="--i:1" id="specs-list">
-            <div><dt>Platform</dt><dd>Human-pushed cart, about 0.9 × 1.2 m and 30 kg</dd></div>
+            <div><dt>Platform</dt><dd>Today’s cart: human-pushed, about 0.9 × 1.2 m and 30 kg</dd></div>
             <div><dt>Row width</dt><dd>At least 1.5 m clear between canopy</dd></div>
-            <div><dt>Cameras</dt><dd>Colour ground cameras and monochrome navigation cameras. Near-infrared cameras are planned.</dd></div>
-            <div><dt>LiDAR, GPS, IMU</dt><dd>Shape and location data so each finding maps back to a row and position</dd></div>
+            <div><dt>Camera</dt><dd>One stereo camera that records colour and depth. A second one is planned for early 2027.</dd></div>
+            <div><dt>LiDAR and GPS</dt><dd>Shape and location data so each finding maps back to a row and position</dd></div>
             <div><dt>Power</dt><dd>LiPo battery pack today; a LiFePO4 pack is planned</dd></div>
             <div><dt>In the block</dt><dd>A phone provides the data link; no Wi-Fi or external power needed in the block</dd></div>
           </dl>
@@ -927,10 +933,10 @@
           <p class="rm-hint">Swipe through the steps &rarr;</p>
           <div class="rm-steps">
           <ol class="roadmap">
-        <li class="now reveal" style="--i:0" tabindex="0" data-stage="0"><time>Fall 2026 · Now</time><h3>Record gopher activity for review</h3><p>Free field demos with Okanagan growers, with each finding checked by a person.</p></li>
+        <li class="now reveal" style="--i:0" tabindex="0" data-stage="0"><time>Now</time><h3>Record gopher activity for review</h3><p>Free field demos with Okanagan growers, with each finding checked by a person.</p></li>
         <li class="reveal" style="--i:1" tabindex="0" data-stage="1"><time>Spring 2027</time><h3>Under-row weeder pilots</h3><p>A tractor-mounted, vision-guided under-row weeding kit is in development; first grower pilots are planned for spring 2027.</p></li>
         <li class="reveal" style="--i:2" tabindex="0" data-stage="2"><time>2027</time><h3>Leaf scanner</h3><p>A new scanner board, designed to read leaf greenness and leaf water. Lab pairing is planned for 2027.</p></li>
-        <li class="reveal" style="--i:3" tabindex="0" data-stage="3"><time>Beyond</time><h3>Less walking, more doing</h3><p>Pruning and weeding follow on a robot of its own, with no date set.</p></li>
+        <li class="reveal" style="--i:3" tabindex="0" data-stage="3"><time>Beyond</time><h3>Less walking, more doing</h3><p>Pruning and weeding follow on a robot of its own. We hope to build a first weeding prototype next winter (2027&ndash;&#8288;28).</p></li>
       </ol>
           </div>
         </div>

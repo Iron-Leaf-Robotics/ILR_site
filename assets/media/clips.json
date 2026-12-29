@@ -3,6 +3,7 @@
     "Every photo and clip the site can show. The site reads this file; tools/media/encode.py writes to it.",
     "This repo is public: no grower names, internal notes or exact locations in here. 'site' is the public label, e.g. 'Okanagan vineyard'.",
     "labels: none = raw footage | hand = boxes or labels a person drew | model-reviewed = model output a person checked | model-unreviewed = never shown on the live site.",
+    "drawn: true = a computer drawing, not footage. It is shown as Illustration, whatever labels says.",
     "public: only true once the clip has passed ILR preflight. encode.py never sets it.",
     "status: pending = a slot the site expects, not yet cut | ready = files exist.",
     "category: cart | gophers | stakes | canopy. feature:false keeps a clip out of the homepage tabs; in_log:false keeps it off /field-log/.",
@@ -104,25 +105,6 @@
       "camera": "Screen recording"
     },
     {
-      "id": "mounds-week-b",
-      "public": true,
-      "status": "ready",
-      "sources": {
-        "mp4": "/assets/media/mounds-week-b/mounds-week-b-1080.mp4",
-        "mp4_720": "/assets/media/mounds-week-b/mounds-week-b-720.mp4",
-        "poster": "/assets/media/mounds-week-b/mounds-week-b-poster.webp"
-      },
-      "fps": 15,
-      "duration": 9.8,
-      "category": "gophers",
-      "labels": "model-reviewed",
-      "title": "Mound-model output: second row",
-      "caption": "Early mound detector (model output; prototype, not validated) on a cart ground camera: boxes mark mounds, with the model's age guess and confidence. Demo-only model, trained on footage that includes this pass.",
-      "site": "Okanagan orchard",
-      "date": "2026-10",
-      "in_log": false
-    },
-    {
       "id": "canopy-dripline-01",
       "status": "pending",
       "public": false,
@@ -210,26 +192,64 @@
       "date": "2026-10"
     },
     {
-      "id": "lidar-flythrough",
-      "public": false,
+      "id": "home-tile-gopher",
+      "public": true,
       "status": "ready",
-      "sources": {
-        "mp4": "/assets/media/lidar-flythrough/lidar-flythrough-720.mp4",
-        "webm": "/assets/media/lidar-flythrough/lidar-flythrough-720.webm",
-        "poster": "/assets/media/lidar-flythrough/lidar-flythrough-poster.webp"
-      },
-      "fps": 30,
-      "duration": 30.6,
-      "category": "cart",
+      "category": "gophers",
       "labels": "none",
-      "title": "LiDAR fly-through of six rows",
-      "caption": "Our cart scanned six rows of a training block with LiDAR. In this sped-up view, tree colour shows height and the purple overlay marks the scan plane.",
-      "site": "Okanagan training block",
-      "date": "2026-12",
-      "camera": "Cart LiDAR (RPLIDAR C1)",
+      "drawn": true,
       "feature": false,
+      "title": "the sensor cart in an orchard",
+      "caption": "Illustration, not footage. Pictured: our next push cart, not built yet; today we push an earlier one. The rings are drawn in: they show what we mark.",
+      "sources": {
+        "mp4": "/assets/media/home-tiles/gopher.mp4",
+        "mp4_720": "/assets/media/home-tiles/gopher.mp4",
+        "poster": "/assets/media/home-tiles/gopher-1280.webp"
+      },
+      "fps": 24,
+      "duration": 7.0,
       "in_log": false,
-      "alt": "LiDAR point cloud of six tree rows: green trees on grey ground, purple scan slice moving along the row"
+      "alt": "Illustration: the planned sensor push cart stands in an orchard alley, and green rings are drawn one after another round the five gopher mounds near it"
+    },
+    {
+      "id": "home-tile-weeder",
+      "public": true,
+      "status": "ready",
+      "category": "stakes",
+      "labels": "none",
+      "drawn": true,
+      "feature": false,
+      "title": "the LiDAR and the cameras ahead of the tool",
+      "caption": "Illustration, not footage. Planned kit, not built yet; its vision model is in training, not validated yet. Purple: trunks and posts the LiDAR would pick out down the row. Green: the cameras would follow each one until the tool is past it.",
+      "sources": {
+        "mp4": "/assets/media/home-tiles/weeder-scan.mp4",
+        "mp4_720": "/assets/media/home-tiles/weeder-scan.mp4",
+        "poster": "/assets/media/home-tiles/weeder-scan-1280.webp"
+      },
+      "fps": 24,
+      "duration": 8.0,
+      "in_log": false,
+      "alt": "Illustration: seen from behind an under-row weeding tool on a tractor as it moves down a vine row. The planned kit's purple LiDAR beam turns the dark row ahead into dots, and green outlines from its cameras mark each trunk and post until the tool is past it"
+    },
+    {
+      "id": "home-tile-leaf",
+      "public": true,
+      "status": "ready",
+      "category": "canopy",
+      "labels": "none",
+      "drawn": true,
+      "feature": false,
+      "title": "the leaf scanner on a vine leaf",
+      "caption": "Illustration, not footage. Pictured: the scanner planned for 2027, not built yet. Its case is drawn see-through; the boards, LEDs and sensors are stand-ins.",
+      "sources": {
+        "mp4": "/assets/media/home-tiles/leaf-blade.mp4",
+        "mp4_720": "/assets/media/home-tiles/leaf-blade.mp4",
+        "poster": "/assets/media/home-tiles/leaf-blade-1280.webp"
+      },
+      "fps": 24,
+      "duration": 6.0,
+      "in_log": false,
+      "alt": "Illustration: the planned leaf scanner closed on a vine leaf, its case see-through, while the light on the leaf changes from blue to green to red"
     }
   ]
 }

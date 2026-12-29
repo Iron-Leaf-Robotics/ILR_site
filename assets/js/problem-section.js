@@ -182,6 +182,7 @@
     if (next) next.addEventListener('click', function () { select(current + 1, false); });
 
     pins.forEach(function (pin) {
+      pin.tabIndex = 0;
       pin.addEventListener('click', function () {
         var point = pin.getAttribute('data-ps-select-point') || pin.getAttribute('data-ps-pin');
         var index = -1;
@@ -224,7 +225,7 @@
     var reduced = !!(media && media.matches);
     var loaded = false;
     var visible = false;
-    var userPaused = reduced;
+    var userPaused = reduced || !!(navigator.connection && navigator.connection.saveData);
 
     function syncButton() {
       if (!toggle) return;
@@ -245,7 +246,7 @@
     }
 
     function playVideo() {
-      if (reduced && userPaused) return;
+      if (userPaused) return;
       loadSources();
       var attempt = video.play();
       if (attempt && attempt.catch) {
@@ -290,7 +291,7 @@
         });
       }, { threshold: 0.25 });
       observer.observe(video);
-    } else if (!reduced) {
+    } else if (!userPaused) {
       playVideo();
     }
 

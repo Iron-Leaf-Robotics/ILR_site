@@ -164,11 +164,6 @@
           <p class="lt-neither"><b>What a leaf alone rarely tells anyone, us or the lab: why.</b> A low reading can come from the soil, a dry spell or a heavy <span class="ps-nb">crop<span class="ps-m">13</span>.</span> Sorting out which takes someone who knows the block.</p>
         </div>
 <!-- /R83 leaf-labtest -->
-        <div class="ps-panel ps-bridge">
-          <h3 class="ps-sub">What we&rsquo;re building</h3>
-          <p>A new scanner board, designed to read leaf greenness and leaf water and to show how they vary across a block and through the season. It is designed to be checked against your own lab tests, not to replace them.</p>
-          <p class="ps-status"><span class="chip amber"><span class="dot"></span>In development</span> The next scanner board is planned for spring/summer 2027. Nutrient advice waits until its readings match lab tests.</p>
-        </div>
       </div>
       <details class="ps-sources">
         <summary>Sources (19)</summary>
@@ -210,7 +205,7 @@
         </div>
         <div>
           <p class="lead">Reads relative leaf reflectance across 18 bands, 410&ndash;940&nbsp;nm.</p>
-          <p>The bench prototype proves the method. Lab pairing is planned for 2027 with the new board.</p>
+          <p>The bench prototype already reads real leaves. Lab pairing is planned for 2027 with the new board.</p>
         </div>
       </header>
 
@@ -229,27 +224,27 @@
               <div class="ps-render ps-c-render" id="lv2-light-render">
                 <img src="/assets/media/leaf-renders/leaf-light-r3-800.webp" srcset="/assets/media/leaf-renders/leaf-light-r3-800.webp 800w, /assets/media/leaf-renders/leaf-light-r3-1600.webp 1600w" sizes="(max-width: 54rem) 92vw, 680px" width="1600" height="1000" loading="lazy" alt="Illustration of a cut through a grape leaf showing the waxy top skin, chlorophyll, spongy layer, water, vein and pore, with blue, red, near-infrared and water-band light">
                 <span class="ps-tag">Illustration, not data</span>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 42.7%; --y: 55.9%;" data-ps-pin="01" data-ps-select-point="01" aria-controls="lv2-light-steps" aria-label="01: Wax and top skin">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 42.7%; --y: 55.9%;" data-ps-pin="01" data-ps-select-point="01" aria-controls="lv2-light-steps" aria-label="01: Wax and top skin">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">01</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 22.0%; --y: 62.5%;" data-ps-pin="02" data-ps-select-point="02" aria-controls="lv2-light-steps" aria-label="02: Chlorophyll">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 22.0%; --y: 62.5%;" data-ps-pin="02" data-ps-select-point="02" aria-controls="lv2-light-steps" aria-label="02: Chlorophyll">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">02</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 45.7%; --y: 80.0%;" data-ps-pin="03" data-ps-select-point="03" aria-controls="lv2-light-steps" aria-label="03: Spongy layer">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 45.7%; --y: 80.0%;" data-ps-pin="03" data-ps-select-point="03" aria-controls="lv2-light-steps" aria-label="03: Spongy layer">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">03</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 81.0%; --y: 79.2%;" data-ps-pin="04" data-ps-select-point="04" aria-controls="lv2-light-steps" aria-label="04: Water">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 81.0%; --y: 79.2%;" data-ps-pin="04" data-ps-select-point="04" aria-controls="lv2-light-steps" aria-label="04: Water">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">04</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 12.3%; --y: 83.4%;" data-ps-pin="05" data-ps-select-point="05" aria-controls="lv2-light-steps" aria-label="05: Vein">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 12.3%; --y: 83.4%;" data-ps-pin="05" data-ps-select-point="05" aria-controls="lv2-light-steps" aria-label="05: Vein">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">05</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 67.1%; --y: 88.2%;" data-ps-pin="06" data-ps-select-point="06" aria-controls="lv2-light-steps" aria-label="06: Pore">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 67.1%; --y: 88.2%;" data-ps-pin="06" data-ps-select-point="06" aria-controls="lv2-light-steps" aria-label="06: Pore">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">06</span>
                 </button>
@@ -330,42 +325,46 @@
         <div class="ps-head">
           <div>
             <p class="eyebrow">Planned 2027 design</p>
-            <h2 class="ps-h" id="lv2-head-title">The 2027 scanner, <em>opened up</em></h2>
+            <h2 class="ps-h" id="lv2-head-title">The 2027 scanner, <em>inside and out</em></h2>
           </div>
-          <p class="lead">The leaf would sit between two halves. One side is designed to light it one colour at a time and read the light that comes back. The other side is planned to read the light that passes through.</p>
+          <p class="lead">A handheld design. Its jaw would hold the leaf against a small window. The case is designed to light it one colour at a time and read the light that comes back. The jaw is planned to read the light that passes through.</p>
         </div>
         <div class="ps-c-viewer">
           <div class="ps-c-stage">
             <figure class="ps-fig ps-c-fig">
+              <div class="sx-wrap">
               <div class="ps-render ps-c-render" id="lv2-head-render">
-                <img src="/assets/media/leaf-renders/leaf-head-r4-800.webp" srcset="/assets/media/leaf-renders/leaf-head-r4-800.webp 640w, /assets/media/leaf-renders/leaf-head-r4-1600.webp 1024w" sizes="(max-width: 54rem) 92vw, 680px" width="1024" height="1000" loading="lazy" alt="Illustration of the planned 2027 leaf scanner, a clamshell opened on a grape leaf: the back jaw with its rear sensors, the spring hinge with the power and data cable plugged in beside it, the ring of LEDs and front sensors under the leaf, and the main board in the grip, cut away">
+                <img src="/assets/media/leaf-scanner/still-640.webp" srcset="/assets/media/leaf-scanner/still-640.webp 640w, /assets/media/leaf-scanner/still-1024.webp 1024w" sizes="(max-width: 54rem) 92vw, 680px" width="1024" height="820" loading="lazy" alt="Illustration of the planned 2027 leaf scanner, its jaw closed on a leaf from below: a case at the front, drawn see-through to show the circuit boards, a handle going back from it with the red scan button on top and the lever under it, and a cable running straight out of the end of the handle">
+                <canvas class="sx-canvas" aria-hidden="true" role="img" aria-label="Illustration of the planned 2027 leaf scanner, to turn with the left and right arrow keys: a case at the front, drawn see-through to show the circuit boards, a handle going back from it with the red scan button on top and the lever under it, and a cable running straight out of the end of the handle."></canvas>
                 <span class="ps-tag">Illustration: planned design</span>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 46.2%; --y: 27.9%;" data-ps-pin="01" data-ps-select-point="01" aria-controls="lv2-head-steps" aria-label="01: Back jaw">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 58.8%; --y: 76.8%;" data-ps-pin="01" data-ps-select-point="01" aria-controls="lv2-head-steps" aria-label="01: Jaw">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">01</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 32.3%; --y: 46.2%;" data-ps-pin="02" data-ps-select-point="02" aria-controls="lv2-head-steps" aria-label="02: Spring hinge">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 70.9%; --y: 57.3%;" data-ps-pin="02" data-ps-select-point="02" aria-controls="lv2-head-steps" aria-label="02: Hinge and lever">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">02</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 18.8%; --y: 64.4%;" data-ps-pin="03" data-ps-select-point="03" aria-controls="lv2-head-steps" aria-label="03: Power and data">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 89.3%; --y: 23.2%;" data-ps-pin="03" data-ps-select-point="03" aria-controls="lv2-head-steps" aria-label="03: Power and data">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">03</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 49.4%; --y: 61.3%;" data-ps-pin="04" data-ps-select-point="04" aria-controls="lv2-head-steps" aria-label="04: Ring of LEDs, under the leaf">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 40.1%; --y: 61.8%;" data-ps-pin="04" data-ps-select-point="04" aria-controls="lv2-head-steps" aria-label="04: Ring of LEDs, above the window">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">04</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 34.7%; --y: 75.0%;" data-ps-pin="05" data-ps-select-point="05" aria-controls="lv2-head-steps" aria-label="05: Grip">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 62.7%; --y: 26.4%;" data-ps-pin="05" data-ps-select-point="05" aria-controls="lv2-head-steps" aria-label="05: Scan button">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">05</span>
                 </button>
-                <button class="ps-pin lv2-pin" type="button" style="--x: 57.5%; --y: 79.2%;" data-ps-pin="06" data-ps-select-point="06" aria-controls="lv2-head-steps" aria-label="06: Main board">
+                <button class="ps-pin lv2-pin" type="button" tabindex="-1" style="--x: 37.1%; --y: 43.3%;" data-ps-pin="06" data-ps-select-point="06" aria-controls="lv2-head-steps" aria-label="06: Main board">
                   <span class="ps-pin-pulse" aria-hidden="true"></span>
                   <span class="ps-pin-dot" aria-hidden="true">06</span>
                 </button>
               </div>
-              <figcaption>Illustration of a planned design, not a built device. The front circuit boards follow our design files; the case and back sensors show the idea.</figcaption>
+              <div class="sx-bar"><span class="sx-hint" role="status">Drag to turn</span><button type="button" class="sx-btn" data-sx-jaw>Open the jaw</button></div>
+              </div>
+              <figcaption>Illustration of a planned design, not a built device. The circuit boards, LEDs, sensors and cable are stand-ins, not the real ones. The case is drawn see-through to show the inside.</figcaption>
             </figure>
             <div class="ps-c-controls" data-ps-controls hidden>
               <button class="ps-c-nav" type="button" data-ps-prev aria-controls="lv2-head-steps" disabled>Previous</button>
@@ -379,16 +378,16 @@
                 <button class="ps-c-select" type="button" data-ps-select="0" aria-controls="lv2-head-render" aria-pressed="true" aria-labelledby="lv2-head-num-01 lv2-head-step-title-01" aria-describedby="lv2-head-copy-01"></button>
                 <span class="k" id="lv2-head-num-01">01</span>
                 <div class="ps-c-copy-wrap">
-                  <span class="ps-c-title" id="lv2-head-step-title-01">Back jaw</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-01">Its sensors read the light that passes through the leaf. Rubber pads press the leaf flat and keep daylight out.</p>
+                  <span class="ps-c-title" id="lv2-head-step-title-01">Jaw</span>
+                  <p class="ps-c-copy" id="lv2-head-copy-01">Opens downward and holds the leaf flat against the window. Its sensors are planned to read the light that passes through the leaf, and a soft seal is there to keep daylight out.</p>
                 </div>
               </li>
               <li class="ps-c-point" data-ps-step="1" data-ps-point="02">
                 <button class="ps-c-select" type="button" data-ps-select="1" aria-controls="lv2-head-render" aria-pressed="false" aria-labelledby="lv2-head-num-02 lv2-head-step-title-02" aria-describedby="lv2-head-copy-02"></button>
                 <span class="k" id="lv2-head-num-02">02</span>
                 <div class="ps-c-copy-wrap">
-                  <span class="ps-c-title" id="lv2-head-step-title-02">Spring hinge</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-02">A spring closes the two jaws onto the leaf.</p>
+                  <span class="ps-c-title" id="lv2-head-step-title-02">Hinge and lever</span>
+                  <p class="ps-c-copy" id="lv2-head-copy-02">Squeeze the lever under the handle to open the jaw. Let go, and a spring would shut it on the leaf.</p>
                 </div>
               </li>
               <li class="ps-c-point" data-ps-step="2" data-ps-point="03">
@@ -396,23 +395,23 @@
                 <span class="k" id="lv2-head-num-03">03</span>
                 <div class="ps-c-copy-wrap">
                   <span class="ps-c-title" id="lv2-head-step-title-03">Power and data</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-03">One cable is planned to plug in at the back, beside the hinge. The bottom stays flat, so the scanner can sit on a desk or be clamped on from behind.</p>
+                  <p class="ps-c-copy" id="lv2-head-copy-03">One cable is planned to plug straight into the back end of the handle and run along your arm, out of the way of the leaf.</p>
                 </div>
               </li>
               <li class="ps-c-point" data-ps-step="3" data-ps-point="04">
                 <button class="ps-c-select" type="button" data-ps-select="3" aria-controls="lv2-head-render" aria-pressed="false" aria-labelledby="lv2-head-num-04 lv2-head-step-title-04" aria-describedby="lv2-head-copy-04"></button>
                 <span class="k" id="lv2-head-num-04">04</span>
                 <div class="ps-c-copy-wrap">
-                  <span class="ps-c-title" id="lv2-head-step-title-04">Ring of LEDs, under the leaf</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-04">Each fires one narrow colour at a time, from visible light into the short-wave infrared. Front sensors read the light that comes back; a black baffle stops them seeing an LED directly.</p>
+                  <span class="ps-c-title" id="lv2-head-step-title-04">Ring of LEDs, above the window</span>
+                  <p class="ps-c-copy" id="lv2-head-copy-04">They are planned to fire one after another, each in its own colour, from visible light into the short-wave infrared. The sensors in the middle would read the light that comes back.</p>
                 </div>
               </li>
               <li class="ps-c-point" data-ps-step="4" data-ps-point="05">
                 <button class="ps-c-select" type="button" data-ps-select="4" aria-controls="lv2-head-render" aria-pressed="false" aria-labelledby="lv2-head-num-05 lv2-head-step-title-05" aria-describedby="lv2-head-copy-05"></button>
                 <span class="k" id="lv2-head-num-05">05</span>
                 <div class="ps-c-copy-wrap">
-                  <span class="ps-c-title" id="lv2-head-step-title-05">Grip</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-05">A thick shell with rubber corners and ribs.</p>
+                  <span class="ps-c-title" id="lv2-head-step-title-05">Scan button</span>
+                  <p class="ps-c-copy" id="lv2-head-copy-05">Sits on top of the handle, under your thumb. Pressing it would start a scan, and the small light in front of it would show the status.</p>
                 </div>
               </li>
               <li class="ps-c-point" data-ps-step="5" data-ps-point="06">
@@ -420,39 +419,45 @@
                 <span class="k" id="lv2-head-num-06">06</span>
                 <div class="ps-c-copy-wrap">
                   <span class="ps-c-title" id="lv2-head-step-title-06">Main board</span>
-                  <p class="ps-c-copy" id="lv2-head-copy-06">Runs each scan and sends the readings on.</p>
+                  <p class="ps-c-copy" id="lv2-head-copy-06">The upper board. It is planned to run each scan and send the readings on.</p>
                 </div>
               </li>
             </ol>
             <div class="ps-c-dots" data-ps-dots>
-              <button class="ps-c-dot" type="button" data-ps-jump="0" aria-controls="lv2-head-steps" aria-pressed="true" aria-label="01: Back jaw"></button>
-              <button class="ps-c-dot" type="button" data-ps-jump="1" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="02: Spring hinge"></button>
+              <button class="ps-c-dot" type="button" data-ps-jump="0" aria-controls="lv2-head-steps" aria-pressed="true" aria-label="01: Jaw"></button>
+              <button class="ps-c-dot" type="button" data-ps-jump="1" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="02: Hinge and lever"></button>
               <button class="ps-c-dot" type="button" data-ps-jump="2" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="03: Power and data"></button>
-              <button class="ps-c-dot" type="button" data-ps-jump="3" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="04: Ring of LEDs, under the leaf"></button>
-              <button class="ps-c-dot" type="button" data-ps-jump="4" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="05: Grip"></button>
+              <button class="ps-c-dot" type="button" data-ps-jump="3" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="04: Ring of LEDs, above the window"></button>
+              <button class="ps-c-dot" type="button" data-ps-jump="4" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="05: Scan button"></button>
               <button class="ps-c-dot" type="button" data-ps-jump="5" aria-controls="lv2-head-steps" aria-pressed="false" aria-label="06: Main board"></button>
             </div>
           </div>
         </div>
       </section>
 
+      <div class="ps-panel ps-bridge lv2-bridge">
+        <h3 class="ps-sub">What we&rsquo;re building</h3>
+        <p>A new scanner board, designed to read leaf greenness and leaf water and to show how they vary across a block and through the season. It is designed to be checked against your own lab tests, not to replace them.</p>
+        <p class="ps-status"><span class="chip amber"><span class="dot"></span>In development</span> The next scanner board is planned for spring/summer 2027. Nutrient advice waits until its readings match lab tests.</p>
+      </div>
+
       <section class="ps lv2-render lv2-pulse" id="lv2-pulse" aria-labelledby="lv2-pulse-title">
         <div class="lv2-pulse-grid">
           <figure class="lv2-pulse-fig">
             <div class="lv2-pulse-media" data-lv2-video-wrap>
-              <video class="lv2-video" id="lv2-pulse-video" data-lv2-video autoplay muted loop playsinline preload="metadata" poster="/assets/media/leaf-renders/leaf-pulse-r3-poster.webp" width="1280" height="800" aria-label="Illustration of the planned leaf scanner lighting a leaf one colour at a time, with light coming back to the front sensors and passing through to the rear sensors; invisible infrared shown in violet">
-                <source data-lv2-src="/assets/media/leaf-renders/leaf-pulse-r3.webm" type="video/webm">
-                <source data-lv2-src="/assets/media/leaf-renders/leaf-pulse-r3.mp4" type="video/mp4">
+              <video class="lv2-video" id="lv2-pulse-video" data-lv2-video autoplay muted loop playsinline preload="metadata" poster="/assets/media/leaf-renders/leaf-pulse-r7-poster.webp" width="1280" height="800" aria-label="Illustration of the planned leaf scanner, closed on a leaf and cut through the middle, lighting the leaf one colour at a time, with light coming back to the sensors in the case and passing through to the sensors in the jaw; invisible infrared shown in violet">
+                <source data-lv2-src="/assets/media/leaf-renders/leaf-pulse-r7.webm" type="video/webm">
+                <source data-lv2-src="/assets/media/leaf-renders/leaf-pulse-r7.mp4" type="video/mp4">
               </video>
               <span class="ps-tag">Illustration: planned design</span>
               <button class="lv2-pulse-toggle" type="button" data-lv2-video-toggle aria-controls="lv2-pulse-video" aria-pressed="false">Play the loop</button>
             </div>
-            <figcaption>Illustration, not a recording.</figcaption>
+            <figcaption>Illustration, not a recording. The scanner is cut through the middle. The leaf lies between two small windows: above it are the LEDs and their sensors, below it the jaw&rsquo;s sensors. Boards, LEDs and sensors are stand-ins.</figcaption>
           </figure>
           <div class="lv2-pulse-copy">
             <p class="eyebrow">Planned 2027 design</p>
             <h2 class="ps-h" id="lv2-pulse-title">One colour <em>at a time</em></h2>
-            <p class="lead">The LEDs are designed to fire one at a time. For each colour, the front sensors would read what comes back off the leaf and the rear sensors what passes through. You can&rsquo;t see infrared, so the loop draws it violet.</p>
+            <p class="lead">The LEDs are designed to fire one at a time. For each colour, the sensors in the case would read what comes back off the leaf and the jaw&rsquo;s sensors what passes through. Little blue or red gets through, because chlorophyll soaks it up. You can&rsquo;t see infrared, so the loop draws it violet.</p>
           </div>
         </div>
       </section>
@@ -464,7 +469,7 @@
           <h2>What the new board <em>is planned to read</em></h2>
         </div>
         <figure>
-          <div class="lf-chart" tabindex="0" role="group" aria-label="Projection chart, scrolls sideways on a phone"><img src="/assets/leaf-v3-projection-2027.svg" width="1200" height="675" loading="lazy" alt="Projection with synthetic data: an illustrative leaf curve from 400 to 1700 nm with the planned 2027 channels marked; not a measurement"></div>
+          <div class="lf-chart"><picture><source media="(max-width: 40rem)" srcset="/assets/leaf-v3-projection-2027-phone.svg" width="720" height="900"><img src="/assets/leaf-v3-projection-2027.svg" width="1200" height="675" loading="lazy" alt="Projection with synthetic data: an illustrative leaf curve from 400 to 1700 nm with the planned 2027 channels marked; not a measurement"></picture></div>
           <figcaption>Synthetic data: an illustrative leaf curve, not a reading from any leaf or any scanner. Dots mark the planned channels.</figcaption>
         </figure>
         <div class="lf-description">
@@ -486,7 +491,7 @@
           <p class="eyebrow">2027 &middot; planned</p>
           <h3>New board <span>about 450&ndash;1650&nbsp;nm</span></h3>
           <ul>
-            <li><b>The same greenness index</b>, from its pigment and red-edge channels.</li>
+            <li><b>A similar greenness index</b>, from its pigment and red-edge channels.</li>
             <li><b>Leaf water:</b> the dip near 1450&nbsp;nm compared with 1300&nbsp;nm, with weaker water bands at 970 and 1200&nbsp;nm.</li>
             <li><b>Dry matter and leaf structure</b> (850 and 1650&nbsp;nm), used to correct the other readings.</li>
             <li><b>A second nitrogen signal, to be tested:</b> leaf protein absorbs weakly near 1510 and 1650&nbsp;nm.</li>
@@ -627,6 +632,7 @@
 
 <script src="/assets/js/site.js" defer></script>
 <script src="/assets/js/problem-section.js" defer></script>
+<script src="/leaf-scanner/scanner.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15e10db8485a4055a0745e1057180f8e"}'></script>
 </body>
